@@ -4,6 +4,31 @@ All notable changes to this trial are listed here, newest first.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); the numbers follow
 [Semantic Versioning](https://semver.org/). The trial is numbered apart from Lone Hand (see `VERSIONING.md`).
 
+## [0.4.0] - 2026-11-29
+
+What you hold, what grows and what lives: the weapons and the hands, the trees and the rocks, the animals; and a castle and a keep of their own.
+
+### Added
+
+- **Hands and weapons from Blender.** The hand has fingers, knuckles and a thumb; the sleeve has folds and a cuff, in the colours of your
+  hero. In it: a revolver with a fluted drum that turns and a hammer that falls; a lever-action carbine; a cavalry sabre with a brass
+  guard; a katana with a bound hilt; the long bow of Kagemori with its arrow; a crossbow with a steel bow lashed to its tiller, and
+  its bolt; a halberd; a sword. The enemies carry the same weapons, and drop them.
+- **Trees, bushes and rocks from Blender.** The saguaro is fluted; the firs of Uri have tiers of boughs whose tips hang; cherry, maple
+  and pine of Kagemori carry their leaves in clumps on a bent trunk with its limbs; the rocks are broken boulders instead of lumps.
+- **Animals from Blender.** Horses and mules with a neck, a head, a mane and hooves; the cows of Uri with their patches, horns, udder
+  and bell; the ox of Kagemori; the goat; the hens.
+- **Kagemori: the castle is a model of its own.** A base of great stones that leans in, long stones up its corners; three storeys of white
+  plaster over black boards, barred windows, rafters under every roof, a gable front and back, the gilded fish on the ridge.
+- **Uri: the keep above the masons' store is a model of its own.** Courses of ashlar, long and short stones up the corners, arrow loops,
+  the holes the scaffold sits in, merlons with their caps; one merlon is still to be built, its stones lie ready.
+- **Dry Gulch: the windmill has a new wheel**: eighteen sails of sheet iron between two rims.
+
+### Changed
+
+- You bump into trees, rocks and animals exactly where you did before: where they stand and how wide they are is still decided by the game.
+- The game file is 9.6 MB (0.3.0: 8.8 MB).
+
 ## [0.3.0] - 2026-11-28
 
 The landmarks of the three chapters, redrawn.
@@ -79,6 +104,7 @@ The first trial: Lone Hand 2.7.0 with the people and the houses of three chapter
 - The walls of the Blender houses cannot be shot through or broken.
 - The game file is 5.4 MB (Lone Hand 2.7.0: 2.2 MB).
 
+[0.4.0]: https://github.com/iago-swi/outlaws/releases/tag/lone-hand-blender-v0.4.0
 [0.3.0]: https://github.com/iago-swi/outlaws/releases/tag/lone-hand-blender-v0.3.0
 [0.2.0]: https://github.com/iago-swi/outlaws/releases/tag/lone-hand-blender-v0.2.0
 [0.1.0]: https://github.com/iago-swi/outlaws/releases/tag/lone-hand-blender-v0.1.0

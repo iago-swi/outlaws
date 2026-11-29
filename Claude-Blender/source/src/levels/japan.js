@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { Heightfield, curvedRoofGeo, rockGeo, prismGeo, Builder } from '../build.js';
 import { BL, blendPlace } from '../blend.js';
 import { makeAmbient, makeWater, windify } from '../gfx.js';
-import { instanced, room, steps, shelf, tuftGeo, blobTreeGeo, gBox, gCyl, gCone, gSph, gCap, xf, merge, paint, stand, den, ladder, boulder, fence, beast, local, table, bed, chest, pots, sacks, rug, hearth, woodpile, haystack, deck, person, idle, animal } from '../props.js';
+import { bushGeo, beastGeo, instanced, room, steps, shelf, tuftGeo, blobTreeGeo, gBox, gCyl, gCone, gSph, gCap, xf, merge, paint, stand, den, ladder, boulder, fence, beast, local, table, bed, chest, pots, sacks, rug, hearth, woodpile, haystack, deck, person, idle, animal } from '../props.js';
 import { fbm, smooth, clamp } from '../util.js';
 
 export const japan = {
@@ -289,7 +289,7 @@ function build({ game, gfx, world, B, M, root, rand, shared }) {
     B.box(M.thatch, 6.2, 0.3, 4.8, x, y + 2.25, z, { rx: -0.13, c: 0xa08a58 });
     const ox = [gCap(0.4, 0.95, C, [0, 1.0, 0], [Math.PI / 2, 0, 0], [1, 1, 1.05]), gBox(0.34, 0.36, 0.5, C, [0, 1.12, 0.98], [0.25, 0, 0]), gBox(0.25, 0.2, 0.18, 0x4a3a34, [0, 1.0, 1.26], [0.25, 0, 0]), gCone(0.09, 0.8, C, [0, 0.85, -0.98], [-2.9, 0, 0])];
     for (const k of [-1, 1]) { ox.push(gCone(0.04, 0.32, 0xe0d8c0, [k * 0.24, 1.36, 0.9], [0, 0, k * -1.1], 1, 6), gBox(0.1, 0.07, 0.03, C, [k * 0.2, 1.26, 0.8])); for (const lz of [0.6, -0.62]) ox.push(gCap(0.085, 0.55, C, [k * 0.22, 0.38, lz])); }
-    animal(B, M, root, 'ox', merge(ox), x + 1.3, y, z - 0.35, 0, { coat: C, box: [0.8, 2.1, 1.5, 0.1] });
+    animal(B, M, root, 'ox', beastGeo('ox', { coat: C }) || merge(ox), x + 1.3, y, z - 0.35, 0, { coat: C, box: [0.8, 2.1, 1.5, 0.1] });
     B.box(M.woodH, 1.5, 0.45, 0.4, x + 1.3, y, z + 1.25, { c: 0x5a4028, solid: true }); B.box(M.thatch, 1.3, 0.1, 0.28, x + 1.3, y + 0.4, z + 1.25, { c: 0xc8b060 });
     B.geo(M.thatch, new THREE.SphereGeometry(1, 9, 6), [x - 1.3, y + 0.1, z - 0.7], [0, 0, 0], [1.0, 0.6, 0.85], 0xc8b060); world.addBox(x - 1.3, z - 0.8, 1.8, 1.4, 0, y - 0.2, y + 0.45);
     B.cyl(M.wood, 0.02, 0.02, 1.6, x - 2.3, y, z + 0.6, { rz: -0.08, c: 0x6a4a30, seg: 5 });
@@ -555,10 +555,11 @@ function build({ game, gfx, world, B, M, root, rand, shared }) {
   {
     const x = 70, z = -58, ry = -Math.PI / 2, P = local(x, z, ry), STONE = 0x9a968a, WHITE = 0xf2efe6, BLACK = 0x2a2622, TILE = 0x48585e, GOLD = 0xd9b23a;
     const at = (lx, ly, lz) => { const [a, b] = P(lx, lz); return [a, ly, b]; };
-    const box = (mat, w, h, d, lx, ly, lz, c, solid = true) => { const [a, , b] = at(lx, 0, lz); B.box(mat, w, h, d, a, ly, b, { ry, c, solid }); };
+    const box = (mat, w, h, d, lx, ly, lz, c, solid = true) => { const [a, , b] = at(lx, 0, lz); G.box(mat, w, h, d, a, ly, b, { ry, c, solid }); };
     const Y0 = 1.5, TOP = 13;
+    const G = BL.live && blendPlace('japan', 'castle', x, 0, z, ry) ? Builder.ghost(world) : B;          // Blender version: the castle is one model on the same plan; these shapes then only make its colliders
     { const g = new THREE.CylinderGeometry(6.5 * Math.SQRT2, 8.4 * Math.SQRT2, TOP - Y0, 4, 1), uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * 9, uv.getY(i) * 3.5);   // stones of a man's size
-      B.geo(M.stone, g, [x, (TOP + Y0) / 2, z], [0, Math.PI / 4 + ry, 0], 1, STONE); }   // the battered stone base
+      G.geo(M.stone, g, [x, (TOP + Y0) / 2, z], [0, Math.PI / 4 + ry, 0], 1, STONE); }   // the battered stone base
     world.addBox(x, z, 16.4, 16.4, ry, Y0 - 1, (TOP + Y0) / 2); world.addBox(x, z, 13.6, 13.6, ry, (TOP + Y0) / 2, TOP);
     for (const [lx, lz, w, d] of [[0, 6.1, 12.6, 0.4], [-6.1, 0, 0.4, 12.6], [6.1, 0, 0.4, 12.6], [-4.0, -6.1, 4.6, 0.4], [4.0, -6.1, 4.6, 0.4]]) {   // a low wall round the top, open at the back
       box(M.plaster, w, 1.15, d, lx, TOP, lz, WHITE); box(M.kawara, w + 0.3, 0.14, d + 0.5, lx, TOP + 1.15, lz, TILE, false);
@@ -573,11 +574,11 @@ function build({ game, gfx, world, B, M, root, rand, shared }) {
       for (let k = 0; k < nw; k++) for (const s of [-1, 1]) box(M.flat, 0.7, 0.8, 0.08, -w / 2 + (k + 0.5) * w / nw, y + h * 0.5, s * (d / 2 + 0.03), 0x1a1612, false);
       for (let k = 0; k < nd; k++) for (const s of [-1, 1]) box(M.flat, 0.08, 0.8, 0.7, s * (w / 2 + 0.03), y + h * 0.5, -d / 2 + (k + 0.5) * d / nd, 0x1a1612, false);
       const last = i === storeys.length - 1, roof = curvedRoofGeo(w + 3.2, d + 3.2, rh, { up: 0.7, tile: 1.6, ridge: last ? 0.4 : 0.02, curve: 1.9, nt: 7 });
-      B.geo(M.kawara, roof, at(0, y + h, 0), [0, ry, 0], 1, TILE);
-      if (i === 0) for (const s of [-1, 1]) { const g = prismGeo(3.6, 1.5, 2.2, 1.6); B.geo(M.kawara, g, at(0, y + h + 0.15, s * (d / 2 + 1.0)), [0, ry, 0], 1, TILE); box(M.plaster, 3.0, 1.2, 0.1, 0, y + h + 0.2, s * (d / 2 + 2.0), WHITE, false); }   // a gable on the roof, front and back
+      G.geo(M.kawara, roof, at(0, y + h, 0), [0, ry, 0], 1, TILE);
+      if (i === 0) for (const s of [-1, 1]) { const g = prismGeo(3.6, 1.5, 2.2, 1.6); G.geo(M.kawara, g, at(0, y + h + 0.15, s * (d / 2 + 1.0)), [0, ry, 0], 1, TILE); box(M.plaster, 3.0, 1.2, 0.1, 0, y + h + 0.2, s * (d / 2 + 2.0), WHITE, false); }   // a gable on the roof, front and back
       if (last) for (const s of [-1, 1]) {                                                    // the gilded fish at the two ends of the ridge
-        B.geo(M.metal, new THREE.ConeGeometry(0.28, 1.0, 6), at(s * (w + 3.2) * 0.2, y + h + rh + 0.35, 0), [0, ry, s * 0.5], 1, GOLD);
-        B.geo(M.metal, new THREE.SphereGeometry(0.22, 8, 6), at(s * (w + 3.2) * 0.2, y + h + rh + 0.1, 0), [0, 0, 0], [1, 1, 1.4], GOLD);
+        G.geo(M.metal, new THREE.ConeGeometry(0.28, 1.0, 6), at(s * (w + 3.2) * 0.2, y + h + rh + 0.35, 0), [0, ry, s * 0.5], 1, GOLD);
+        G.geo(M.metal, new THREE.SphereGeometry(0.22, 8, 6), at(s * (w + 3.2) * 0.2, y + h + rh + 0.1, 0), [0, 0, 0], [1, 1, 1.4], GOLD);
       }
       y += h + rh * 0.55; w *= 0.8; d *= 0.8;
     });
@@ -638,7 +639,7 @@ function build({ game, gfx, world, B, M, root, rand, shared }) {
   }
   root.add(instanced(tuftGeo(6, 0x7a8a5a, 0xffffff), windify(M.flat2.clone(), shared, 0.2, 1, 1.6), tufts, { cast: false, thin: true }));
   for (let i = 0; i < 90; i++) { const x = (R() - 0.5) * 80, z = -70 + R() * 110; if (clearing(x, z) && !(Math.abs(x) > 28) && !(z > 9 && z < 38 && Math.abs(x) > 14)) continue; if (Math.hypot(x - POND.x, z - POND.z) < POND.r + 1 || trailD(x, z) < 1.8 || Math.hypot(x - 22, z - 25) < 6.5 || Math.hypot(x - 31, z - 30) < 3.5 || Math.hypot(x + 30, z + 20) < 5.5 || Math.hypot(x - 30, z + 28.5) < 2.5) continue; const s = 0.6 + R() * 0.7; bushes.push({ x, y: world.height(x, z) + 0.2, z, ry: R() * 6, s: [s * 1.3, s * 0.8, s * 1.3], c: R.pick([0x35502c, 0x44663a, 0xb8506a, 0x2c4426]) }); }
-  root.add(instanced(new THREE.IcosahedronGeometry(1, 1), M.rock, bushes));
+  root.add(instanced(bushGeo('bush'), M.rock, bushes));
   // distant hills and one great snow-capped mountain behind the shrine
   for (let i = 0; i < 16; i++) { const a = i / 16 * 6.283 + 0.2, r = 260 + (i % 3) * 60; B.geo(M.rock, new THREE.ConeGeometry(110 + (i % 4) * 30, 60 + (i * 37) % 70, 7), [Math.cos(a) * r, 10, Math.sin(a) * r], [0, i, 0], 1, 0x26343a); }
   B.geo(M.rock, new THREE.ConeGeometry(260, 250, 20), [-380, 60, -640], [0, 0, 0], 1, 0x2e3a52);

@@ -2,6 +2,12 @@
 import * as THREE from 'three';
 import { xf, merge, paint, rockGeo } from './build.js';
 import { gBox, gCyl, gSph, gCone, gCap, makeHumanoid, lookFor } from './actors.js';
+import { blendGeo } from './blend.js';
+
+/** A bush to be drawn many times: Blender's ('sage' or 'bush'), or the game's own ball. */
+export const bushGeo = (kind) => blendGeo('nature', kind) || new THREE.IcosahedronGeometry(1, 1);
+/** Blender version of an animal the levels put together themselves ('cow', 'ox', 'goat', 'hen'); c: its colours by name. */
+export const beastGeo = (kind, c) => blendGeo('nature', kind, { c });
 
 const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e = new THREE.Euler(), _p = new THREE.Vector3(), _s = new THREE.Vector3(), _c = new THREE.Color();
 
@@ -128,6 +134,7 @@ export function tuftGeo(blades = 6, c0 = 0x3a5a22, c1 = 0x9ab84a) {
 
 /** Saguaro cactus. */
 export function cactusGeo() {
+  { const b = blendGeo('nature', 'cactus'); if (b) return b; }
   const G = 0x4f7a3c, parts = [gCap(0.3, 3.2, G, [0, 1.9, 0])];
   parts.push(gCap(0.2, 0.9, G, [0.6, 1.9, 0], [0, 0, Math.PI / 2]), gCap(0.2, 1.3, G, [1.05, 2.6, 0]));
   parts.push(gCap(0.18, 0.7, G, [-0.5, 2.5, 0], [0, 0, Math.PI / 2]), gCap(0.18, 0.9, G, [-0.85, 3.05, 0]));
@@ -136,6 +143,7 @@ export function cactusGeo() {
 
 /** Conifer: trunk + stacked cones. Height ~ 9. */
 export function pineGeo(dark = 0x2e5c34, light = 0x427c42) {
+  { const b = blendGeo('nature', 'pine'); if (b) return b; }
   const parts = [gCyl(0.16, 0.3, 3.2, 0x4a3220, [0, 1.6, 0], [0, 0, 0], 1, 6)];
   const n = 6;
   for (let i = 0; i < n; i++) {
@@ -148,6 +156,8 @@ export function pineGeo(dark = 0x2e5c34, light = 0x427c42) {
 /** Broadleaf tree made of a bent trunk and foliage blobs. */
 export function blobTreeGeo(o = {}) {
   const { trunk = 0x3a2a20, leaf = [0xf2b8c6, 0xf7d0d8, 0xe89ab0], h = 5, spread = 3, blobs = 9, seed = 1 } = o;
+  { const b = blendGeo('nature', o.far ? 'blob.far' : 'blob' + seed % 2, { c: { trunk, leaf0: leaf[0], leaf1: leaf[1 % leaf.length], leaf2: leaf[2 % leaf.length] } });      // Blender version: modelled for a height of 5 and a spread of 3
+    if (b) return xf(b, [0, 0, 0], [0, 0, 0], [spread / 3, h / 5, spread / 3]); }
   const parts = [], rnd = (i) => { const s = Math.sin(i * 127.1 + seed * 311.7) * 43758.5453; return s - Math.floor(s); };
   parts.push(gCyl(0.2, 0.36, h * 0.5, trunk, [0.1, h * 0.25, 0], [0, 0, -0.12], 1, 7));
   parts.push(gCyl(0.12, 0.2, h * 0.45, trunk, [0.5, h * 0.62, 0.1], [0.2, 0, -0.55], 1, 6), gCyl(0.1, 0.18, h * 0.45, trunk, [-0.35, h * 0.64, -0.2], [-0.3, 0, 0.6], 1, 6));
@@ -161,6 +171,7 @@ export function blobTreeGeo(o = {}) {
 
 /** Simple low-poly horse (static). */
 export function horseGeo(coat = 0x6a4428, mane = 0x1c120c) {
+  { const b = blendGeo('nature', 'horse', { c: { coat, mane } }); if (b) return b; }
   const p = [];
   p.push(gCap(0.36, 1.1, coat, [0, 1.35, 0], [Math.PI / 2, 0, 0], [1, 1, 1.1]));
   p.push(gCap(0.17, 0.75, coat, [0, 1.95, 0.85], [0.75, 0, 0]));                       // neck

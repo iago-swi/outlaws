@@ -311,7 +311,7 @@ def paint(ob, soup):
     me.color_attributes.render_color_index = 0
 
 
-def shade(ob, dist=1.2, strength=0.75, samples=64, seed=3, floor=None, floor_k=1.0):
+def shade(ob, dist=1.2, strength=0.75, samples=64, seed=3, floor=None, floor_k=1.0, eps=0.012):
     """Ambient occlusion of a finished mesh against all of its own faces (and a ground plane at height floor),
     multiplied into the colour attribute it already has."""
     me = ob.data
@@ -329,7 +329,7 @@ def shade(ob, dist=1.2, strength=0.75, samples=64, seed=3, floor=None, floor_k=1
     for i, v in enumerate(me.vertices):
         n = v.normal if v.normal.length > 1e-6 else up
         q = up.rotation_difference(n)
-        o = v.co + n * 0.012
+        o = v.co + n * eps
         occ = 0.0
         for d in dirs:
             dd = q @ d

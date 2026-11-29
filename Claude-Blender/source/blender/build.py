@@ -16,15 +16,26 @@ if not want or 'west' in want:
     import town
     reset()
     import extras
-    export_building(os.path.join(OUT, 'west.lhm'), town.build() + extras.build())          # Main Street; the train, the headframe and the ore cart
+    import landmark
+    export_building(os.path.join(OUT, 'west.lhm'), town.build() + extras.build() + landmark.build_fan())      # Main Street; the train, the headframe and the ore cart; the windmill's wheel
 if not want or 'japan' in want:
     import village
     reset()
-    export_building(os.path.join(OUT, 'japan.lhm'), village.build_japan())
+    import landmark
+    export_building(os.path.join(OUT, 'japan.lhm'), village.build_japan() + landmark.build_castle())           # the six houses; the castle
 if not want or 'swiss' in want:
     import village
     reset()
-    export_building(os.path.join(OUT, 'swiss.lhm'), village.build_swiss())
+    import landmark
+    export_building(os.path.join(OUT, 'swiss.lhm'), village.build_swiss() + landmark.build_keep())             # chalets and barn; the upper part of the keep
+if not want or 'arms' in want:
+    import arms
+    reset()
+    export_building(os.path.join(OUT, 'arms.lhm'), arms.build())                               # the hands and the weapons
+if not want or 'nature' in want:
+    import nature
+    reset()
+    export_building(os.path.join(OUT, 'nature.lhm'), nature.build())                           # plants, rocks, animals
 for ch in ('west', 'japan', 'swiss'):
     if not want or 'scenery' in want or (ch + '-scenery') in want:
         import refine
