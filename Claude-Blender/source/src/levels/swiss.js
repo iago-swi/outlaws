@@ -5,7 +5,7 @@ import { BL, blendPlace } from '../blend.js';
 import { makeAmbient, makeWater, windify } from '../gfx.js';
 import { drawTexture } from '../tex.js';
 import { makeHumanoid, lookFor } from '../actors.js';
-import { instanced, fence, barrel, crate, room, steps, tuftGeo, pineGeo, gBox, gCyl, gCone, gSph, gCap, xf, merge, stand, boulder, beast, ladder, rod, horseGeo,
+import { beastGeo, instanced, fence, barrel, crate, room, steps, tuftGeo, pineGeo, gBox, gCyl, gCone, gSph, gCap, xf, merge, stand, boulder, beast, ladder, rod, horseGeo,
   local, table, bench, bed, chest, pots, sacks, rug, hearth, woodpile, cart, deck, person, idle, animal } from '../props.js';
 import { fbm, ridged, smooth } from '../util.js';
 
@@ -320,7 +320,7 @@ function build({ game, gfx, world, B, M, root, rand, shared }) {
     ...[[0.24, 0.6], [-0.24, 0.6], [0.24, -0.6], [-0.24, -0.6]].flatMap(([x, z]) => [gCap(0.085, 0.6, c1, [x, 0.42, z]), gBox(0.14, 0.1, 0.16, 0x2a2018, [x, 0.05, z])]),
     gSph(0.17, 0xf0b8b8, [0, 0.72, -0.4]), gCap(0.03, 0.7, c1, [0, 0.95, -0.98], [0.15, 0, 0]), gCyl(0.07, 0.1, 0.13, 0xd9b23a, [0, 0.84, 0.9])]);
   for (const [x, z, ry, a, b] of [[-16, 46, 0.5, 0x7a4a2c, 0xf2ece0], [-11, 50, 2.6, 0xf2ece0, 0x3a2a20], [-18, 50.5, -1.2, 0x8a5a36, 0xf2ece0], [24, 22, 1.9, 0x7a4a2c, 0xf2ece0], [-28, 30, 0.2, 0x3a2a20, 0xf2ece0]]) {
-    animal(B, M, root, 'cow', cow(a, b), x, world.height(x, z), z, ry, { coat: a, box: [1.0, 2.7, 1.55, 0.15] });
+    animal(B, M, root, 'cow', beastGeo('cow', { coat: a, patch: b }) || cow(a, b), x, world.height(x, z), z, ry, { coat: a, box: [1.0, 2.7, 1.55, 0.15] });
   }
   { const x = 1, z = 35, y = world.height(x, z); B.box(M.woodH, 3.2, 0.6, 0.9, x, y, z, { ry: 0.4, c: 0x5a4028, solid: true }); B.box(M.glow, 2.8, 0.02, 0.55, x, y + 0.6, z, { ry: 0.4, c: 0x1c4450 }); B.box(M.wood, 0.22, 1.5, 0.22, x - 1.6, y, z + 0.7, { c: 0x5a4028 }); }
   for (const [x, z] of [[-27, 44], [5, 23], [-2, 52]]) { const y = world.height(x, z); B.geo(M.thatch, new THREE.ConeGeometry(1.5, 2.6, 9), [x, y + 1.2, z], [0, 0, 0], 1, 0xd8bc68); B.box(M.wood, 0.1, 3.2, 0.1, x, y, z, { c: 0x5a4028 }); world.addCyl(x, z, 1.1, y - 1, y + 2.4); }
@@ -352,7 +352,7 @@ function build({ game, gfx, world, B, M, root, rand, shared }) {
     // stones in the bed of the gorge, and the goat that crossed first, grazing at the far end
     const stones = [[-0.8, -1.6, 1.1], [1.2, 2.1, 0.9], [0.2, 4.0, 1.3], [-1.1, -4.4, 1.0], [0.9, -3.0, 0.7]].map(([lx, lz, sc]) => { const [a, b] = P(lx, lz); return { x: a, y: world.height(a, b) + 0.2, z: b, ry: lx * 3, s: [sc * 1.2, sc * 0.7, sc], c: [0x8a8680, 0x7a7670, 0x969088][Math.round(sc * 10) % 3] }; });
     root.add(instanced(rockGeo(3, 1), M.rock, stones, { solid: true }));
-    const goat = merge([gCap(0.16, 0.48, 0xffffff, [0, 0.55, 0], [Math.PI / 2, 0, 0]), gCap(0.07, 0.2, 0xffffff, [0, 0.75, 0.38], [0.7, 0, 0]), gSph(0.1, 0xffffff, [0, 0.88, 0.5], [0.85, 0.95, 1.35]),
+    const goat = beastGeo('goat') || merge([gCap(0.16, 0.48, 0xffffff, [0, 0.55, 0], [Math.PI / 2, 0, 0]), gCap(0.07, 0.2, 0xffffff, [0, 0.75, 0.38], [0.7, 0, 0]), gSph(0.1, 0xffffff, [0, 0.88, 0.5], [0.85, 0.95, 1.35]),
       gCone(0.025, 0.22, 0x8a8478, [0.05, 1.03, 0.44], [-0.6, 0, 0], 1, 5), gCone(0.025, 0.22, 0x8a8478, [-0.05, 1.03, 0.44], [-0.6, 0, 0], 1, 5), gCone(0.03, 0.12, 0xe0e0e0, [0, 0.76, 0.58], [Math.PI, 0, 0], 1, 5),
       ...[[0.09, 0.26], [-0.09, 0.26], [0.09, -0.26], [-0.09, -0.26]].map(([a, b]) => gCap(0.032, 0.36, 0xb0a898, [a, 0.21, b]))]);
     { const [a, b] = P(1.6, 8.2); animal(B, M, root, 'goat', goat, a, world.height(a, b), b, ry + 2.2, { c: 0x3a3632, box: [0.4, 1.0, 1.0, 0] }); }
@@ -544,8 +544,9 @@ function build({ game, gfx, world, B, M, root, rand, shared }) {
     room(B, M, x, yf, z, { w: 7, d: 7, h: 3.4, t: 1, mat: M.stone, c: 0xb5ad9c, base: 3, doors: [{ side: 'w', at: 0, w: 1.6, h: 2.3 }],
       wins: [{ side: 's', at: 0, w: 0.4, y: 1.2, h: 1.2 }, { side: 'e', at: 0, w: 0.4, y: 1.2, h: 1.2 }], floor: { mat: M.stone, c: 0x8a8478 }, ceil: { mat: M.woodH, c: 0x4a3626 } });
     steps(B, M, x - 3.5, z, -Math.PI / 2, f, 3, { w: 2.2, rise: 0.3, c: 0xa8a294 });
-    B.box(M.stone, 7, T - yf - 3.6, 7, x, yf + 3.6, z, { c: 0xb5ad9c, solid: true });
-    for (let i = 1; i < 12; i++) { const a = i % 3, s = Math.floor(i / 3); const off = (a - 1) * 2.7; const p = s === 0 ? [x + off, z + 3.2] : s === 1 ? [x + off, z - 3.2] : s === 2 ? [x + 3.2, z + off] : [x - 3.2, z + off]; B.box(M.stone, s < 2 ? 1.5 : 0.6, 1.0, s < 2 ? 0.6 : 1.5, p[0], T, p[1], { c: 0xb5ad9c, solid: true }); }
+    const G = BL.live && blendPlace('swiss', 'keeptop', x, yf, z, 0) ? Builder.ghost(world) : B;          // Blender version: the shaft and its merlons are one model (courses, corner stones, arrow loops)
+    G.box(M.stone, 7, T - yf - 3.6, 7, x, yf + 3.6, z, { c: 0xb5ad9c, solid: true });
+    for (let i = 1; i < 12; i++) { const a = i % 3, s = Math.floor(i / 3); const off = (a - 1) * 2.7; const p = s === 0 ? [x + off, z + 3.2] : s === 1 ? [x + off, z - 3.2] : s === 2 ? [x + 3.2, z + off] : [x - 3.2, z + off]; G.box(M.stone, s < 2 ? 1.5 : 0.6, 1.0, s < 2 ? 0.6 : 1.5, p[0], T, p[1], { c: 0xb5ad9c, solid: true }); }
     B.box(M.woodH, 1.4, 2.3, 0.12, x - 4.12, f - 0.3, z + 1.14, { ry: 0.5, c: 0x3a2618 });                                                                          // the door, standing open
     // inside: lime in barrels, dressed stone, the masons' bench with mallet and chisels, a coil of rope
     for (const [bx, bz] of [[2.0, 2.0], [1.2, 2.05]]) { barrel(B, M, x + bx, f, z + bz, 0x9a8a6a); B.cyl(M.flat, 0.3, 0.3, 0.03, x + bx, f + 0.93, z + bz, { c: 0xe8e4d8, seg: 12 }); }

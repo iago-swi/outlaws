@@ -1,10 +1,10 @@
 // Chapter I - a frontier town at golden hour.
 import * as THREE from 'three';
 import { Heightfield, prismGeo, rockGeo, Builder } from '../build.js';
-import { BL, blendPlace } from '../blend.js';
+import { BL, blendPlace, blendGeo } from '../blend.js';
 import { makeAmbient, windify } from '../gfx.js';
 import { signTexture } from '../tex.js';
-import { instanced, fence, barrel, crate, room, bars, steps, shelf, tuftGeo, cactusGeo, horseGeo, gBox, gCyl, gCone, gSph, xf, merge, butte, ladder, den, beast, rod, rubble, table, bench, bed, chest, sacks, rug, cart, woodpile, person, idle, local, animal } from '../props.js';
+import { bushGeo, beastGeo, instanced, fence, barrel, crate, room, bars, steps, shelf, tuftGeo, cactusGeo, horseGeo, gBox, gCyl, gCone, gSph, xf, merge, butte, ladder, den, beast, rod, rubble, table, bench, bed, chest, sacks, rug, cart, woodpile, person, idle, local, animal } from '../props.js';
 import { fbm, vnoise, smooth } from '../util.js';
 
 export const west = {
@@ -423,7 +423,7 @@ function build({ game, gfx, world, B, M, root, rand, shared }) {
     const blades = [];
     for (let i = 0; i < 16; i++) { const a = i / 16 * 6.283; blades.push(gBox(0.34, 1.25, 0.02, 0xb8b0a0, [Math.sin(a) * 1.05, Math.cos(a) * 1.05, 0], [0, 0.35, -a])); }
     blades.push(xf(new THREE.TorusGeometry(1.65, 0.03, 5, 24), [0, 0, 0], [0, 0, 0], 1, 0x8a8478), xf(new THREE.TorusGeometry(0.45, 0.03, 5, 16), [0, 0, 0], [0, 0, 0], 1, 0x8a8478));
-    const fm = new THREE.Mesh(merge(blades), M.flat2); fm.castShadow = true; fan.add(fm);
+    const fm = new THREE.Mesh(blendGeo('west', 'fan') || merge(blades), M.flat2); fm.castShadow = true; fan.add(fm);      // Blender version: sails of sheet iron between two rims
     fan.position.set(x - 0.5, 9.4, z); fan.rotation.y = Math.PI / 2; root.add(fan);
     B.box(M.flat, 1.6, 0.06, 0.06, x + 0.5, 9.37, z, { c: 0x6a6258 }); B.box(M.flat2, 0.9, 0.7, 0.03, x + 1.6, 9.05, z, { c: 0xa83a2a });
   }
@@ -589,7 +589,7 @@ function build({ game, gfx, world, B, M, root, rand, shared }) {
       { const [px, pz] = P(0.98, 0.95); B.box(M.wood, 0.75, 2.0, 0.06, px, 0, pz, { ry: ry + 0.6, c }); }
       { const [px, pz] = P(0, 0.68); B.box(M.wood, 1.3, 0.22, 0.08, px, 1.98, pz, { ry, c }); }
     };
-    const henGeo = merge([gSph(0.13, 0xffffff, [0, 0.2, 0], [0.8, 0.9, 1.25], 8), gSph(0.06, 0xffffff, [0, 0.36, 0.15], 1, 6), gBox(0.02, 0.05, 0.05, 0xb01c1c, [0, 0.4, 0.15]), gCone(0.02, 0.06, 0xd8a030, [0, 0.35, 0.22], [Math.PI / 2, 0, 0], 1, 4)]);
+    const henGeo = beastGeo('hen') || merge([gSph(0.13, 0xffffff, [0, 0.2, 0], [0.8, 0.9, 1.25], 8), gSph(0.06, 0xffffff, [0, 0.36, 0.15], 1, 6), gBox(0.02, 0.05, 0.05, 0xb01c1c, [0, 0.4, 0.15]), gCone(0.02, 0.06, 0xd8a030, [0, 0.35, 0.22], [Math.PI / 2, 0, 0], 1, 4)]);
     const hen = (x, z, ry, c) => animal(B, M, root, 'hen', henGeo, x, 0, z, ry, { c, box: [0.25, 0.4, 0.45, 0.05] });
     // north lot: washing on the line and the woman hanging it, a hay cart to crawl under, firewood, the saloon's privy, a hen house
     for (const px of [-33.5, -27]) { B.box(M.wood, 0.1, 2.1, 0.1, px, 0, -24.5, { c: 0x6a4a30 }); world.addCyl(px, -24.5, 0.1, 0, 2.1); }
@@ -776,7 +776,7 @@ function build({ game, gfx, world, B, M, root, rand, shared }) {
     world.cyls = world.cyls.filter((c) => !inB(c.x, c.z)); }
   root.add(instanced(cactusGeo(), M.flat, cacti));
   root.add(instanced(rockGeo(3, 1), M.rock, rocks, { solid: true }));
-  root.add(instanced(new THREE.IcosahedronGeometry(1, 1), M.rock, sage, { cast: true }));
+  root.add(instanced(bushGeo('sage'), M.rock, sage, { cast: true }));
   const grassMat = windify(M.flat2.clone(), shared, 0.22, 1, 2.2);
   root.add(instanced(tuftGeo(7, 0xb89a60, 0xffffff), grassMat, tufts, { cast: false, thin: true }));
 

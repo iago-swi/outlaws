@@ -6,6 +6,7 @@ import { gBox, gCyl, gSph, gCone, gCap, gStar } from './actors.js';
 import { clamp, damp, lerp } from './util.js';
 import { ROUNDS, MAX_SLOTS, MAX_ITEMS, START, PACK, most, weaponName, MELEE, SECOND, BAG_START } from './loot.js';
 import { SKILLS } from './skills.js';
+import { blendGeo } from './blend.js';
 
 export class Input {
   constructor(canvas) {
@@ -49,11 +50,15 @@ const SKIN = 0xcf9c76;
  * four fingers wrapped around the far side, thumb along the side.
  */
 function fist(p, r = [0, 0, 0], s = 1, side = 1) {
+  const b = blendGeo('arms', 'hand', { c: SKIN, mirror: side < 0 });       // Blender version: a modelled hand (the left one is the right one turned over)
+  if (b) return xf(b, p, r, s);
   const parts = [gSph(0.033, SKIN, [0, 0, 0.02], [1, 1.25, 0.9])];
   for (let i = 0; i < 4; i++) parts.push(gCap(0.0105, 0.04, SKIN, [0, 0.032 - i * 0.021, -0.02], [0, 0, Math.PI / 2]));
   parts.push(gCap(0.0115, 0.03, SKIN, [-0.03 * side, 0.03, -0.002], [Math.PI / 2 - 0.2, 0, 0]));
   return xf(merge(parts), p, r, s);
 }
+/** Blender version: the shapes of the object `name` of the arms file in one material, or the game's own shapes. */
+const bw = (name, mat, own) => { const g = blendGeo('arms', name, { mat }); return g ? [g] : own; };
 const mesh = (list, mat) => { const m = new THREE.Mesh(merge(list), mat); m.receiveShadow = true; return m; };
 const _a = new THREE.Vector3(), _b = new THREE.Vector3(), _up = new THREE.Vector3(0, 1, 0);
 /** Place a unit-height cylinder so it spans from point a to point b. */
@@ -407,6 +412,8 @@ class Weapon {
   /** Forearm running from the hand down/back toward the camera, with a cuff at the wrist. */
   arm(sleeve, p, r, len = 0.36) {
     const rr = [-r[0], r[1], r[2]];
+    const b = blendGeo('arms', 'arm', { c: { sleeve, cuff: this.cuff ?? sleeve, skin: SKIN } });       // Blender version: a sleeve with its folds, a cuff, the wrist (modelled for a forearm of 0.36)
+    if (b) return [xf(b, p, rr, [1, len / 0.36, 1])];
     const w = new THREE.Vector3(0, len / 2 - 0.01, 0).applyEuler(new THREE.Euler(rr[0], rr[1], rr[2], 'YXZ'));
     return [gCap(0.036, len, sleeve, p, rr), gCyl(0.041, 0.039, 0.06, this.cuff ?? sleeve, [p[0] + w.x, p[1] + w.y, p[2] + w.z], rr)];
   }
@@ -418,18 +425,18 @@ class Weapon {
     const g = (this.gun = new THREE.Group()); g.scale.setScalar(1.5);
     const D = 0x34373e, L = 0x6c727c;
     g.add(mesh([
-      gBox(0.032, 0.11, 0.05, 0x5a3418, [0, -0.06, 0.035], [-0.35, 0, 0]),
+      ...bw('revolver', 'flat', [gBox(0.032, 0.11, 0.05, 0x5a3418, [0, -0.06, 0.035], [-0.35, 0, 0])]),
       fist([0.002, -0.058, 0.03], [-0.35, 0, 0], 1.02),
       ...this.arm(this.sleeve, [0.02, -0.145, 0.215], [1.15, 0, 0.1], 0.3),
     ], M.flat));
-    g.add(mesh([
+    g.add(mesh(bw('revolver', 'metal', [
       gCyl(0.0125, 0.0135, 0.2, D, [0, 0.03, -0.2], [Math.PI / 2, 0, 0], 1, 8), gCyl(0.005, 0.005, 0.13, L, [0, 0.009, -0.165], [Math.PI / 2, 0, 0], 1, 6),
       gBox(0.024, 0.064, 0.09, D, [0, 0.013, -0.055]), gBox(0.012, 0.008, 0.095, D, [0, 0.051, -0.06]), gBox(0.004, 0.013, 0.012, L, [0, 0.048, -0.292]),
       gBox(0.008, 0.006, 0.05, D, [0, -0.032, -0.03]), gBox(0.006, 0.03, 0.006, L, [0, -0.018, -0.03], [0.3, 0, 0]),
-    ], M.metal));
-    this.drum = mesh([gCyl(0.0275, 0.0275, 0.056, L, [0, 0, 0], [Math.PI / 2, 0, 0], 1, 6)], M.metal);
+    ]), M.metal));
+    this.drum = mesh(bw('revolver.drum', 'metal', [gCyl(0.0275, 0.0275, 0.056, L, [0, 0, 0], [Math.PI / 2, 0, 0], 1, 6)]), M.metal);
     this.drum.position.set(0, 0.022, -0.07); this.drumRot = 0; g.add(this.drum);
-    this.hammer = mesh([gBox(0.007, 0.024, 0.01, D, [0, 0.012, 0])], M.metal);
+    this.hammer = mesh(bw('revolver.hammer', 'metal', [gBox(0.007, 0.024, 0.01, D, [0, 0.012, 0])]), M.metal);
     this.hammer.position.set(0, 0.04, -0.004); g.add(this.hammer);
     this.muzzle.position.set(0, 0.03, -0.31); this.flash.position.set(0, 0.03, -0.36); g.add(this.muzzle, this.flash);
     this.root.add(g);
@@ -466,18 +473,22 @@ class Weapon {
     const curve = new THREE.CatmullRomCurve3([new THREE.Vector3(0, -0.64, 0.13), new THREE.Vector3(0, -0.38, -0.02), new THREE.Vector3(0, 0, -0.055), new THREE.Vector3(0, 0.5, -0.03), new THREE.Vector3(0, 0.98, 0.17)]);
     const stave = new THREE.TubeGeometry(curve, 28, 0.0115, 6);
     const flat = [gBox(1, 1, 1, 0x1c1410, [0, 0, 0], [0, 0, 0], 0.0001)];
-    const staveMesh = new THREE.Mesh(stave, M.flat.clone()); staveMesh.material.vertexColors = false; staveMesh.material.color.set(0x241812); staveMesh.material.roughness = 0.35;
-    g.add(staveMesh);
-    for (const y of [-0.5, -0.25, 0.25, 0.6, 0.85]) { const p = curve.getPoint((y + 0.64) / 1.62); flat.push(gCyl(0.0135, 0.0135, 0.03, 0xc9a45a, [0, p.y, p.z], [0, 0, 0], 1, 6)); }
-    flat.push(gCyl(0.016, 0.016, 0.12, 0x5a1c1c, [0, 0, -0.055], [0, 0, 0], 1, 6));
+    const bs = blendGeo('arms', 'bow', { mat: 'flat' });      // Blender version: the stave with its bindings and its grip, in one piece
+    if (bs) flat.push(bs);
+    else {
+      const staveMesh = new THREE.Mesh(stave, M.flat.clone()); staveMesh.material.vertexColors = false; staveMesh.material.color.set(0x241812); staveMesh.material.roughness = 0.35;
+      g.add(staveMesh);
+      for (const y of [-0.5, -0.25, 0.25, 0.6, 0.85]) { const p = curve.getPoint((y + 0.64) / 1.62); flat.push(gCyl(0.0135, 0.0135, 0.03, 0xc9a45a, [0, p.y, p.z], [0, 0, 0], 1, 6)); }
+      flat.push(gCyl(0.016, 0.016, 0.12, 0x5a1c1c, [0, 0, -0.055], [0, 0, 0], 1, 6));
+    }
     flat.push(fist([0, 0, -0.05], [0, 0, 0], 1.05, -1), ...this.arm(this.sleeve, [-0.08, -0.2, 0.16], [0.95, 0, -0.3], 0.4));
     flat.push(gBox(0.09, 0.24, 0.15, this.sleeve, [-0.1, -0.3, 0.25], [-0.95, 0, -0.3]));
     g.add(mesh(flat, M.flat));
     const sm = new THREE.MeshBasicMaterial({ color: 0xe8e0c8 });
     const sg = new THREE.CylinderGeometry(0.0012, 0.0012, 1, 4);
     this.s1 = new THREE.Mesh(sg, sm); this.s2 = new THREE.Mesh(sg, sm); g.add(this.s1, this.s2);
-    this.arrow = mesh([gCyl(0.0045, 0.0045, 0.92, 0xb89a62, [0, 0, -0.46], [Math.PI / 2, 0, 0], 1, 5), gCone(0.011, 0.05, 0xb0b4bc, [0, 0, -0.94], [-Math.PI / 2, 0, 0], 1, 5),
-      gBox(0.03, 0.003, 0.11, 0xf0ece0, [0, 0, -0.07]), gBox(0.003, 0.03, 0.11, 0xf0ece0, [0, 0, -0.07])], M.flat);
+    this.arrow = mesh(bw('bow.arrow', 'flat', [gCyl(0.0045, 0.0045, 0.92, 0xb89a62, [0, 0, -0.46], [Math.PI / 2, 0, 0], 1, 5), gCone(0.011, 0.05, 0xb0b4bc, [0, 0, -0.94], [-Math.PI / 2, 0, 0], 1, 5),
+      gBox(0.03, 0.003, 0.11, 0xf0ece0, [0, 0, -0.07]), gBox(0.003, 0.03, 0.11, 0xf0ece0, [0, 0, -0.07])]), M.flat);
     g.add(this.arrow);
     this.hand = mesh([fist([0.012, -0.012, 0.02], [0, 0.3, 1.2], 1), ...this.arm(this.sleeve, [0.09, -0.1, 0.24], [1.25, 0, 0.42], 0.36),
       gBox(0.085, 0.22, 0.14, this.sleeve, [0.11, -0.18, 0.3], [-1.25, 0, 0.42])], M.flat);
@@ -489,10 +500,10 @@ class Weapon {
   /** The katana on the right mouse button, held in both hands: shared by the bow and the throwing stars. */
   addKatana(M) {
     const k = (this.melee = new THREE.Group());
-    k.add(mesh([gBox(0.03, 0.27, 0.036, 0x16161c, [0, 0, 0]), gCyl(0.05, 0.05, 0.012, 0x2a2418, [0, 0.142, 0], [0, 0, 0], 1, 10),
+    k.add(mesh([...bw('katana', 'flat', [gBox(0.03, 0.27, 0.036, 0x16161c, [0, 0, 0]), gCyl(0.05, 0.05, 0.012, 0x2a2418, [0, 0.142, 0], [0, 0, 0], 1, 10)]),
       fist([0, 0.075, 0.0], [0, 0, 0], 1.05), fist([0, -0.07, 0.0], [0, 0, 0], 1.05, -1),
       ...this.arm(this.sleeve, [0.06, -0.22, 0.14], [0.6, 0, 0.3], 0.4), ...this.arm(this.sleeve, [-0.1, -0.2, 0.14], [0.6, 0, -0.5], 0.4)], M.flat));
-    k.add(mesh([gBox(0.007, 0.76, 0.034, 0xdfe4ea, [0, 0.53, 0], [0, 0, 0]), gBox(0.008, 0.04, 0.04, 0xc9a45a, [0, 0.16, 0])], M.metal));
+    k.add(mesh(bw('katana', 'metal', [gBox(0.007, 0.76, 0.034, 0xdfe4ea, [0, 0.53, 0], [0, 0, 0]), gBox(0.008, 0.04, 0.04, 0xc9a45a, [0, 0.16, 0])]), M.metal));
     k.visible = false;
     this.meleeDur = 0.42; this.meleeAt = 0.42; this.meleeRange = 3.3; this.meleeCone = 0.55; this.meleeDmg = 110;
   }
@@ -569,29 +580,30 @@ class Weapon {
     const g = (this.gun = new THREE.Group());
     const W1 = 0x5a3a1e, W2 = 0x7a5a30;
     const prod = new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(-0.34, 0.012, -0.41), new THREE.Vector3(-0.18, 0.012, -0.5), new THREE.Vector3(0, 0.012, -0.53), new THREE.Vector3(0.18, 0.012, -0.5), new THREE.Vector3(0.34, 0.012, -0.41)]), 20, 0.013, 6);
-    const pm = new THREE.Mesh(prod, M.metal.clone()); pm.material.vertexColors = false; pm.material.color.set(0x4a4e56); pm.receiveShadow = true; g.add(pm);
+    const own = !blendGeo('arms', 'crossbow');                 // Blender version: tiller, bow, stirrup and lock are one model
+    if (own) { const pm = new THREE.Mesh(prod, M.metal.clone()); pm.material.vertexColors = false; pm.material.color.set(0x4a4e56); pm.receiveShadow = true; g.add(pm); }
     g.add(mesh([
-      gBox(0.046, 0.05, 0.64, W1, [0, 0, -0.2]), gBox(0.05, 0.1, 0.2, W1, [0, -0.025, 0.16]), gBox(0.02, 0.012, 0.4, W2, [0, 0.03, -0.33]),
-      gBox(0.06, 0.03, 0.06, 0x2a1c10, [0, 0.012, -0.5]),
+      ...bw('crossbow', 'flat', [gBox(0.046, 0.05, 0.64, W1, [0, 0, -0.2]), gBox(0.05, 0.1, 0.2, W1, [0, -0.025, 0.16]), gBox(0.02, 0.012, 0.4, W2, [0, 0.03, -0.33]),
+        gBox(0.06, 0.03, 0.06, 0x2a1c10, [0, 0.012, -0.5])]),
       fist([0.004, -0.05, 0.07], [-0.3, 0, 0], 1.05), ...this.arm(this.sleeve, [0.05, -0.15, 0.27], [1.2, 0, 0.15], 0.34),
       fist([0, -0.035, -0.26], [Math.PI / 2, 0, Math.PI], 1.05, -1), ...this.arm(this.sleeve, [-0.1, -0.16, -0.06], [1.05, 0, -0.5], 0.38),
     ], M.flat));
-    g.add(mesh([gBox(0.03, 0.02, 0.05, 0x8a8f96, [0, 0.03, -0.12]), gBox(0.008, 0.012, 0.16, 0x6a6f76, [0, -0.04, -0.02], [0.12, 0, 0]),
-      xfTorus(0.035, 0.006, [0, 0.0, -0.57])], M.metal));
+    g.add(mesh(bw('crossbow', 'metal', [gBox(0.03, 0.02, 0.05, 0x8a8f96, [0, 0.03, -0.12]), gBox(0.008, 0.012, 0.16, 0x6a6f76, [0, -0.04, -0.02], [0.12, 0, 0]),
+      xfTorus(0.035, 0.006, [0, 0.0, -0.57])]), M.metal));
     const sm = new THREE.MeshBasicMaterial({ color: 0xe0d8c0 }), sg = new THREE.CylinderGeometry(0.0028, 0.0028, 1, 4);
     this.s1 = new THREE.Mesh(sg, sm); this.s2 = new THREE.Mesh(sg, sm); g.add(this.s1, this.s2);
-    this.arrow = mesh([gCyl(0.006, 0.006, 0.36, 0x4a3018, [0, 0, -0.18], [Math.PI / 2, 0, 0], 1, 5), gCone(0.013, 0.05, 0xb0b4bc, [0, 0, -0.385], [-Math.PI / 2, 0, 0], 1, 5),
-      gBox(0.03, 0.003, 0.08, 0x8a1c1c, [0, 0.004, -0.05])], M.flat);
+    this.arrow = mesh(bw('crossbow.bolt', 'flat', [gCyl(0.006, 0.006, 0.36, 0x4a3018, [0, 0, -0.18], [Math.PI / 2, 0, 0], 1, 5), gCone(0.013, 0.05, 0xb0b4bc, [0, 0, -0.385], [-Math.PI / 2, 0, 0], 1, 5),
+      gBox(0.03, 0.003, 0.08, 0x8a1c1c, [0, 0.004, -0.05])]), M.flat);
     this.arrow.position.set(0, 0.044, -0.13); g.add(this.arrow);
     this.muzzle.position.set(0, 0.04, -0.55); g.add(this.muzzle);
     this.root.add(g);
     // halberd (right mouse button while not aiming is "aim"; halberd is on F / middle)
     const h = (this.melee = new THREE.Group());
-    h.add(mesh([gCyl(0.017, 0.017, 2.0, 0x5a3a1e, [0, 0, -0.3], [Math.PI / 2, 0, 0], 1, 6),
+    h.add(mesh([...bw('halberd', 'flat', [gCyl(0.017, 0.017, 2.0, 0x5a3a1e, [0, 0, -0.3], [Math.PI / 2, 0, 0], 1, 6)]),
       fist([0, -0.012, 0.25], [Math.PI / 2, 0, Math.PI], 1.1), fist([0, -0.012, -0.2], [Math.PI / 2, 0, Math.PI], 1.1, -1),
       ...this.arm(this.sleeve, [0.08, -0.14, 0.42], [1.1, 0, 0.3], 0.38), ...this.arm(this.sleeve, [-0.12, -0.14, 0.0], [1.0, 0, -0.5], 0.38)], M.flat));
-    h.add(mesh([gBox(0.01, 0.3, 0.26, 0xd4d9df, [0, -0.13, -1.12]), gCone(0.028, 0.42, 0xd4d9df, [0, 0, -1.5], [-Math.PI / 2, 0, 0], 1, 6),
-      gBox(0.01, 0.1, 0.1, 0xd4d9df, [0, 0.07, -1.14], [0.6, 0, 0]), gBox(0.03, 0.03, 0.3, 0x8a8f96, [0, 0, -1.15])], M.metal));
+    h.add(mesh(bw('halberd', 'metal', [gBox(0.01, 0.3, 0.26, 0xd4d9df, [0, -0.13, -1.12]), gCone(0.028, 0.42, 0xd4d9df, [0, 0, -1.5], [-Math.PI / 2, 0, 0], 1, 6),
+      gBox(0.01, 0.1, 0.1, 0xd4d9df, [0, 0.07, -1.14], [0.6, 0, 0]), gBox(0.03, 0.03, 0.3, 0x8a8f96, [0, 0, -1.15])]), M.metal));
     h.visible = false;
     this.meleeDur = 0.55; this.meleeAt = 0.38; this.meleeRange = 3.7; this.meleeCone = 0.72; this.meleeDmg = 95; this.meleeStyle = 'thrust';
   }
@@ -638,12 +650,13 @@ class Weapon {
     this.ammo = this.mag = 5; this.canAim = true; this.aimFov = 15; this.scope = true; this.cuff = this.cuffIn ?? 0x5a5a34;
     this.hip = new THREE.Vector3(0.16, -0.18, -0.4); this.ads = new THREE.Vector3(0, -0.11, -0.3);
     const g = (this.gun = new THREE.Group()), D = 0x2e3136, L = 0x5a5f68, W = 0x6a4426, X = Math.PI / 2;
-    g.add(mesh([gBox(0.045, 0.06, 0.62, W, [0, -0.02, -0.2]), gBox(0.045, 0.1, 0.3, W, [0, -0.045, 0.22], [0.12, 0, 0]), gBox(0.04, 0.03, 0.3, W, [0, 0.0, -0.6]),
+    const bl = this.noScope ? bw : (n, m, own) => own;      // Blender version: the plain rifle is a lever-action carbine
+    g.add(mesh([...bl('carbine', 'flat', [gBox(0.045, 0.06, 0.62, W, [0, -0.02, -0.2]), gBox(0.045, 0.1, 0.3, W, [0, -0.045, 0.22], [0.12, 0, 0]), gBox(0.04, 0.03, 0.3, W, [0, 0.0, -0.6])]),
       fist([0.004, -0.07, 0.1], [-0.3, 0, 0], 1.05), ...this.arm(this.sleeve, [0.04, -0.17, 0.29], [1.2, 0, 0.14], 0.32),
       fist([0, -0.055, -0.32], [X, 0, Math.PI], 1.05, -1), ...this.arm(this.sleeve, [-0.1, -0.17, -0.12], [1.05, 0, -0.5], 0.38)], M.flat));
-    g.add(mesh([gCyl(0.011, 0.012, 0.86, D, [0, 0.022, -0.5], [X, 0, 0], 1, 8), gBox(0.03, 0.035, 0.2, D, [0, 0.022, 0.0]), gCyl(0.007, 0.007, 0.07, L, [0.04, 0.02, 0.04], [0, 0, X], 1, 5), gSph(0.014, L, [0.078, 0.018, 0.04]),
+    g.add(mesh(bl('carbine', 'metal', [gCyl(0.011, 0.012, 0.86, D, [0, 0.022, -0.5], [X, 0, 0], 1, 8), gBox(0.03, 0.035, 0.2, D, [0, 0.022, 0.0]), gCyl(0.007, 0.007, 0.07, L, [0.04, 0.02, 0.04], [0, 0, X], 1, 5), gSph(0.014, L, [0.078, 0.018, 0.04]),
       ...(this.noScope ? [gBox(0.02, 0.022, 0.02, L, [0, 0.046, -0.02])] : [gCyl(0.018, 0.018, 0.26, D, [0, 0.075, -0.05], [X, 0, 0], 1, 10), gCyl(0.024, 0.024, 0.05, D, [0, 0.075, -0.2], [X, 0, 0], 1, 10), gBox(0.012, 0.03, 0.02, L, [0, 0.05, -0.1]), gBox(0.012, 0.03, 0.02, L, [0, 0.05, 0.02])]),
-      gBox(0.004, 0.016, 0.01, L, [0, 0.042, -0.92])], M.metal));
+      gBox(0.004, 0.016, 0.01, L, [0, 0.042, -0.92])]), M.metal));
     this.muzzle.position.set(0, 0.022, -0.94); this.flash.position.set(0, 0.022, -1.0); g.add(this.muzzle, this.flash);
     this.root.add(g);
   }
@@ -827,29 +840,30 @@ class Weapon {
   /** A straight sword: the xiphos of Ithaca, the long blade of the Norse. */
   addSword(M) {
     const k = (this.melee = new THREE.Group()), len = 0.58;
-    k.add(mesh([gBox(0.03, 0.17, 0.036, 0x3a2414, [0, 0, 0]), gBox(0.15, 0.03, 0.045, 0xc9a050, [0, 0.095, 0]), gSph(0.03, 0xc9a050, [0, -0.1, 0]),
+    k.add(mesh([...bw('sword', 'flat', [gBox(0.03, 0.17, 0.036, 0x3a2414, [0, 0, 0]), gBox(0.15, 0.03, 0.045, 0xc9a050, [0, 0.095, 0]), gSph(0.03, 0xc9a050, [0, -0.1, 0])]),
       fist([0, 0, 0], [0, 0, 0], 1.05), ...this.arm(this.sleeve, [0.06, -0.22, 0.14], [0.6, 0, 0.3], 0.4)], M.flat));
-    k.add(mesh([gBox(0.008, len, 0.06, 0xdfe4ea, [0, 0.11 + len / 2, 0])], M.metal));
+    k.add(mesh(bw('sword', 'metal', [gBox(0.008, len, 0.06, 0xdfe4ea, [0, 0.11 + len / 2, 0])]), M.metal));
     k.visible = false;
     this.meleeDur = 0.4; this.meleeAt = 0.42; this.meleeRange = 3.0; this.meleeCone = 0.55; this.meleeDmg = 100; this.meleeStyle = 'cut';
   }
   /** A curved cavalry sabre with a brass hand guard. */
   addSabre(M) {
     const k = (this.melee = new THREE.Group()), blade = [];
-    k.add(mesh([gBox(0.03, 0.16, 0.034, 0x2a1c12, [0, 0, 0]), fist([0, 0, 0], [0, 0, 0], 1.05), ...this.arm(this.sleeve, [0.06, -0.22, 0.14], [0.6, 0, 0.3], 0.4)], M.flat));
+    const bn = this.game.def && this.game.def.id === 'japan' ? 'katana' : 'sabre';      // Blender version: in Kagemori the blade taken from a rōnin is a katana
+    k.add(mesh([...bw(bn, 'flat', [gBox(0.03, 0.16, 0.034, 0x2a1c12, [0, 0, 0])]), fist([0, 0, 0], [0, 0, 0], 1.05), ...this.arm(this.sleeve, [0.06, -0.22, 0.14], [0.6, 0, 0.3], 0.4)], M.flat));
     for (let i = 0; i < 8; i++) { const a = i * 0.045; blade.push(gBox(0.007, 0.09, 0.05, 0xdfe4ea, [0, 0.14 + i * 0.085, -Math.pow(i, 1.6) * 0.006], [a, 0, 0])); }
     blade.push(gBox(0.1, 0.025, 0.05, 0xc9a050, [0, 0.09, 0.01]), xfTorus(0.06, 0.006, [0, 0.03, 0.05]));
-    k.add(mesh(blade, M.metal)); k.visible = false;
+    k.add(mesh(bw(bn, 'metal', blade), M.metal)); k.visible = false;
     this.meleeDur = 0.36; this.meleeAt = 0.42; this.meleeRange = 2.9; this.meleeCone = 0.45; this.meleeDmg = 95; this.meleeStyle = 'cut';
   }
   /** The halberd of the Waldstätten: a long thrust. */
   addHalberd(M) {
     const h = (this.melee = new THREE.Group());
-    h.add(mesh([gCyl(0.017, 0.017, 2.0, 0x5a3a1e, [0, 0, -0.3], [Math.PI / 2, 0, 0], 1, 6),
+    h.add(mesh([...bw('halberd', 'flat', [gCyl(0.017, 0.017, 2.0, 0x5a3a1e, [0, 0, -0.3], [Math.PI / 2, 0, 0], 1, 6)]),
       fist([0, -0.012, 0.25], [Math.PI / 2, 0, Math.PI], 1.1), fist([0, -0.012, -0.2], [Math.PI / 2, 0, Math.PI], 1.1, -1),
       ...this.arm(this.sleeve, [0.08, -0.14, 0.42], [1.1, 0, 0.3], 0.38), ...this.arm(this.sleeve, [-0.12, -0.14, 0.0], [1.0, 0, -0.5], 0.38)], M.flat));
-    h.add(mesh([gBox(0.01, 0.3, 0.26, 0xd4d9df, [0, -0.13, -1.12]), gCone(0.028, 0.42, 0xd4d9df, [0, 0, -1.5], [-Math.PI / 2, 0, 0], 1, 6),
-      gBox(0.01, 0.1, 0.1, 0xd4d9df, [0, 0.07, -1.14], [0.6, 0, 0]), gBox(0.03, 0.03, 0.3, 0x8a8f96, [0, 0, -1.15])], M.metal));
+    h.add(mesh(bw('halberd', 'metal', [gBox(0.01, 0.3, 0.26, 0xd4d9df, [0, -0.13, -1.12]), gCone(0.028, 0.42, 0xd4d9df, [0, 0, -1.5], [-Math.PI / 2, 0, 0], 1, 6),
+      gBox(0.01, 0.1, 0.1, 0xd4d9df, [0, 0.07, -1.14], [0.6, 0, 0]), gBox(0.03, 0.03, 0.3, 0x8a8f96, [0, 0, -1.15])]), M.metal));
     h.visible = false;
     this.meleeDur = 0.55; this.meleeAt = 0.38; this.meleeRange = 3.7; this.meleeCone = 0.72; this.meleeDmg = 95; this.meleeStyle = 'thrust';
   }

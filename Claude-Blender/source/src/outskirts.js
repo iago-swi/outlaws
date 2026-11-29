@@ -264,7 +264,7 @@ function house(ctx, st, x, z, ry, w, d, R, out) {
 /** The trees of the chapter's kind over the new ground (instanced), each with a trunk to bump into. */
 function plant(W, root, M, st, trees, index) {
   if (!trees.length || st.tree === 'none') return;
-  const geo = st.tree === 'pine' ? K.pineGeo() : st.tree === 'cactus' ? K.cactusGeo() : K.blobTreeGeo({ leaf: st.leaf, trunk: 0x4a3424, h: 5, spread: 2.6, seed: index + 3 });
+  const geo = st.tree === 'pine' ? K.pineGeo() : st.tree === 'cactus' ? K.cactusGeo() : K.blobTreeGeo({ leaf: st.leaf, trunk: 0x4a3424, h: 5, spread: 2.6, seed: index + 3, far: true });
   root.add(K.instanced(geo, M.flat, trees, { cast: true }));
   for (const t of trees) W.addCyl(t.x, t.z, 0.3 * t.s, t.y, t.y + 3);
 }

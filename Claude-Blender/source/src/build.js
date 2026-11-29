@@ -7,6 +7,7 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { TriBVH } from './bvh.js';
 import { clamp } from './util.js';
+import { blendGeo } from './blend.js';
 
 const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e = new THREE.Euler();
 const _p = new THREE.Vector3(), _s = new THREE.Vector3(), _c = new THREE.Color();
@@ -28,6 +29,11 @@ export function xf(geo, p = [0, 0, 0], r = [0, 0, 0], s = 1, c = 0xffffff) {
   if (typeof s === 'number') _s.setScalar(s); else _s.set(s[0], s[1], s[2]);
   g.applyMatrix4(_m.compose(_p, _q, _s));
   if (!g.attributes.color) paint(g, c);
+  else if (g.userData.tint) {                               // Blender version: a shape that brings its own shade (a rock) is tinted, not painted over
+    _c.set(c); const a = g.attributes.color.array;
+    for (let i = 0; i < a.length; i += 3) { a[i] *= _c.r; a[i + 1] *= _c.g; a[i + 2] *= _c.b; }
+    g.userData.tint = false;
+  }
   if (!g.attributes.uv) g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(g.attributes.position.count * 2), 2));
   for (const k of Object.keys(g.attributes)) if (!['position', 'normal', 'uv', 'color'].includes(k)) g.deleteAttribute(k);
   return g;
@@ -119,6 +125,10 @@ export function rockGeo(seed = 1, detail = 1) {
     pos.setXYZ(i, x * k, y * k * 0.75, z * k);
   }
   g.computeVertexNormals();
+  if (detail < 2) {                                         // Blender version: one of six broken boulders (or three pebbles), white, with its own shade.
+    const n = Math.abs(Math.round(seed)), b = blendGeo('nature', detail ? 'rock' + n % 6 : 'pebble' + n % 3);
+    if (b) { g.computeBoundingSphere(); b.boundingSphere = g.boundingSphere; b.userData.tint = true; b.userData.like = g; return b; }      // Where it can be bumped into is still decided on the game's own rock (Builder.geo, Game.rockColliders)
+  }
   return g;
 }
 
@@ -232,7 +242,8 @@ export class Builder {
     const q = xf(g, p, r, s, c);
     if (q.userData.prim && !q.userData.prim.p) q.userData.prim = { ...q.userData.prim, p: p || [0, 0, 0], r: r || [0, 0, 0], s: s ?? 1 };
     if (mat.userData.rocky && !this.cur) {               // a standing stone or a small rock with nothing to bump into: it gets a collider
-      q.computeBoundingBox(); const b = q.boundingBox, cx = (b.min.x + b.max.x) / 2, cz = (b.min.z + b.max.z) / 2, rad = Math.max(b.max.x - b.min.x, b.max.z - b.min.z) / 2;
+      const like = q.userData.like ? xf(q.userData.like.clone(), p, r, s) : q;
+      like.computeBoundingBox(); const b = like.boundingBox, cx = (b.min.x + b.max.x) / 2, cz = (b.min.z + b.max.z) / 2, rad = Math.max(b.max.x - b.min.x, b.max.z - b.min.z) / 2;
       const W = this.world;
       if (b.max.y - b.min.y > 0.6 && rad > 0.2 && rad < 1.0 && b.max.y - W.height(cx, cz) > 0.6 && !W.cyls.some((k) => Math.abs(k.x - cx) < rad && Math.abs(k.z - cz) < rad) && !W.inBox(cx, cz, b.min.y, b.max.y - b.min.y)) W.addCyl(cx, cz, rad * 0.75, b.min.y, b.max.y);
     }

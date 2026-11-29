@@ -1,8 +1,8 @@
 # Lone Hand — Blender trial
 
-**Version 0.3.0** · [What changed (changelog)](CHANGELOG.md) · built from [Lone Hand 2.7.0](../Claude/)
+**Version 0.4.0** · [What changed (changelog)](CHANGELOG.md) · built from [Lone Hand 2.7.0](../Claude/)
 
-A trial: what does *Lone Hand* look like when its people and its buildings come from
+A trial: what does *Lone Hand* look like when its people, its buildings, its weapons, its trees and its animals come from
 [Blender](https://www.blender.org/) instead of being put together from coloured shapes by the game's own code?
 Three of the nine chapters are done this way, and only these three can be played here: **Dry Gulch**, **Kagemori**
 and **Uri**. The other six are greyed out on the title screen; play them in [Lone Hand](../Claude/). The game
@@ -16,13 +16,19 @@ The game of record is still [Lone Hand](../Claude/). Nothing in its folder was c
 
 ![The landmarks before and after: the train of Dry Gulch, its church and the headframe of the mine; the shrine, the pagoda and the castle of Kagemori; the keep and the mill of Uri](landmarks.jpg)
 
+![Before and after: the revolver, the crossbow and the katana in the hand; horses, a cow, a cherry tree; the castle of Kagemori and the keep of Uri](arms-and-nature.jpg)
+
 ## What comes from Blender
 
 | | Dry Gulch | Kagemori | Uri |
 | --- | --- | --- | --- |
 | People, **modelled** | all 12 looks: outlaws, the boss, the three heroes, the three duel villains, townspeople, the priest | all 14 looks: ninja, rōnin, archers, the Iron Rōnin, heroes, villains, villagers, komusō, geisha | all 13 looks: Habsburg soldiers, knights, the bailiff, heroes, villains, villagers, the monk |
 | Houses, **modelled** | the 12 houses of Main Street, inside and out | the 6 houses built on one plan: tea house, farmhouses, dōjō, hermitage | the 2 chalets and the 4 barns on staddle stones |
-| Everything else that stands, **reworked** | 1 686 shapes: church, station, barn, corral, water tower, windmill, mine, fences, bridge, furniture | 791 shapes: shrine, pagoda, castle, gates, bridges, lanterns, furniture | 1 067 shapes: chapel, keep, mill, camp, palisade, landing, tower, fences, furniture |
+| Landmarks, **modelled** | the train, the headframe and the ore cart of the mine, the wheel of the windmill | the castle: base, wall and keep of three storeys | the keep above the masons' store, with its merlons |
+| Everything else that stands, **reworked** | 1 686 shapes: church, station, barn, corral, water tower, windmill, mine, fences, bridge, furniture | 726 shapes: shrine, pagoda, gates, bridges, lanterns, furniture | 1 055 shapes: chapel, the keep's ground floor, mill, camp, palisade, landing, tower, fences, furniture |
+| Weapons and hands, **modelled** | revolver, carbine, sabre | katana, long bow and arrow | crossbow and bolt, halberd, sword |
+| Plants and rocks, **modelled** | saguaro, sagebrush, boulders | cherry, maple and pine, bushes, boulders | fir, boulders |
+| Animals, **modelled** | horses, a mule, hens | the ox | cows, a goat, mules |
 
 Two ways of using Blender, and the difference shows:
 
@@ -42,6 +48,13 @@ Two ways of using Blender, and the difference shows:
 - **Landmarks, redrawn.** Ten places stand out and got more than the general rework: in Dry Gulch the church, the
   railroad (the station and the train), the water tower and the mine; in Kagemori the shrine, the pagoda and the
   castle; in Uri the chapel, the keep and the mill.
+  - *The castle of Kagemori and the keep of Uri* are models of their own since 0.4.0 (`landmark.py`), because dressing
+    their walls changed little: they were stacked blocks. The castle stands on a base of great stones that leans in,
+    steeper towards the top, with long stones laid crosswise up its corners; its keep has white plaster over black
+    boards, barred windows, rafters under each curved roof, a gable front and back and the gilded fish on the ridge.
+    The keep of Uri, above the masons' store, is laid in courses of ashlar with long and short stones up the corners,
+    arrow loops and the holes of the scaffold; one of its merlons is still to be built. Both stand on the game's own
+    plan and keep its colliders.
   - *The train* is modelled anew (`extras.py`): an engine with a banded boiler, a flared stack, domes, a bell, a
     headlamp, spoked wheels and a slatted cow-catcher; a tender heaped with coal; a boarded boxcar; a coach with lit
     windows. The game moves it as before.
@@ -52,17 +65,27 @@ Two ways of using Blender, and the difference shows:
     the plane has its doors and windows, which side is outside. Then each wall gets what the boxes never had, in
     the manner of the place: surrounds to doors and windows (pointed hoods on the wooden church, stone lintels and
     sills in Uri, dark frames in Kagemori), a plinth, a cornice, corner boards or quoins, a timber frame on
-    plaster, rafters under every curved roof. The gain is plain on the church, the pagoda, the shrine and the mill;
-    it is small on the castle and the keep, which are stacked blocks rather than walls with openings and would
-    need a model of their own.
+    plaster, rafters under every curved roof. The gain is plain on the church, the pagoda, the shrine and the mill.
+- **Weapons and hands** (`arms.py`). Each is modelled in the very space the game builds its own in, part by part: the
+  hand that grips a handle, the forearm (a sleeve with folds and a cuff, in the hero's colours), the revolver with
+  its drum and its hammer as parts of their own, the bow and its arrow, the crossbow and its bolt. The game swaps
+  its shapes for these and moves them as before: the drum still turns, the string is still drawn. The figures carry
+  the same models, turned into the space of the right arm.
+- **Plants, rocks and animals** (`nature.py`). The game draws one saguaro, one fir, one boulder many times over, and
+  each animal is a shape of its own that breathes, runs and falls: only the shape is replaced. Colours the game
+  chooses (a horse's coat and mane, a cow's two colours, the leaves of a cherry or a maple) stay the game's: the
+  model is white there. Where a tree, a rock or an animal can be bumped into is still decided on the game's own
+  shape, so nothing stands in the way that did not before.
 
 In both cases the game keeps its own colliders: you enter the same doors, climb the same ladders and stand on the
 same roofs. The reworked wooden walls can still be shot through and broken, as in Lone Hand.
 
 ## What does not
 
-- Terrain, trees and plants, rocks, animals, water, the sky.
-- Weapons, in the hands of the figures and in the player's own; glass, cloth, paper screens, lamps.
+- Terrain, grass and flowers, the bamboo of Kagemori, buttes and cliffs, water, the sky.
+- The throwing stars, the blowgun, what is thrown from the bag (dynamite, stones) and what heals: the hand that holds
+  them is Blender's, the thing is the game's. Glass, cloth, paper screens, lamps.
+- An animal that turns on you becomes an enemy, and that enemy is the game's own figure.
 - Small things that break at a touch (bottles, cups, tools) and what the levels made breakable themselves
   (crates, barrels, tables): they are the game's, and break as before.
 - The walls of the *modelled* houses (Main Street, the chalets, the barns) cannot be shot through or broken:
@@ -83,30 +106,37 @@ Add these to the address of the game:
 ## Figures
 
 Measured on the laptop named in Lone Hand's README (Intel Arc 140V), 1920 × 1080, high graphics, 30 enemies,
-from the place where the chapter starts; two runs of three seconds each. The machine was warm: read the two
-columns against each other, not against Lone Hand's own table.
+from the place where the chapter starts; two runs of three seconds each. Read the two columns against each
+other, not against Lone Hand's own table.
 
 | | Dry Gulch | Kagemori | Uri |
 | --- | --- | --- | --- |
-| Frames per second, Blender | 75 / 73 | 54 / 54 | 74 / 68 |
-| Frames per second, classic | 90 / 90 | 59 / 59 | 80 / 77 |
-| Triangles drawn, Blender | 2.04 million | 1.36 million | 2.95 million |
-| Triangles drawn, classic | 0.95 million | 0.66 million | 2.01 million |
-| Draw calls, Blender | 400 | 280 | 420 |
-| Draw calls, classic | 830 | 590 | 850 |
+| Frames per second, Blender | 81 / 75 | 59 / 59 | 66 / 71 |
+| Frames per second, classic | 106 / 112 | 65 / 65 | 87 / 86 |
+| Triangles drawn, Blender | 2.40 million | 1.64 million | 3.35 million |
+| Triangles drawn, classic | 0.95 million | 0.67 million | 2.01 million |
+| Draw calls, Blender | 440 | 290 | 400 |
+| Draw calls, classic | 800 | 600 | 850 |
+
+Since 0.4.0 these are measured in a Chrome without a window, which is not held to the screen's 120 pictures a second:
+the numbers are higher than those of 0.3.0 for the same game. Measured the same way, 0.3.0 gave 71 / 73, 56 / 54
+and 69 / 59: the weapons, plants and animals of 0.4.0 cost nothing that can be measured. The distance to the game
+without Blender is what it was: about a quarter in Dry Gulch, a tenth in Kagemori, a fifth in Uri.
 
 | Model file | Contents | Size in the page |
 | --- | --- | --- |
 | `people.lhm` | 61 parts, 23 364 vertices, 35 848 triangles | 259 KB |
-| `west.lhm` | 12 houses, the train, the headframe, the ore cart: 162 838 vertices, 185 492 triangles | 1 672 KB |
-| `japan.lhm` | 6 houses, 33 241 vertices, 45 008 triangles | 374 KB |
-| `swiss.lhm` | 2 chalets and a barn, 24 947 vertices, 31 774 triangles | 269 KB |
+| `west.lhm` | 12 houses, the train, the headframe, the ore cart, the windmill's wheel: 164 344 vertices, 186 656 triangles | 1 682 KB |
+| `japan.lhm` | 6 houses and the castle, 67 732 vertices, 78 138 triangles | 693 KB |
+| `swiss.lhm` | 2 chalets, a barn and the keep, 34 788 vertices, 39 318 triangles | 351 KB |
 | `west-scenery.lhm` | 1 686 shapes, 122 594 vertices, 102 232 triangles | 820 KB |
-| `japan-scenery.lhm` | 791 shapes, 98 520 vertices, 100 804 triangles | 915 KB |
-| `swiss-scenery.lhm` | 1 067 shapes, 76 154 vertices, 66 642 triangles | 626 KB |
+| `japan-scenery.lhm` | 726 shapes, 83 242 vertices, 83 472 triangles | 752 KB |
+| `swiss-scenery.lhm` | 1 055 shapes, 75 437 vertices, 65 774 triangles | 622 KB |
+| `arms.lhm` | the hand, the forearm, 8 weapons in the hand and 7 as the figures carry them: 23 067 vertices, 27 688 triangles | 214 KB |
+| `nature.lhm` | 9 rocks, 2 bushes, saguaro, fir, 3 broadleaf trees, 5 animals: 13 785 vertices, 21 099 triangles | 180 KB |
 
-The game is still one file, `index.html`: 8.8 MB instead of 2.2 MB (5.7 MB instead of 0.9 MB when a web server
-compresses it). Reading the models takes about 0.4 seconds when the game starts.
+The game is still one file, `index.html`: 9.6 MB instead of 2.2 MB (6.3 MB instead of 0.9 MB when a web server
+compresses it). Reading the models takes about half a second when the game starts.
 
 ## Run it
 
@@ -119,9 +149,9 @@ How to play: see [Lone Hand's README](../Claude/README.md).
 - **Scripts, not files drawn by hand.** `source/blender/` holds the Python scripts that Blender 5.3 runs without
   its window: `people.py` (the library of parts), `town.py` (Main Street, from the options of the game's `bld()`,
   kept in `west.json`), `village.py` (the Japanese houses, the chalets, the barn), `extras.py` (the train, the headframe,
-  the ore cart), `refine.py` (the rework of everything else, from `dump/<chapter>.json`), `dress.py` (the landmarks'
-  walls and roofs), `lib.py` (lofts, lathes, the mesh), `pack.py` (shading and the
-  model file). Blender bevels the woodwork and weights the normals; the scripts bake ambient occlusion into the
+  the ore cart), `landmark.py` (the castle, the keep, the windmill's wheel), `arms.py` (hands and weapons), `nature.py`
+  (plants, rocks, animals), `refine.py` (the rework of everything else, from `dump/<chapter>.json`), `dress.py` (the
+  landmarks' walls and roofs), `lib.py` (lofts, lathes, the mesh), `pack.py` (shading and the model file). Blender bevels the woodwork and weights the normals; the scripts bake ambient occlusion into the
   vertices with Blender's ray casting.
 - **The model file** (`.lhm`, see `pack.py`): positions as 16-bit numbers, normals and colours as bytes, deflated;
   about a tenth of the size of the same model as glTF. `source/src/blend.js` reads it with the browser's own
@@ -134,6 +164,9 @@ How to play: see [Lone Hand's README](../Claude/README.md).
   model file holds the Blender version of every shape under the same signature, as a range of triangles of its
   own. A shape whose signature is found is replaced; one that is not goes into the scenery as it is, so nothing
   can go missing. A wall the game can break keeps its piece and is given the range of its Blender triangles.
+- **Weapons, plants, rocks, animals in the game**: `blendGeo()` hands the game a model as a plain shape of its own, tinted
+  where the model names a colour (`flat@coat`, `flat@sleeve`); the game then treats it as it treats its own shapes
+  (merged into a weapon, drawn many times over as a tree, given to an animal).
 - **To the game they are scenery like any other**: plain triangles in the game's own materials, so shots, lines of
   sight and standing on roofs work on them as before.
 - **Build**: in `source/`, `"C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" --background --factory-startup --python blender/build.py`

@@ -46,7 +46,8 @@ function prepBuilding({ head, A }) {
       U[k * 2] = A.uv[v * 2] / 1024; U[k * 2 + 1] = A.uv[v * 2 + 1] / 1024;
     }
     if (!sets.has(g.name)) sets.set(g.name, []);
-    sets.get(g.name).push({ mat: g.mat, P, N, U, C });
+    const [mat, zone] = g.mat.split('@');                    // 'flat@sleeve': a colour the game chooses (see blendGeo)
+    sets.get(g.name).push({ mat, zone, P, N, U, C });
   }
   return { head, sets };
 }
@@ -213,6 +214,34 @@ export function blendGroup(file, name, M) {
     grp.add(m);
   }
   return grp;
+}
+/**
+ * The object `name` of a model file as a fresh geometry of its own, in its own space: plain triangles with position, normal, uv and colour,
+ * ready for xf() and merge(). o.mat: only its triangles in that material. o.c: a colour its own are multiplied by, or one for each of its
+ * named zones ({ sleeve: 0x..., skin: 0x... }). o.mirror: turned over in x (a left hand from the right one). null when there is none.
+ */
+export function blendGeo(file, name, o = {}) {
+  const set = BL.live && BL.models[file] && BL.models[file].sets && BL.models[file].sets.get(name);
+  if (!set) return null;
+  const list = set.filter((g) => !o.mat || g.mat === o.mat);
+  let n = 0; for (const g of list) n += g.P.length / 3;
+  if (!n) return null;
+  const P = new Float32Array(n * 3), N = new Float32Array(n * 3), U = new Float32Array(n * 2), C = new Float32Array(n * 3);
+  let at = 0;
+  for (const g of list) {
+    const m = g.P.length / 3, tint = typeof o.c === 'object' ? o.c[g.zone] : o.c;
+    P.set(g.P, at * 3); N.set(g.N, at * 3); U.set(g.U, at * 2); C.set(g.C, at * 3);
+    if (tint !== undefined) { _c.set(tint); for (let i = at; i < at + m; i++) { C[i * 3] *= _c.r; C[i * 3 + 1] *= _c.g; C[i * 3 + 2] *= _c.b; } }
+    at += m;
+  }
+  if (o.mirror) {
+    for (let i = 0; i < n; i++) { P[i * 3] = -P[i * 3]; N[i * 3] = -N[i * 3]; }
+    const sw = (A, k, i, j) => { for (let q = 0; q < k; q++) { const t = A[i * k + q]; A[i * k + q] = A[j * k + q]; A[j * k + q] = t; } };
+    for (let i = 0; i < n; i += 3) { sw(P, 3, i + 1, i + 2); sw(N, 3, i + 1, i + 2); sw(U, 2, i + 1, i + 2); sw(C, 3, i + 1, i + 2); }
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(P, 3)); geo.setAttribute('normal', new THREE.BufferAttribute(N, 3)); geo.setAttribute('uv', new THREE.BufferAttribute(U, 2)); geo.setAttribute('color', new THREE.BufferAttribute(C, 3));
+  return geo;
 }
 /** One mesh per material for everything placed since the last call. They are plain triangles in the game's own
  *  materials, like the merged scenery: shots and sight lines stop at them, and their roofs can be stood on. */

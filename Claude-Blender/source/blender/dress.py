@@ -9,7 +9,7 @@ from refine import bar_box
 
 LANDMARKS = {
     'west': [dict(name='church', x=62, z=-27, r=13), dict(name='depot', x=0, z=-50, r=22), dict(name='tower', x=-52, z=-17, r=9), dict(name='mine', x=-86, z=47, r=13)],
-    'japan': [dict(name='shrine', x=0, z=-48, r=17), dict(name='pagoda', x=-21.5, z=-49.5, r=8), dict(name='castle', x=70, z=-58, r=14)],
+    'japan': [dict(name='shrine', x=0, z=-48, r=17), dict(name='pagoda', x=-21.5, z=-49.5, r=8)],          # the castle is a model of its own (landmark.py)
     'swiss': [dict(name='chapel', x=-44, z=14, r=10), dict(name='keep', x=62, z=-47, r=10), dict(name='mill', x=48.6, z=13.2, r=10)],
 }
 WALLS = ('wood', 'plaster', 'stone')

@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import { xf, merge } from './build.js';
 import { clamp, damp, TAU } from './util.js';
-import { BL, blendHumanoid } from './blend.js';
+import { BL, blendHumanoid, blendGeo } from './blend.js';
 
 // --- tiny shape helpers: each returns a coloured, positioned geometry --------
 export const gBox = (w, h, d, c, p, r, s) => xf(new THREE.BoxGeometry(w, h, d), p, r, s, c);
@@ -28,6 +28,8 @@ const STEEL = 0xc9ced6, DARKSTEEL = 0x555a62, WOODC = 0x6b4526;
 /** Weapon geometry in the right arm's local space (hand at y = -0.6). */
 function weaponParts(kind, flat, metal) {
   const X = Math.PI / 2;
+  { const f = blendGeo('arms', 'tp:' + kind, { mat: 'flat' }), m = blendGeo('arms', 'tp:' + kind, { mat: 'metal' });      // Blender version: the modelled weapon, already in the arm's space
+    if (f || m) { if (f) flat.push(f); if (m) metal.push(m); return; } }
   switch (kind) {
     case 'revolver':
       flat.push(gBox(0.035, 0.11, 0.05, WOODC, [0, -0.6, -0.035], [0.3, 0, 0]));
