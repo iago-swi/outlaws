@@ -745,6 +745,7 @@ function build({ game, gfx, world, B, M, root, rand, shared }) {
   let mesaN = 0;
   const mesa = (x, z, rx, rz, h, ry) => {
     const y0 = world.height(x, z) - 4, bands = [0x9a4a2e, 0xb8623a, 0xc98a5a, 0xa85436, 0xd09a6a];
+    if (x === -170 && z === -60) { const tg = farGeo('mesa.tunnel'); if (tg) { B.geo(M.rock, tg, [x, y0, z]); return; } }      // Blender version: the mesa the railway runs into has a tunnel cut for it
     { const fg = farGeo(rx < 30 ? 'mesa2' : 'mesa' + mesaN++ % 2); if (fg) { B.geo(M.rock, fg, [x, y0, z], [0, ry, 0], [rx, h, rz]); return; } }      // Blender version: a skirt of fallen rock, fluted cliffs in five beds, a cap
     let y = y0, k = 1;
     B.geo(M.rock, new THREE.CylinderGeometry(0.8, 1.6, 1, 9), [x, y0 + h * 0.2, z], [0, ry, 0], [rx, h * 0.4, rz], 0x9a5a3a);
@@ -776,6 +777,12 @@ function build({ game, gfx, world, B, M, root, rand, shared }) {
   { const inB = (x, z) => (x > -10 && x < 22 && z > 33 && z < 64) || (x > 27 && x < 33 && z > 34.5 && z < 41) || (x > -19 && x < -7 && z > 31 && z < 39);      // nothing grows through the butte, the cellar or the ruin
     for (const L of [cacti, rocks, sage, tufts]) for (const it of L) if (inB(it.x, it.z)) it.s = 0;
     world.cyls = world.cyls.filter((c) => !inB(c.x, c.z)); }
+  { // Blender trial 0.5.1: nothing stands on the railway. A rock, a cactus or a bush is taken away when its edge reaches the rails
+    // (the rule above looks at its middle only, so that a big one could lie half across them).
+    for (const [L, rad] of [[cacti, 1.1], [rocks, 1.15], [sage, 1.0]]) for (const it of L) {
+      const s = Array.isArray(it.s) ? Math.max(it.s[0], it.s[2]) : it.s;
+      if (s && it.x > -200 && it.x < 93 && Math.abs(it.z + 50) < 1.9 + rad * s) { it.s = 0; world.cyls = world.cyls.filter((c) => Math.hypot(c.x - it.x, c.z - it.z) > 0.01); }
+    } }
   root.add(instanced(cactusGeo(), M.flat, cacti));
   root.add(instanced(rockGeo(3, 1), M.rock, rocks, { solid: true }));
   root.add(instanced(bushGeo('sage'), M.rock, sage, { cast: true }));

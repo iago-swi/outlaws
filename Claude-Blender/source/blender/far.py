@@ -68,6 +68,74 @@ def mesa(seed, slim=1.0):
     return S
 
 
+# The railway of Dry Gulch runs west into one of the mesas (the train comes out of it): that one is made in its place, at its
+# size, and a tunnel is cut through its skirt and into the rock where the track goes. Origin: the mesa's middle (the game's
+# x = -170, z = -60) at its foot; the track is the line z = +10, climbing over the dunes as the game lays it.
+TRACK = [(-140, 3.6), (-150, 4.9), (-160, 5.5), (-170, 5.2), (-180, 4.0), (-190, 4.1)]      # the ground under the track: (the game's x, height)
+Y0 = -0.11                                                                                    # the height the game puts the mesa's foot on
+
+
+def mesa_tunnel():
+    import bpy
+    from lib import make_mesh, paint, shade
+    from town import bar
+    S = mesa(3, 0.8)
+    S.f.append(tuple(range(60))); S.mat.append('flat'); S.uv.append(None)                    # closed underneath: a solid, to cut into
+    c, s = math.cos(0.6), math.sin(0.6)
+
+    def place(p):
+        x, y, z = p[0] * 22, p[1] * 38, p[2] * 18
+        return (x * c + z * s, y, -x * s + z * c)
+    S.v = [place(p) for p in S.v]
+    ob = make_mesh('mesa.tunnel', S, smooth_angle=25.0); paint(ob, S)
+    bpy.ops.object.select_all(action='DESELECT'); ob.select_set(True); bpy.context.view_layer.objects.active = ob
+    bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.mesh.normals_make_consistent(inside=False); bpy.ops.object.mode_set(mode='OBJECT')
+
+    def floor(X):                                              # the ground under the track at the model's x
+        gx = X - 170
+        for (xa, ha), (xb, hb) in zip(TRACK, TRACK[1:]):
+            if xb <= gx <= xa: return ha + (hb - ha) * (xa - gx) / (xa - xb) - Y0
+        return (TRACK[0][1] if gx > TRACK[0][0] else TRACK[-1][1]) - Y0
+    LO, HI, ZT, HW, END = 3.1, 11.3, 10.0, 2.3, -20.0          # the bore: from under the track to above the engine's stack; it ends inside the rock
+    mouth = None
+    X = 60.0
+    while X > END:                                             # where, coming from the east, the rock first stands higher than the bore
+        ok, loc, nrm, idx = ob.ray_cast((X, -ZT, 200.0), (0, 0, -1))
+        if ok and loc.z >= HI: mouth = X; break
+        X -= 0.25
+    me = bpy.data.meshes.new('bore')
+    P = [(x, -z, y) for y in (LO, HI) for (x, z) in ((END, ZT - HW), (62.0, ZT - HW), (62.0, ZT + HW), (END, ZT + HW))]
+    me.from_pydata(P, [], [(0, 3, 2, 1), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)]); me.update()
+    me.materials.append(bpy.data.materials.get('flat'))
+    col = me.color_attributes.new(name='Col', type='FLOAT_COLOR', domain='POINT')
+    for d in col.data: d.color = (0.035, 0.025, 0.02, 1.0)      # the dark of the tunnel
+    cutter = bpy.data.objects.new('bore', me); bpy.context.scene.collection.objects.link(cutter)
+    mod = ob.modifiers.new('cut', 'BOOLEAN'); mod.operation = 'DIFFERENCE'; mod.object = cutter; mod.solver = 'EXACT'
+    bpy.context.view_layer.objects.active = ob
+    bpy.ops.object.modifier_apply(modifier='cut')
+    bpy.data.objects.remove(cutter)
+    m0 = mouth or 24.0                                          # inside, the rock goes dark: from the mouth inward, within a few metres
+    cd = ob.data.color_attributes['Col'].data
+    for v in ob.data.vertices:
+        X, Zg, Y = v.co.x, -v.co.y, v.co.z
+        if X < m0 + 1.0 and abs(Zg - ZT) <= HW + 0.02 and LO - 0.02 <= Y <= HI + 0.02:
+            k = max(0.06, min(1.0, 1.0 - (m0 + 1.0 - X) / 5.0))
+            q = cd[v.index].color; cd[v.index].color = (q[0] * k, q[1] * k, q[2] * k, 1.0)
+    # timber sets at the mouth and in the cutting before it
+    T_ = Soup(); wd = lin(0x5a4030)
+    for i, X in enumerate([(mouth or 24.0) + 0.5 + k * 3.6 for k in range(3)]):
+        f = floor(X) - 0.2
+        for sz in (-1, 1): bar(T_, 'wood', (X - 0.2, f, ZT + sz * 2.02 - 0.2), (X + 0.2, f + 5.3, ZT + sz * 2.02 + 0.2), wd)
+        bar(T_, 'wood', (X - 0.24, f + 5.3, ZT - 2.5), (X + 0.24, f + 5.72, ZT + 2.5), lin(0x4a3424))
+        if i == 0: bar(T_, 'wood', (X - 0.06, f + 5.72, ZT - 2.3), (X + 0.06, f + 6.5, ZT + 2.3), lin(0x6a4a30))       # a board over the mouth
+    fr = make_mesh('mesa.tunnelFrames', T_, smooth_angle=30.0); paint(fr, T_)
+    bpy.ops.object.select_all(action='DESELECT'); ob.select_set(True); fr.select_set(True); bpy.context.view_layer.objects.active = ob
+    bpy.ops.object.join()
+    shade(ob, dist=9.0, strength=0.55, samples=40, eps=0.03)
+    print('TUNNEL mouth at', mouth, 'triangles', sum(len(p.vertices) - 2 for p in ob.data.polygons), flush=True)
+    return ob
+
+
 def hill(seed):
     """A wooded hill seen from afar: ridges run down from its top, hollows between them. White, the game gives the colour."""
     S = Soup(); segs, rings = 30, 11
@@ -218,6 +286,7 @@ def flower():
 def build():
     out = []
     for name, S in (('mesa0', mesa(1)), ('mesa1', mesa(2)), ('mesa2', mesa(3, 0.8))): out.append((name, fin(name, S, angle=25.0, ao=(0.4, 0.5))))
+    out.append(('mesa.tunnel', mesa_tunnel()))
     for i in range(3): out.append(('hill%d' % i, fin('hill%d' % i, hill(i + 1), angle=40.0, ao=(0.5, 0.45))))
     out.append(('volcano', fin('volcano', volcano(), angle=40.0, ao=(0.25, 0.45))))
     out.append(('culm', fin('culm', culm(), angle=60.0, ao=(0.01, 0.0))))

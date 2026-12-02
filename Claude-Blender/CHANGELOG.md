@@ -4,6 +4,15 @@ All notable changes to this trial are listed here, newest first.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); the numbers follow
 [Semantic Versioning](https://semver.org/). The trial is numbered apart from Lone Hand (see `VERSIONING.md`).
 
+## [0.5.1] - 2026-12-02
+
+### Fixed
+
+- **Dry Gulch: the railway no longer runs through rock.** West of town the track goes into one of the mesas, and since 0.5.0 the
+  foot of that mesa lay across the rails like a boulder, with the train driving through it. The mesa now has a tunnel: a cutting
+  shored with timber leads into the rock, and the train comes out of the dark with its lamp lit.
+- **Dry Gulch: nothing stands on the rails.** A rock, a cactus or a bush whose edge reached the track is taken away (one bush was).
+
 ## [0.5.0] - 2026-12-02
 
 The air, the far country, and what grows underfoot.
@@ -131,6 +140,7 @@ The first trial: Lone Hand 2.7.0 with the people and the houses of three chapter
 - The walls of the Blender houses cannot be shot through or broken.
 - The game file is 5.4 MB (Lone Hand 2.7.0: 2.2 MB).
 
+[0.5.1]: https://github.com/iago-swi/outlaws/releases/tag/lone-hand-blender-v0.5.1
 [0.5.0]: https://github.com/iago-swi/outlaws/releases/tag/lone-hand-blender-v0.5.0
 [0.4.0]: https://github.com/iago-swi/outlaws/releases/tag/lone-hand-blender-v0.4.0
 [0.3.0]: https://github.com/iago-swi/outlaws/releases/tag/lone-hand-blender-v0.3.0
