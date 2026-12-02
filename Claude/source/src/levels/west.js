@@ -784,6 +784,30 @@ function build({ game, gfx, world, B, M, root, rand, shared }) {
   mesa(-260, -150, 60, 42, 62, 0.3); mesa(-330, 40, 46, 70, 80, 0.8); mesa(-210, 190, 70, 40, 50, 1.2); mesa(60, -280, 90, 50, 70, 0.1);
   mesa(250, -160, 50, 60, 58, 0.5); mesa(300, 90, 60, 44, 74, 2.0); mesa(120, 270, 80, 46, 56, 0.9); mesa(-90, -300, 40, 40, 90, 0.2);
   mesa(-170, -60, 22, 18, 38, 0.6); mesa(190, 30, 20, 26, 34, 1.4); mesa(-140, 120, 18, 22, 30, 0.2);
+  { // The railway runs west into the mesa at (-170, -60), and the train comes out of it. Where the track meets the rock stands the mouth of
+    // a tunnel: a gallery of timber, boarded and dark, that runs back into the skirt of the mesa; the train comes out of its dark, not out of the stone.
+    const ZT = -50, mx = -170, mz = -60, rx = 22, rz = 18, h = 38, ry = 0.6, y0 = world.height(mx, mz) - 4, cs = Math.cos(ry), sn = Math.sin(ry), SEC = Math.PI * 2 / 9;
+    const inRock = (x, y, z) => {                           // inside the skirt of the mesa (the nine-sided cone mesa() builds)?
+      const t = (y - y0) / (h * 0.4); if (t > 1) return false;
+      const dx = x - mx, dz = z - mz, lx = (dx * cs - dz * sn) / rx, lz = (dx * sn + dz * cs) / rz, r = 1.6 - 0.8 * Math.max(0, t);
+      const a = ((Math.atan2(lx, lz) % SEC) + SEC) % SEC - SEC / 2;
+      return Math.hypot(lx, lz) * Math.cos(a) <= r * Math.cos(SEC / 2);
+    };
+    let x0 = -146;                                           // where, going west along the track, the rock begins
+    for (let x = -120; x > -168; x -= 0.1) { const y = world.height(x, ZT) + 0.3; if (inRock(x, y, ZT) || inRock(x, y, ZT - 2.2) || inRock(x, y, ZT + 2.2)) { x0 = x; break; } }
+    const WOOD = 0x5a4030, DARK = 0x3e2c20, xe = x0 + 7.4;
+    for (let i = 0; i < 9; i++) {                            // a set of timbers every two metres: two posts and a cap; boards on the sides and over the top between them
+      const xb = xe - i * 2, yb = world.height(xb, ZT);
+      for (const sd of [-1, 1]) B.box(M.wood, 0.3, 5.5, 0.3, xb, yb - 0.4, ZT + sd * 2.2, { c: WOOD });
+      B.box(M.woodH, 0.34, 0.34, 5.0, xb, yb + 4.95, ZT, { c: WOOD });
+      if (i === 8) break;
+      const yn = world.height(xb - 2, ZT), tilt = Math.atan2(yb - yn, 2), L = Math.hypot(2, yb - yn) + 0.04, ym = (yb + yn) / 2;
+      B.box(M.woodH, L, 0.1, 5.1, xb - 1, ym + 5.28, ZT, { rz: tilt, c: i % 2 ? WOOD : 0x6a4a34 });
+      if (i > 0) for (const sd of [-1, 1]) B.box(M.wood, L, 5.0, 0.08, xb - 1, ym, ZT + sd * 2.3, { rz: tilt, c: i % 2 ? DARK : WOOD });      // (the first bay is open at the sides: light falls on the rails at the mouth)
+    }
+    B.box(M.woodH, 0.14, 0.7, 4.7, xe, world.height(xe, ZT) + 5.3, ZT, { c: 0x6a4a34 });                         // a board over the mouth
+    B.box(M.flat, 0.14, 5.6, 4.5, x0 + 1.2, world.height(x0 + 1.2, ZT) - 0.3, ZT, { c: 0x030202 });              // the dark: the rock begins just behind it
+  }
 
   // ---- vegetation and rocks ----------------------------------------------------------
   const built = (x, z) => Math.hypot(x + 40, z + 46) < 17 || (x > -99 && x < -64 && z > 35 && z < 58) || (x > -9 && x < 35 && z > -53 && z < -40) || (x > 58 && x < 73 && z > 5 && z < 19) || (z > -52 && z < -48);      // the mine, the depot, the stage station, the track
@@ -803,6 +827,12 @@ function build({ game, gfx, world, B, M, root, rand, shared }) {
   { const inB = (x, z) => (x > -10 && x < 22 && z > 33 && z < 64) || (x > 27 && x < 33 && z > 34.5 && z < 41) || (x > -19 && x < -7 && z > 31 && z < 39);      // nothing grows through the butte, the cellar or the ruin
     for (const L of [cacti, rocks, sage, tufts]) for (const it of L) if (inB(it.x, it.z)) it.s = 0;
     world.cyls = world.cyls.filter((c) => !inB(c.x, c.z)); }
+  // Nothing stands on the railway: a rock, a cactus or a bush is taken away when its edge reaches the rails (the rule above looks at its
+  // middle only, so that a big one could lie half across them).
+  for (const [L, rad] of [[cacti, 1.1], [rocks, 1.15], [sage, 1.0]]) for (const it of L) {
+    const sz = Array.isArray(it.s) ? Math.max(it.s[0], it.s[2]) : it.s;
+    if (sz && it.x > -200 && it.x < 93 && Math.abs(it.z + 50) < 1.9 + rad * sz) { it.s = 0; world.cyls = world.cyls.filter((q) => Math.hypot(q.x - it.x, q.z - it.z) > 0.01); }
+  }
   root.add(instanced(cactusGeo(), M.flat, cacti));
   root.add(instanced(rockGeo(3, 1), M.rock, rocks, { solid: true }));
   root.add(instanced(new THREE.IcosahedronGeometry(1, 1), M.rock, sage, { cast: true }));
