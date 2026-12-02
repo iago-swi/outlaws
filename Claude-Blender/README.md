@@ -1,8 +1,8 @@
 # Lone Hand — Blender trial
 
-**Version 0.4.0** · [What changed (changelog)](CHANGELOG.md) · built from [Lone Hand 2.7.0](../Claude/)
+**Version 0.5.0** · [What changed (changelog)](CHANGELOG.md) · built from [Lone Hand 2.7.0](../Claude/)
 
-A trial: what does *Lone Hand* look like when its people, its buildings, its weapons, its trees and its animals come from
+A trial: what does *Lone Hand* look like when its people, its buildings, its weapons, its trees, its animals and its far country come from
 [Blender](https://www.blender.org/) instead of being put together from coloured shapes by the game's own code?
 Three of the nine chapters are done this way, and only these three can be played here: **Dry Gulch**, **Kagemori**
 and **Uri**. The other six are greyed out on the title screen; play them in [Lone Hand](../Claude/). The game
@@ -18,6 +18,8 @@ The game of record is still [Lone Hand](../Claude/). Nothing in its folder was c
 
 ![Before and after: the revolver, the crossbow and the katana in the hand; horses, a cow, a cherry tree; the castle of Kagemori and the keep of Uri](arms-and-nature.jpg)
 
+![Version 0.4.0 and version 0.5.0: the mesas of Dry Gulch, the bamboo and the pond of Kagemori in the mist, the campfire, the meadow and the shore of Uri](air-and-far.jpg)
+
 ## What comes from Blender
 
 | | Dry Gulch | Kagemori | Uri |
@@ -29,6 +31,8 @@ The game of record is still [Lone Hand](../Claude/). Nothing in its folder was c
 | Weapons and hands, **modelled** | revolver, carbine, sabre | katana, long bow and arrow | crossbow and bolt, halberd, sword |
 | Plants and rocks, **modelled** | saguaro, sagebrush, boulders | cherry, maple and pine, bushes, boulders | fir, boulders |
 | Animals, **modelled** | horses, a mule, hens | the ox | cows, a goat, mules |
+| Far off, **modelled** | the eleven mesas round the town | the sixteen hills, the great mountain | (the mountains are the ground itself: their rock and snow are painted anew) |
+| Underfoot, **modelled** | grass | bamboo near the paths, grass, ferns, reeds | grass, flowers, reeds |
 
 Two ways of using Blender, and the difference shows:
 
@@ -77,12 +81,30 @@ Two ways of using Blender, and the difference shows:
   model is white there. Where a tree, a rock or an animal can be bumped into is still decided on the game's own
   shape, so nothing stands in the way that did not before.
 
+- **Far off and underfoot** (`far.py`). A mesa, a hill, the great mountain are each made once, for a radius and a height of
+  one, and stretched by the game to the size it gave its own. A culm of bamboo, a tuft of grass, a fern, a clump of reeds are
+  a few dozen triangles each, because the game draws them by the thousand; grass, reeds and ferns carry no colour of their
+  own, only how far up the blade a point is, and the game colours them from root to tip in the chapter's greens.
+
+## What is new in the picture without Blender
+
+Since 0.5.0 the trial also changes how the game itself draws, in `src/gfx.js` and `src/fx.js`; this is not Blender's doing,
+and `?classic` shows it too.
+
+- **The air.** The haze of every surface takes the colour of the sun where one looks towards it, and a mist lies on the low
+  ground and thins out upward (each chapter says how much). It is worked out at the corners of each shape, not at each
+  point of the picture, which is why it costs next to nothing.
+- **Cloud shadows** drift over the land in Dry Gulch and Uri, with the wind that moves the clouds.
+- **Fires**: a flame drawn by a small program on three crossed sheets, embers, smoke; lamps and fires flicker; chimneys
+  smoke; in Dry Gulch gusts of dust run along the ground.
+
 In both cases the game keeps its own colliders: you enter the same doors, climb the same ladders and stand on the
 same roofs. The reworked wooden walls can still be shot through and broken, as in Lone Hand.
 
 ## What does not
 
-- Terrain, grass and flowers, the bamboo of Kagemori, buttes and cliffs, water, the sky.
+- The ground itself, the butte one climbs in Dry Gulch, cliffs, water, the sky.
+- The leaves of the bamboo, and the bamboo that stands away from the paths.
 - The throwing stars, the blowgun, what is thrown from the bag (dynamite, stones) and what heals: the hand that holds
   them is Blender's, the thing is the game's. Glass, cloth, paper screens, lamps.
 - An animal that turns on you becomes an enemy, and that enemy is the game's own figure.
@@ -106,22 +128,21 @@ Add these to the address of the game:
 ## Figures
 
 Measured on the laptop named in Lone Hand's README (Intel Arc 140V), 1920 × 1080, high graphics, 30 enemies,
-from the place where the chapter starts; two runs of three seconds each. Read the two columns against each
+from the place where the chapter starts; three runs of four seconds each. Read the two columns against each
 other, not against Lone Hand's own table.
 
 | | Dry Gulch | Kagemori | Uri |
 | --- | --- | --- | --- |
-| Frames per second, Blender | 81 / 75 | 59 / 59 | 66 / 71 |
-| Frames per second, classic | 106 / 112 | 65 / 65 | 87 / 86 |
-| Triangles drawn, Blender | 2.40 million | 1.64 million | 3.35 million |
+| Frames per second, Blender | 81 | 55 | 66 |
+| Frames per second, classic | 92 | 60 | 70 |
+| Triangles drawn, Blender | 2.49 million | 2.24 million | 3.76 million |
 | Triangles drawn, classic | 0.95 million | 0.67 million | 2.01 million |
-| Draw calls, Blender | 440 | 290 | 400 |
+| Draw calls, Blender | 430 | 310 | 430 |
 | Draw calls, classic | 800 | 600 | 850 |
 
-Since 0.4.0 these are measured in a Chrome without a window, which is not held to the screen's 120 pictures a second:
-the numbers are higher than those of 0.3.0 for the same game. Measured the same way, 0.3.0 gave 71 / 73, 56 / 54
-and 69 / 59: the weapons, plants and animals of 0.4.0 cost nothing that can be measured. The distance to the game
-without Blender is what it was: about a quarter in Dry Gulch, a tenth in Kagemori, a fifth in Uri.
+These are measured in a Chrome without a window, three times each, turn and turn about with the version before; the
+middle one is given. Version 0.4.0 measured in the same minutes gave 77, 55, 66. The machine was warm
+and the numbers move by several frames from one run to the next: read them against each other.
 
 | Model file | Contents | Size in the page |
 | --- | --- | --- |
@@ -134,8 +155,9 @@ without Blender is what it was: about a quarter in Dry Gulch, a tenth in Kagemor
 | `swiss-scenery.lhm` | 1 055 shapes, 75 437 vertices, 65 774 triangles | 622 KB |
 | `arms.lhm` | the hand, the forearm, 8 weapons in the hand and 7 as the figures carry them: 23 067 vertices, 27 688 triangles | 214 KB |
 | `nature.lhm` | 9 rocks, 2 bushes, saguaro, fir, 3 broadleaf trees, 5 animals: 13 785 vertices, 21 099 triangles | 180 KB |
+| `far.lhm` | 3 mesas, 3 hills, the great mountain, a bamboo culm, grass, reeds, a fern, a flower: 10 443 vertices, 12 917 triangles | 121 KB |
 
-The game is still one file, `index.html`: 9.6 MB instead of 2.2 MB (6.3 MB instead of 0.9 MB when a web server
+The game is still one file, `index.html`: 9.8 MB instead of 2.2 MB (6.4 MB instead of 0.9 MB when a web server
 compresses it). Reading the models takes about half a second when the game starts.
 
 ## Run it
@@ -150,7 +172,7 @@ How to play: see [Lone Hand's README](../Claude/README.md).
   its window: `people.py` (the library of parts), `town.py` (Main Street, from the options of the game's `bld()`,
   kept in `west.json`), `village.py` (the Japanese houses, the chalets, the barn), `extras.py` (the train, the headframe,
   the ore cart), `landmark.py` (the castle, the keep, the windmill's wheel), `arms.py` (hands and weapons), `nature.py`
-  (plants, rocks, animals), `refine.py` (the rework of everything else, from `dump/<chapter>.json`), `dress.py` (the
+  (plants, rocks, animals), `far.py` (mesas, hills, the great mountain; bamboo, grass, reeds, ferns), `refine.py` (the rework of everything else, from `dump/<chapter>.json`), `dress.py` (the
   landmarks' walls and roofs), `lib.py` (lofts, lathes, the mesh), `pack.py` (shading and the model file). Blender bevels the woodwork and weights the normals; the scripts bake ambient occlusion into the
   vertices with Blender's ray casting.
 - **The model file** (`.lhm`, see `pack.py`): positions as 16-bit numbers, normals and colours as bytes, deflated;

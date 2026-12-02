@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { Heightfield, curvedRoofGeo, rockGeo, prismGeo, Builder } from '../build.js';
 import { BL, blendPlace } from '../blend.js';
 import { makeAmbient, makeWater, windify } from '../gfx.js';
-import { bushGeo, beastGeo, instanced, room, steps, shelf, tuftGeo, blobTreeGeo, gBox, gCyl, gCone, gSph, gCap, xf, merge, paint, stand, den, ladder, boulder, fence, beast, local, table, bed, chest, pots, sacks, rug, hearth, woodpile, haystack, deck, person, idle, animal } from '../props.js';
+import { bushGeo, beastGeo, farGeo, plantGeo, instanced, room, steps, shelf, tuftGeo, blobTreeGeo, gBox, gCyl, gCone, gSph, gCap, xf, merge, paint, stand, den, ladder, boulder, fence, beast, local, table, bed, chest, pots, sacks, rug, hearth, woodpile, haystack, deck, person, idle, animal } from '../props.js';
 import { fbm, smooth, clamp } from '../util.js';
 
 export const japan = {
@@ -101,6 +101,7 @@ function build({ game, gfx, world, B, M, root, rand, shared }) {
     // G then builds their colliders only. The paper screens stay the game's own: they can be broken.
     const G = BL.live && blendPlace('japan', 'house' + houseN, x, y, z, ry) ? Builder.ghost(world) : B; houseN++;
     const c = Math.cos(ry), s = Math.sin(ry), P = (lx, lz) => [x + lx * c + lz * s, z - lx * s + lz * c];
+    if (roof === M.thatch) (world.smokes || (world.smokes = [])).push([x, y + base + h + roofH + 0.25, z]);      // the smoke of the hearth finds its way out through the thatch
     G.box(M.woodH, w + 1.6, base, d + 1.6, x, y, z, { ry, c: 0x5a4030, solid: true });                      // veranda platform
     const n = Math.max(2, Math.floor(w / 2.1)), bw = w / n, mid = Math.floor(n / 2), lxm = -w / 2 + (mid + 0.5) * bw, fy = y + base + 0.06;
     room(G, M, x, y + base, z, { w, d, h, t: 0.2, ry, mat: M.plaster, c: wallC, base: 0.04, ceil: false, floor: { mat: M.thatch, c: 0xb8aa70 },
@@ -609,7 +610,7 @@ function build({ game, gfx, world, B, M, root, rand, shared }) {
     if (!near && R() < 0.55) continue;
     if (fbm(x * 0.09, z * 0.09, 2, 8) < 0.38) continue;
     const y = world.height(x, z) - 0.2, s = 0.75 + R() * 0.6, lean = (R() - 0.5) * 0.12;
-    stalks.push({ x, y, z, ry: R() * 6.28, rz: lean, rx: (R() - 0.5) * 0.1, s: [0.8 + R() * 0.7, s, 0.8 + R() * 0.7], c: R.pick([0xb8d48a, 0x9cc070, 0xc8d898, 0x8ab060]) });
+    stalks.push({ near, x, y, z, ry: R() * 6.28, rz: lean, rx: (R() - 0.5) * 0.1, s: [0.8 + R() * 0.7, s, 0.8 + R() * 0.7], c: R.pick([0xb8d48a, 0x9cc070, 0xc8d898, 0x8ab060]) });
     tops.push({ x, y, z, ry: R() * 6.28, rz: lean, s, c: R.pick([0xffffff, 0xe0f0c0, 0xc8e0a0]) });
     if ((Math.abs(x) < 65 || z > 34) && Math.abs(x) < 82 && z > -78 && z < 81) world.addCyl(x, z, 0.13, y - 1, y + 12);
   }
@@ -621,7 +622,9 @@ function build({ game, gfx, world, B, M, root, rand, shared }) {
     g.rotateY(i * 2.4); g.translate(Math.sin(i * 2.4) * 0.7, 6.2 + i * 1.05, Math.cos(i * 2.4) * 0.7);
     cards.push(xf(g));
   }
-  root.add(instanced(stalkGeo, windify(M.bamboo.clone(), shared, 0.55, 13, 0.9), stalks));
+  { const bm = windify(M.bamboo.clone(), shared, 0.55, 13, 0.9), cg = farGeo('culm');      // Blender version: near the paths a culm tapers, bows and has knots that stand out
+    if (cg) { root.add(instanced(cg, bm, stalks.filter((q) => q.near))); root.add(instanced(stalkGeo, bm, stalks.filter((q) => !q.near))); }
+    else root.add(instanced(stalkGeo, bm, stalks)); }
   root.add(instanced(merge(cards), windify(M.bambooLeaf.clone(), shared, 0.55, 13, 0.9), tops));
   // cherry, maple and pine
   const tree = (geo, list) => root.add(instanced(geo, M.rock, list));
@@ -641,9 +644,21 @@ function build({ game, gfx, world, B, M, root, rand, shared }) {
   for (let i = 0; i < 90; i++) { const x = (R() - 0.5) * 80, z = -70 + R() * 110; if (clearing(x, z) && !(Math.abs(x) > 28) && !(z > 9 && z < 38 && Math.abs(x) > 14)) continue; if (Math.hypot(x - POND.x, z - POND.z) < POND.r + 1 || trailD(x, z) < 1.8 || Math.hypot(x - 22, z - 25) < 6.5 || Math.hypot(x - 31, z - 30) < 3.5 || Math.hypot(x + 30, z + 20) < 5.5 || Math.hypot(x - 30, z + 28.5) < 2.5) continue; const s = 0.6 + R() * 0.7; bushes.push({ x, y: world.height(x, z) + 0.2, z, ry: R() * 6, s: [s * 1.3, s * 0.8, s * 1.3], c: R.pick([0x35502c, 0x44663a, 0xb8506a, 0x2c4426]) }); }
   root.add(instanced(bushGeo('bush'), M.rock, bushes));
   // distant hills and one great snow-capped mountain behind the shrine
-  for (let i = 0; i < 16; i++) { const a = i / 16 * 6.283 + 0.2, r = 260 + (i % 3) * 60; B.geo(M.rock, new THREE.ConeGeometry(110 + (i % 4) * 30, 60 + (i * 37) % 70, 7), [Math.cos(a) * r, 10, Math.sin(a) * r], [0, i, 0], 1, 0x26343a); }
-  B.geo(M.rock, new THREE.ConeGeometry(260, 250, 20), [-380, 60, -640], [0, 0, 0], 1, 0x2e3a52);
-  B.geo(M.rock, new THREE.ConeGeometry(88, 86, 20), [-380, 144.5, -640], [0, 0, 0], 1, 0xf0e8ee);
+  for (let i = 0; i < 16; i++) { const a = i / 16 * 6.283 + 0.2, r = 260 + (i % 3) * 60; const R_ = 110 + (i % 4) * 30, H_ = 60 + (i * 37) % 70, hg = farGeo('hill' + i % 3, 0x26343a);      // Blender version: ridges and hollows instead of a cone
+    if (hg) B.geo(M.rock, hg, [Math.cos(a) * r, 10 - H_ / 2, Math.sin(a) * r], [0, i, 0], [R_, H_, R_]); else B.geo(M.rock, new THREE.ConeGeometry(R_, H_, 7), [Math.cos(a) * r, 10, Math.sin(a) * r], [0, i, 0], 1, 0x26343a); }
+  { const vg = farGeo('volcano');                           // Blender version: one mountain with its gullies, its crater and its snow
+    if (vg) B.geo(M.rock, vg, [-380, -65, -640], [0, 0.6, 0], [262, 268, 262]);
+    else { B.geo(M.rock, new THREE.ConeGeometry(260, 250, 20), [-380, 60, -640], [0, 0, 0], 1, 0x2e3a52); B.geo(M.rock, new THREE.ConeGeometry(88, 86, 20), [-380, 144.5, -640], [0, 0, 0], 1, 0xf0e8ee); } }
+  { // Blender version: ferns on the floor of the bamboo wood, reeds round the pond (their own dice: nothing else moves)
+    let q = 4711; const Q = () => (q = (q * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff;
+    const fg = plantGeo('fern', 0x1c3a1c, 0x5c9a3c), rg = plantGeo('reed', 0x5a4628, 0xa6b260), ferns = [], reeds = [];
+    if (fg) { for (let i = 0; i < 9000 && ferns.length < 800; i++) { const x = (Q() - 0.5) * 170, z = -80 + Q() * 165; if (clearing(x, z) || Math.abs(x - pathX(z)) < 1.6 || trailD(x, z) < 1.5) continue;
+        const s = 0.6 + Q() * 0.7; ferns.push({ x, y: world.height(x, z) - 0.03, z, ry: Q() * 6.28, s: [s, s * (0.8 + Q() * 0.4), s], c: [0xffffff, 0xd8ecc8, 0xc0d8a8][i % 3] }); }
+      root.add(instanced(fg, windify(M.flat2.clone(), shared, 0.12, 0.6, 1.4), ferns, { cast: false, thin: true })); }
+    if (rg) { for (let i = 0; i < 70; i++) { const a = Q() * 6.283, r = POND.r + 0.1 + Q() * 1.3, x = POND.x + Math.cos(a) * r, z = POND.z + Math.sin(a) * r; if (Math.abs(x) < 3) continue;
+        const s = 0.7 + Q() * 0.6; reeds.push({ x, y: world.height(x, z) - 0.05, z, ry: Q() * 6.28, s: [s, s, s], c: [0xffffff, 0xe0e8c0][i % 2] }); }
+      root.add(instanced(rg, windify(M.flat2.clone(), shared, 0.25, 1.5, 1.3), reeds, { cast: false })); }
+  }
 
   // ---- atmosphere ----------------------------------------------------------------------------------
   root.add(makeAmbient(shared, { count: 520, box: 30, boxY: 16, size: 0.085, colorA: 0xffc4d6, colorB: 0xfff0f4, petal: true, alpha: 0.95, fall: 0.55, wind: [0.5, 0, -0.25], flutter: 1.3 }));
@@ -673,7 +688,7 @@ function build({ game, gfx, world, B, M, root, rand, shared }) {
     env: {
       sunDir: [-0.5, 0.2, -0.84], sunColor: 0xff8a50, sunLight: 0xffa878, sunIntensity: 3.4, sunSize: 0.0012,
       skyTop: 0x1c2c66, skyHorizon: 0xf68a62, skyGround: 0x5a4a5a, haze: 0.5,
-      fogColor: 0x8f6e80, fogDensity: 0.0078, hemiSky: 0x7f92d8, hemiGround: 0x3a3440, hemiIntensity: 1.9, envIntensity: 0.7,
+      mist: 0.7, fogColor: 0x8f6e80, fogDensity: 0.0078, hemiSky: 0x7f92d8, hemiGround: 0x3a3440, hemiIntensity: 1.9, envIntensity: 0.7,
       cloudCover: 0.52, cloudScale: 0.4, cloudLit: 0xffa888, cloudShade: 0x5a4a72, stars: 0.45, moonDir: [0.55, 0.6, 0.5],
       bloom: 0.55, bloomRadius: 0.75, bloomThreshold: 1.15, rays: 0.55, rayThreshold: 1.5, exposure: 1.2,
       saturation: 1.12, contrast: 1.06, vignette: 0.42, tintHi: 0xffeedd, tintLo: 0xdce4ff, shadowRange: 70,

@@ -4,7 +4,7 @@ import { Heightfield, prismGeo, rockGeo, Builder } from '../build.js';
 import { BL, blendPlace, blendGeo } from '../blend.js';
 import { makeAmbient, windify } from '../gfx.js';
 import { signTexture } from '../tex.js';
-import { bushGeo, beastGeo, instanced, fence, barrel, crate, room, bars, steps, shelf, tuftGeo, cactusGeo, horseGeo, gBox, gCyl, gCone, gSph, xf, merge, butte, ladder, den, beast, rod, rubble, table, bench, bed, chest, sacks, rug, cart, woodpile, person, idle, local, animal } from '../props.js';
+import { bushGeo, beastGeo, farGeo, instanced, fence, barrel, crate, room, bars, steps, shelf, tuftGeo, cactusGeo, horseGeo, gBox, gCyl, gCone, gSph, xf, merge, butte, ladder, den, beast, rod, rubble, table, bench, bed, chest, sacks, rug, cart, woodpile, person, idle, local, animal } from '../props.js';
 import { fbm, vnoise, smooth } from '../util.js';
 
 export const west = {
@@ -742,8 +742,10 @@ function build({ game, gfx, world, B, M, root, rand, shared }) {
   // (Blender trial: the mission that stood south-west of town, a second church, is gone from this version.)
 
   // ---- far mesas ----------------------------------------------------------------------
+  let mesaN = 0;
   const mesa = (x, z, rx, rz, h, ry) => {
     const y0 = world.height(x, z) - 4, bands = [0x9a4a2e, 0xb8623a, 0xc98a5a, 0xa85436, 0xd09a6a];
+    { const fg = farGeo(rx < 30 ? 'mesa2' : 'mesa' + mesaN++ % 2); if (fg) { B.geo(M.rock, fg, [x, y0, z], [0, ry, 0], [rx, h, rz]); return; } }      // Blender version: a skirt of fallen rock, fluted cliffs in five beds, a cap
     let y = y0, k = 1;
     B.geo(M.rock, new THREE.CylinderGeometry(0.8, 1.6, 1, 9), [x, y0 + h * 0.2, z], [0, ry, 0], [rx, h * 0.4, rz], 0x9a5a3a);
     for (let i = 0; i < 5; i++) {
@@ -808,7 +810,7 @@ function build({ game, gfx, world, B, M, root, rand, shared }) {
     env: {
       sunDir: [-0.86, 0.31, 0.40], sunColor: 0xffb26b, sunLight: 0xffc993, sunIntensity: 4.4,
       skyTop: 0x2f6ac2, skyHorizon: 0xf6bf80, skyGround: 0xb98a5e, haze: 0.42,
-      fogColor: 0xe6b88a, fogDensity: 0.0024, hemiSky: 0x9db6e6, hemiGround: 0x8f5c3a, hemiIntensity: 1.7, envIntensity: 0.6,
+      mist: 0.18, cloudShadow: 0.28, fogColor: 0xe6b88a, fogDensity: 0.0024, hemiSky: 0x9db6e6, hemiGround: 0x8f5c3a, hemiIntensity: 1.7, envIntensity: 0.6,
       cloudCover: 0.5, cloudScale: 0.42, cloudLit: 0xffe6c4, cloudShade: 0xd08a72,
       bloom: 0.32, bloomRadius: 0.65, bloomThreshold: 1.35, rays: 0.42, rayThreshold: 1.75, exposure: 1.18,
       saturation: 1.1, contrast: 1.08, vignette: 0.32, tintHi: 0xfff0dc, tintLo: 0xe6ecff, shadowRange: 85,
@@ -816,7 +818,7 @@ function build({ game, gfx, world, B, M, root, rand, shared }) {
     spawn: { x: 72, z: 0.5, yaw: Math.PI / 2 },
     vista: { c: [0, 4, 0], r: 60, h: 4.5, a: 0.0, swing: 0.11, speed: 0.08, up: 1.5 },
     enemies: enemies.concat(extraFoes), pickups: [[27.5, -6.6, 1], [-9.5, -18.5, 1], [-31, 6.6, 1], [-50, 1, 1], [-58, -12, 1], [16.4, -17.2, 1], [41.3, -15.6, 1], [59.6, 48.6, 0.5], [-40.4, 39.6, 0.5], [-74.8, -26.6, 0.5]].concat(extraPicks),
-    dust: [0.72, 0.52, 0.34],
+    dust: [0.72, 0.52, 0.34], gusts: 1,
     makePickup: () => new THREE.Mesh(tonicGeo, M.flat),
     update(dt, t, g) {
       fan.rotation.z -= dt * 2.4; idle(people, t);

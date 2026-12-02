@@ -4,6 +4,33 @@ All notable changes to this trial are listed here, newest first.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); the numbers follow
 [Semantic Versioning](https://semver.org/). The trial is numbered apart from Lone Hand (see `VERSIONING.md`).
 
+## [0.5.0] - 2026-12-02
+
+The air, the far country, and what grows underfoot.
+
+### Added
+
+- **The air.** The haze takes the colour of the sun where you look towards it, and a mist lies on the low ground: thick in the
+  bamboo of Kagemori at dusk, faint over the lake of Uri, the colour of dust in Dry Gulch. The shadows of the clouds drift over
+  Dry Gulch and Uri.
+- **Fire.** The campfire of the Habsburg camp and the hearths of Uri and of the charcoal burners of Kagemori burn: a flame that
+  moves, embers that rise, smoke. Lamps and fires flicker. The chimneys of the chalets smoke, and so does the thatch of the
+  farmhouses of Kagemori. In Dry Gulch the wind drives dust along the ground.
+- **Far off, from Blender.** The mesas round Dry Gulch stand on a skirt of fallen rock, with cliffs in five beds and buttresses
+  between the gullies. The hills round Kagemori have ridges and hollows; the great mountain behind the shrine has its gullies,
+  its crater and snow that reaches down them. In Uri the rock of the mountains shows its beds, and snow lies in the hollows below
+  the snow line.
+- **Underfoot, from Blender.** Near the paths of Kagemori the bamboo tapers, bows, and its knots stand out. Grass grows in tufts
+  of nine blades. Ferns cover the floor of the bamboo wood; reeds stand round the pond of Kagemori and along the lake and the
+  stream of Uri; the flowers of Uri have petals.
+
+### Changed
+
+- `?classic` in the address still shows the game without anything from Blender, but with the new air and the fires: they are
+  the game's own doing, not Blender's.
+- You bump into nothing new: ferns, reeds and the far country are only to be looked at.
+- The game file is 9.8 MB (0.4.0: 9.6 MB).
+
 ## [0.4.0] - 2026-11-29
 
 What you hold, what grows and what lives: the weapons and the hands, the trees and the rocks, the animals; and a castle and a keep of their own.
@@ -104,6 +131,7 @@ The first trial: Lone Hand 2.7.0 with the people and the houses of three chapter
 - The walls of the Blender houses cannot be shot through or broken.
 - The game file is 5.4 MB (Lone Hand 2.7.0: 2.2 MB).
 
+[0.5.0]: https://github.com/iago-swi/outlaws/releases/tag/lone-hand-blender-v0.5.0
 [0.4.0]: https://github.com/iago-swi/outlaws/releases/tag/lone-hand-blender-v0.4.0
 [0.3.0]: https://github.com/iago-swi/outlaws/releases/tag/lone-hand-blender-v0.3.0
 [0.2.0]: https://github.com/iago-swi/outlaws/releases/tag/lone-hand-blender-v0.2.0

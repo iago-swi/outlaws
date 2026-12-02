@@ -3,6 +3,7 @@
 // height image is converted to a normal map so the surface reacts to light.
 import * as THREE from 'three';
 import { rng } from './util.js';
+import { atmo } from './gfx.js';
 
 const cv = (w, h = w) => {
   const c = document.createElement('canvas');
@@ -418,6 +419,7 @@ export function makeMaterials() {
   const std = (o, tile = 2) => {
     const m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.9, metalness: 0, ...o });
     m.userData.tile = tile;
+    m.onBeforeCompile = atmo; m.customProgramCacheKey = () => 'atmo';      // Blender trial: the shadows of the clouds pass over it
     return m;
   };
   const M = {};

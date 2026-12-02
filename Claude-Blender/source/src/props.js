@@ -4,6 +4,16 @@ import { xf, merge, paint, rockGeo } from './build.js';
 import { gBox, gCyl, gSph, gCone, gCap, makeHumanoid, lookFor } from './actors.js';
 import { blendGeo } from './blend.js';
 
+/** Blender version of grass, reeds or a fern ('tuft', 'reed', 'fern'): the model only says how far up the blade each point is; here it
+ *  is coloured from c0 at the root to c1 at the tip, and lit like the ground it stands on (all its normals point up). null when there is none. */
+export function plantGeo(name, c0, c1) {
+  const g = blendGeo('far', name); if (!g) return null;
+  const C = g.attributes.color.array, N = g.attributes.normal.array, U = g.attributes.uv.array, a = new THREE.Color(c0), b = new THREE.Color(c1), n = C.length / 3;
+  for (let i = 0; i < n; i++) { const k = C[i * 3]; C[i * 3] = a.r + (b.r - a.r) * k; C[i * 3 + 1] = a.g + (b.g - a.g) * k; C[i * 3 + 2] = a.b + (b.b - a.b) * k; N[i * 3] = 0; N[i * 3 + 1] = 1; N[i * 3 + 2] = 0; U[i * 2] = 0; U[i * 2 + 1] = k; }
+  return g;
+}
+/** Blender version of something far off or underfoot (blender/far.py), or null. */
+export const farGeo = (name, c) => blendGeo('far', name, { c });
 /** A bush to be drawn many times: Blender's ('sage' or 'bush'), or the game's own ball. */
 export const bushGeo = (kind) => blendGeo('nature', kind) || new THREE.IcosahedronGeometry(1, 1);
 /** Blender version of an animal the levels put together themselves ('cow', 'ox', 'goat', 'hen'); c: its colours by name. */
@@ -113,6 +123,7 @@ export function crate(B, M, x, y, z, s = 0.8, ry = 0, c = 0xa07a4a) {
 
 /** A tuft of grass blades (for instancing). Height 1, blades lean outward. */
 export function tuftGeo(blades = 6, c0 = 0x3a5a22, c1 = 0x9ab84a) {
+  { const b = plantGeo('tuft', c0, c1); if (b) return b; }
   const P = [], C = [], U = [], a = new THREE.Color(c0), b = new THREE.Color(c1);
   for (let i = 0; i < blades; i++) {
     const ang = (i / blades) * 6.283 + Math.sin(i * 7.1), lean = 0.25 + (i % 3) * 0.14, w = 0.045, hh = 0.6 + ((i * 37) % 10) / 25;
@@ -340,6 +351,7 @@ export function brazier(B, M, x, y, z, s = 1) {
   for (let i = 0; i < 3; i++) B.cyl(M.metal, 0.025 * s, 0.03 * s, 1.15 * s, x + Math.cos(i * 2.09) * 0.2 * s, y, z + Math.sin(i * 2.09) * 0.2 * s, { c: 0x2a2a2e, seg: 5, rz: Math.cos(i * 2.09) * -0.22, rx: Math.sin(i * 2.09) * 0.22 });
   B.cyl(M.metal, 0.36 * s, 0.2 * s, 0.22 * s, x, y + 1.05 * s, z, { c: 0x3a3a3e, seg: 10 });
   B.geo(M.glow, new THREE.ConeGeometry(0.22 * s, 0.55 * s, 6), [x, y + 1.5 * s, z], [0, 0, 0], 1, 0xff7a20);
+  (B.world.fires || (B.world.fires = [])).push([x, y + 1.3 * s, z, 0.6 * s]);
   B.world.addCyl(x, z, 0.32 * s, y - 1, y + 1.3 * s);
   return [x, y + 1.45 * s, z];
 }
@@ -643,6 +655,7 @@ export function hearth(B, M, x, y, z, o = {}) {
   for (let i = 0; i < 8; i++) { const a = i * 0.785; B.geo(M.rock, rockGeo(i + 3, 0), [x + Math.cos(a) * r, y + 0.08, z + Math.sin(a) * r], [0, a, 0], [0.2, 0.14, 0.16], stones); }
   for (let i = 0; i < 3; i++) B.geo(M.wood, new THREE.CylinderGeometry(0.05, 0.06, r * 1.5, 6), [x, y + 0.08 + i * 0.03, z], [Math.PI / 2, 0, i * 1.05], 1, 0x2a1c14);
   B.geo(M.glow, new THREE.ConeGeometry(r * 0.34, r * 0.9, 6), [x, y + 0.14 + r * 0.45, z], [0, 0, 0], 1, 0xff7a20);
+  (B.world.fires || (B.world.fires = [])).push([x, y + 0.14, z, r * 1.5, o.smoke !== false]);
   if (o.pot) { for (let i = 0; i < 3; i++) B.cyl(M.metal, 0.02, 0.02, 1.25, x + Math.cos(i * 2.09) * r * 0.9, y, z + Math.sin(i * 2.09) * r * 0.9, { c: 0x2a2a2e, seg: 5, rz: Math.cos(i * 2.09) * 0.36, rx: Math.sin(i * 2.09) * -0.36 });
     B.cyl(M.metal, 0.24, 0.17, 0.26, x, y + 0.62, z, { c: 0x26262a, seg: 10 }); }
   B.world.addCyl(x, z, r + 0.1, y - 0.5, y + 0.3);

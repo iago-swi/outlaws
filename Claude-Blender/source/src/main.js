@@ -26,6 +26,7 @@ import { resize } from './outskirts.js';
 import { Voices } from './voices.js';
 import { Fauna } from './fauna.js';
 import { rng, clamp, damp } from './util.js';
+import { Fx } from './fx.js';
 import { west } from './levels/west.js';
 import { japan } from './levels/japan.js';
 import { swiss } from './levels/swiss.js';
@@ -109,7 +110,7 @@ class Game {
     this._v = new THREE.Vector3(); this._v2 = new THREE.Vector3(); this._o = { x: 0, y: 0, z: 0 }; this._d = { x: 0, y: 0, z: 0 };
     this.duel = null;
     this.havoc = new Havoc(this); this.map = new MapView(this); this.bagShown = 0;
-    this.crowd = new Crowd(this); this.fauna = new Fauna(this); this.arc = new Arc(this); this.bars = []; this.life = new Life(this);
+    this.crowd = new Crowd(this); this.fauna = new Fauna(this); this.arc = new Arc(this); this.bars = []; this.life = new Life(this); this.fx = new Fx(this);
     this.sound.onchange = () => { this.soundLabel(); };
     this.bindUI();
   }
@@ -301,6 +302,7 @@ class Game {
     for (const c of [...document.body.classList]) if (c.startsWith('theme-')) document.body.classList.remove(c);
     document.body.classList.add(def.theme);
     if (!backdrop) this.map.build(); else this.map.clearMarks();      // the map of this chapter (after its colours are set)
+    this.fx.setup(this.world, this.gfx.root, L);                       // fires, smoke, flickering lamps, dust in the wind
     this.life.setup();                                                // birds, wind, and in some chapters a train or a tank
     this.stats = { shots: 0, hits: 0, heads: 0, t: 0 };
     this.timeScale = 1; this.slow = 0; this.noise = 0; this.cache = {};
@@ -1026,6 +1028,7 @@ class Game {
     } else if (this.state === 'play' || this.state === 'dead' || this.state === 'clear' || (this.duel && this.state === 'pause')) this.updatePlay(dt);   // a duel does not stop for a pause
     this.heroLight.intensity = this.state === 'intro' ? (L.heroLight || 0) : 0;
     if (L.update) L.update(dt, this.time, this);
+    this.fx.update(dt, this.time);
     if (L.water && this.sound.ctx) {
       let v = 0;
       for (const w of L.water) v = Math.max(v, 1 - Math.hypot(P.pos.x - w[0], P.pos.z - w[1]) / w[2]);
