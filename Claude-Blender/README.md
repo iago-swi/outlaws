@@ -1,6 +1,6 @@
 # Lone Hand — Blender trial
 
-**Version 0.5.0** · [What changed (changelog)](CHANGELOG.md) · built from [Lone Hand 2.7.0](../Claude/)
+**Version 0.5.1** · [What changed (changelog)](CHANGELOG.md) · built from [Lone Hand 2.7.0](../Claude/)
 
 A trial: what does *Lone Hand* look like when its people, its buildings, its weapons, its trees, its animals and its far country come from
 [Blender](https://www.blender.org/) instead of being put together from coloured shapes by the game's own code?
@@ -31,7 +31,7 @@ The game of record is still [Lone Hand](../Claude/). Nothing in its folder was c
 | Weapons and hands, **modelled** | revolver, carbine, sabre | katana, long bow and arrow | crossbow and bolt, halberd, sword |
 | Plants and rocks, **modelled** | saguaro, sagebrush, boulders | cherry, maple and pine, bushes, boulders | fir, boulders |
 | Animals, **modelled** | horses, a mule, hens | the ox | cows, a goat, mules |
-| Far off, **modelled** | the eleven mesas round the town | the sixteen hills, the great mountain | (the mountains are the ground itself: their rock and snow are painted anew) |
+| Far off, **modelled** | the eleven mesas round the town; the one the railway runs into has its tunnel | the sixteen hills, the great mountain | (the mountains are the ground itself: their rock and snow are painted anew) |
 | Underfoot, **modelled** | grass | bamboo near the paths, grass, ferns, reeds | grass, flowers, reeds |
 
 Two ways of using Blender, and the difference shows:
@@ -85,6 +85,8 @@ Two ways of using Blender, and the difference shows:
   one, and stretched by the game to the size it gave its own. A culm of bamboo, a tuft of grass, a fern, a clump of reeds are
   a few dozen triangles each, because the game draws them by the thousand; grass, reeds and ferns carry no colour of their
   own, only how far up the blade a point is, and the game colours them from root to tip in the chapter's greens.
+  One mesa is made in its place and at its size: the railway of Dry Gulch runs into it (in Lone Hand the train simply comes
+  out of the rock), so Blender cuts a tunnel through its skirt and into the cliff, where the track goes.
 
 ## What is new in the picture without Blender
 
@@ -155,7 +157,7 @@ and the numbers move by several frames from one run to the next: read them again
 | `swiss-scenery.lhm` | 1 055 shapes, 75 437 vertices, 65 774 triangles | 622 KB |
 | `arms.lhm` | the hand, the forearm, 8 weapons in the hand and 7 as the figures carry them: 23 067 vertices, 27 688 triangles | 214 KB |
 | `nature.lhm` | 9 rocks, 2 bushes, saguaro, fir, 3 broadleaf trees, 5 animals: 13 785 vertices, 21 099 triangles | 180 KB |
-| `far.lhm` | 3 mesas, 3 hills, the great mountain, a bamboo culm, grass, reeds, a fern, a flower: 10 443 vertices, 12 917 triangles | 121 KB |
+| `far.lhm` | 3 mesas and the one with the tunnel, 3 hills, the great mountain, a bamboo culm, grass, reeds, a fern, a flower: 13 411 vertices, 15 745 triangles | 147 KB |
 
 The game is still one file, `index.html`: 9.8 MB instead of 2.2 MB (6.4 MB instead of 0.9 MB when a web server
 compresses it). Reading the models takes about half a second when the game starts.
