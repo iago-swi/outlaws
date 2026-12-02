@@ -7,6 +7,80 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { damp } from './util.js';
 
+// ---- the air (Blender trial 0.5.0) -----------------------------------------------------------------------------------
+// The fog of every built-in material is replaced. It is still the chapter's haze, thicker with the square of the distance; but it
+// takes the colour of the sun where one looks towards it, and a mist lies on the low ground and thins out upward.
+// Its two numbers travel in a THREE.Fog, which every material is given anyway: near = the density, far = how much mist.
+THREE.ShaderChunk.fog_pars_vertex = /* glsl */ `
+#ifdef USE_FOG
+  varying float vFogDepth; varying vec3 vFogW;
+  #ifndef FOG_EXP2
+    uniform float fogFar; varying float vFogKeep;
+  #endif
+#endif`;
+// (the mist is worked out at each corner of a shape, not at each point of the picture: it changes slowly, and this is far cheaper)
+THREE.ShaderChunk.fog_vertex = /* glsl */ `
+#ifdef USE_FOG
+  vFogDepth = - mvPosition.z;
+  vFogW = (mvPosition.xyz - viewMatrix[3].xyz) * mat3(viewMatrix);       // where in the world this is
+  #ifndef FOG_EXP2
+    vFogKeep = 1.0;
+    if (fogFar > 0.0) {                      // the mist: its thickness along the line of sight, from the eye to this point
+      vec3 fogRay = vFogW - cameraPosition; float fogLen = length(fogRay), fogCam = max(cameraPosition.y, -3.0);
+      float fogK = fogRay.y / max(fogLen, 1e-3) * 0.15;
+      float fogE = clamp(fogLen * fogK, -(fogCam + 3.0) * 0.15, 30.0);
+      float fogT = abs(fogK) > 1e-4 ? (1.0 - exp(-fogE)) / fogK : fogLen;
+      vFogKeep = exp(-fogFar * 0.012 * exp(-fogCam * 0.15) * fogT);
+    }
+  #endif
+#endif`;
+THREE.ShaderChunk.fog_pars_fragment = /* glsl */ `
+#ifdef USE_FOG
+  uniform vec3 fogColor; varying float vFogDepth;
+  #ifdef FOG_EXP2
+    uniform float fogDensity;
+  #else
+    uniform float fogNear; varying float vFogKeep;
+  #endif
+#endif`;
+THREE.ShaderChunk.fog_fragment = /* glsl */ `
+#ifdef USE_FOG
+  vec3 fogCol = fogColor;
+  #ifdef FOG_EXP2
+    float fogFactor = 1.0 - exp( - fogDensity * fogDensity * vFogDepth * vFogDepth );
+  #else
+    float fogFactor = 1.0 - exp( - fogNear * fogNear * vFogDepth * vFogDepth ) * vFogKeep;
+    #if defined( STANDARD ) && ( NUM_DIR_LIGHTS > 0 )
+      vec3 fogSun = directionalLights[ 0 ].color; fogSun /= max(max(fogSun.r, fogSun.g), max(fogSun.b, 1e-3));
+      float fogS = max(dot(normalize(-vViewPosition), directionalLights[ 0 ].direction), 0.0);
+      fogS *= fogS * fogS; fogCol = mix(fogCol, fogCol * 0.6 + fogSun * 0.6, fogS * fogS * 0.6);
+    #endif
+  #endif
+  gl_FragColor.rgb = mix( gl_FragColor.rgb, fogCol, fogFactor );
+#endif`;
+
+/** The shadows of the clouds, drifting over the land: x and y = where the pattern has moved to, z = how dark they are (0 = none). */
+export const ATMO = { uCloud: { value: new THREE.Vector3() } };
+/** For a material's onBeforeCompile: what stands or grows in the open is darkened where a cloud passes (worked out at each corner too). */
+export function atmo(sh) {
+  sh.uniforms.uCloud = ATMO.uCloud;
+  sh.vertexShader = sh.vertexShader.replace('#include <fog_pars_vertex>', /* glsl */ `#include <fog_pars_vertex>
+uniform vec3 uCloud; varying float vCloud;
+float clH(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+float clN(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(clH(i), clH(i + vec2(1, 0)), f.x), mix(clH(i + vec2(0, 1)), clH(i + vec2(1, 1)), f.x), f.y); }`)
+    .replace('#include <fog_vertex>', /* glsl */ `#include <fog_vertex>
+vCloud = 1.0;
+#ifdef USE_FOG
+  if (uCloud.z > 0.0) { vec2 cp = vFogW.xz * 0.013 + uCloud.xy;
+    float cn = clN(cp) * 0.58 + clN(cp * 2.3 + 5.1) * 0.3 + clN(cp * 5.1 + 1.7) * 0.12;
+    vCloud = 1.0 - uCloud.z * smoothstep(0.44, 0.58, cn); }
+#endif`);
+  sh.fragmentShader = sh.fragmentShader.replace('#include <fog_pars_fragment>', /* glsl */ `#include <fog_pars_fragment>
+varying float vCloud;`)
+    .replace('#include <fog_fragment>', /* glsl */ `gl_FragColor.rgb *= vCloud;
+#include <fog_fragment>`);
+}
+
 const NOISE_GLSL = /* glsl */ `
 float hash21(vec2 p){ p = fract(p*vec2(123.34, 456.21)); p += dot(p, p+45.32); return fract(p.x*p.y); }
 float vnoise(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f);
@@ -281,6 +355,7 @@ void main(){
 /** Make a material sway in the wind (stronger toward the top of the object). */
 export function windify(mat, shared, amp = 0.3, hRef = 10, freq = 1.2) {
   mat.onBeforeCompile = (sh) => {
+    atmo(sh);
     sh.uniforms.uTime = shared.uTime;
     sh.vertexShader = 'uniform float uTime;\n' + sh.vertexShader.replace('#include <begin_vertex>', /* glsl */ `#include <begin_vertex>
       #ifdef USE_INSTANCING
@@ -358,7 +433,7 @@ export class Gfx {
     this.scene.add(this.sun, this.sun.target);
     this.hemi = new THREE.HemisphereLight(0xffffff, 0x444444, 1);
     this.scene.add(this.hemi);
-    this.scene.fog = new THREE.FogExp2(0xffffff, 0.004);
+    this.scene.fog = new THREE.Fog(0xffffff, 0.004, 0);       // near = density, far = mist (see "the air" above)
     this.shadowRange = 80; this.shadowBase = 80;
 
     this.soft = new Particles(this.shared, 1400, false);
@@ -429,7 +504,8 @@ export class Gfx {
     if (e.moonDir) sk.uMoonDir.value.set(...e.moonDir).normalize();
     sk.uAurora.value = e.aurora ?? 0;
     S.uFogColor.value.set(e.fogColor); S.uFogDensity.value = e.fogDensity;
-    this.scene.fog.color.set(e.fogColor); this.scene.fog.density = e.fogDensity;
+    this.scene.fog.color.set(e.fogColor); this.scene.fog.near = e.fogDensity; this.scene.fog.far = e.mist ?? 0;
+    this.cloudShadow = e.cloudShadow ?? 0;
     this.sun.color.set(e.sunLight ?? e.sunColor); this.sun.intensity = e.sunIntensity;
     this.hemi.color.set(e.hemiSky); this.hemi.groundColor.set(e.hemiGround); this.hemi.intensity = e.hemiIntensity;
     // the lamp that lights the scene may differ from the sun drawn in the sky (moonlight at dawn)
@@ -471,6 +547,7 @@ export class Gfx {
   update(dt, time) {
     const S = this.shared, cam = this.camera;
     S.uTime.value = time;
+    ATMO.uCloud.value.set(time * 0.021, time * 0.007, this.cloudShadow || 0);
     cam.getWorldPosition(S.uCam.value);
     this.sky.position.copy(S.uCam.value);
     S.uPtScale.value = this.renderer.domElement.height * 0.5 / Math.tan((cam.fov * Math.PI) / 360);

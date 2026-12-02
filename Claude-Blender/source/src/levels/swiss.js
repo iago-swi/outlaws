@@ -5,7 +5,7 @@ import { BL, blendPlace } from '../blend.js';
 import { makeAmbient, makeWater, windify } from '../gfx.js';
 import { drawTexture } from '../tex.js';
 import { makeHumanoid, lookFor } from '../actors.js';
-import { beastGeo, instanced, fence, barrel, crate, room, steps, tuftGeo, pineGeo, gBox, gCyl, gCone, gSph, gCap, xf, merge, stand, boulder, beast, ladder, rod, horseGeo,
+import { beastGeo, farGeo, plantGeo, instanced, fence, barrel, crate, room, steps, tuftGeo, pineGeo, gBox, gCyl, gCone, gSph, gCap, xf, merge, stand, boulder, beast, ladder, rod, horseGeo,
   local, table, bench, bed, chest, pots, sacks, rug, hearth, woodpile, cart, deck, person, idle, animal } from '../props.js';
 import { fbm, ridged, smooth } from '../util.js';
 
@@ -94,7 +94,9 @@ function build({ game, gfx, world, B, M, root, rand, shared }) {
     tmp.lerp(cShore, 1 - smooth(0.3, 1.6, h));
     const steep = 1 - smooth(0.66, 0.84, ny), high = smooth(80, 125, h + (n - 0.5) * 40);
     tmp.lerp(tmp.clone().copy(cRock).lerp(cRock2, n), Math.max(steep, high, Math.min(1, gorge(x, z, 8.5) * 1.6)));   // the walls of the gorge are bare rock
+    { const rk = Math.max(steep, high); if (rk > 0.05) tmp.multiplyScalar(1 + rk * 0.17 * Math.sin(h * 0.21 + n * 9)); }      // Blender trial 0.5.0: the beds of the rock show
     tmp.lerp(cSnow, smooth(112, 150, h + (n - 0.5) * 50) * (1 - steep * 0.45));
+    tmp.lerp(cSnow, smooth(0.55, 0.68, fbm(x * 0.045 + 5, z * 0.045, 3, 12)) * smooth(82, 110, h) * (1 - steep) * 0.9);                        // and snow lies in the hollows below the snow line
     return tmp;
   }));
   // ---- water: lake, stream, waterfall ----------------------------------------------------
@@ -163,6 +165,7 @@ function build({ game, gfx, world, B, M, root, rand, shared }) {
     // Blender version: walls, timber, roof, balcony, shutters and doors come from blender/village.py; G then builds their colliders only.
     // The steps, the furniture, the stones on the roof and the flowers stay the game's own.
     const G = BL.live && blendPlace('swiss', upper ? 'chaletUp' : 'chalet', x, yf, z, ry) ? Builder.ghost(world) : B;
+    if (G !== B) { const [sx, sz] = P(w * 0.32, 0); (world.smokes || (world.smokes = [])).push([sx, yf + 8.4, sz]); }      // the chimney of the model smokes
     // ground floor of stone: one room with a door under the balcony
     room(G, M, x, yf, z, { w: w + 0.3, d: d + 0.3, h: 2.6, t: 0.4, ry, mat: M.stone, c: 0xc4bdae, base: 2.6, doors: [{ side: 's', at: 0, w: 1.7, h: 2.1 }],
       wins: [{ side: 'w', at: -1.3, w: 1.1, y: 1.15, h: 0.85 }, { side: 'n', at: 0, w: 1.1, y: 1.15, h: 0.85 }].concat(upper ? [] : [{ side: 'e', at: 0, w: 1.1, y: 1.15, h: 0.85 }]), floor: { mat: M.woodH, c: 0x6a4a30 }, ceil: { mat: M.woodH, c: 0x5a3c26 } });
@@ -246,7 +249,7 @@ function build({ game, gfx, world, B, M, root, rand, shared }) {
   }
   { // the alp above the village: in the herdsmen's hut the cheese is made, in a copper cauldron that swings over the fire on a wooden arm
     const { P, f, w, d, ry } = chalet(-86, 22, 1.2, 7.5, 6.5), at = (lx, lz, fn) => fn(...P(lx, lz));
-    at(w / 2 - 1.35, d / 2 - 1.35, (px, pz) => { hearth(B, M, px, f, pz, { r: 0.5 }); B.cyl(M.metal, 0.5, 0.36, 0.55, px, f + 0.5, pz, { c: 0xb86a3a, seg: 14, open: true }); B.cyl(M.flat, 0.47, 0.47, 0.02, px, f + 0.98, pz, { c: 0xf0ead8, seg: 14 }); B.cyl(M.metal, 0.36, 0.36, 0.03, px, f + 0.5, pz, { c: 0x8a4a2a, seg: 14 });
+    at(w / 2 - 1.35, d / 2 - 1.35, (px, pz) => { hearth(B, M, px, f, pz, { r: 0.5, smoke: false }); B.cyl(M.metal, 0.5, 0.36, 0.55, px, f + 0.5, pz, { c: 0xb86a3a, seg: 14, open: true }); B.cyl(M.flat, 0.47, 0.47, 0.02, px, f + 0.98, pz, { c: 0xf0ead8, seg: 14 }); B.cyl(M.metal, 0.36, 0.36, 0.03, px, f + 0.5, pz, { c: 0x8a4a2a, seg: 14 });
       const [qx, qz] = P(w / 2 - 0.45, d / 2 - 0.45); B.box(M.wood, 0.14, 2.3, 0.14, qx, f, qz, { ry, c: 0x4a3420 }); rod(B, M.wood, [qx, f + 2.1, qz], [px, f + 2.1, pz], 0.05, 0x4a3420); rod(B, M.wood, [qx, f + 1.3, qz], [px, f + 2.05, pz], 0.04, 0x4a3420); rod(B, M.metal, [px, f + 2.1, pz], [px, f + 1.05, pz], 0.012, 0x2a2a2e); });
     at(-w / 2 + 0.75, d / 2 - 2.4, (px, pz) => { const top = table(B, M, px, f, pz, ry + Math.PI / 2, { w: 1.5, d: 0.7, h: 0.6, c: 0x6a4c30 });                                                    // the press: fresh cheeses under a board and a stone
       for (const k of [-0.4, 0.4]) { const [cx, cz] = P(-w / 2 + 0.75, d / 2 - 2.4 + k); B.cyl(M.flat, 0.24, 0.24, 0.16, cx, top, cz, { c: 0xf0e6c0, seg: 12 }); } B.box(M.woodH, 0.6, 0.05, 1.4, px, top + 0.16, pz, { ry, c: 0x7a5a3a }); B.geo(M.rock, rockGeo(5, 0), [px, top + 0.36, pz], [0, 1, 0], [0.3, 0.2, 0.28], 0x8a8882); });
@@ -529,6 +532,7 @@ function build({ game, gfx, world, B, M, root, rand, shared }) {
   for (let i = 0; i < 9; i++) B.geo(M.rock, rockGeo(i, 0), [fire.x + Math.cos(i * 0.7) * 0.75, fire.y + 0.08, fire.z + Math.sin(i * 0.7) * 0.75], [0, i, 0], 0.2, 0x8a8880);
   B.geo(M.glow, new THREE.ConeGeometry(0.28, 0.7, 6), [fire.x, fire.y + 0.5, fire.z], [0, 0, 0], 1, 0xff7a20);
   const fl = new THREE.PointLight(0xff8a3a, 40, 16, 1.8); fl.position.set(fire.x, fire.y + 1.1, fire.z); root.add(fl);
+  (world.fires || (world.fires = [])).push([fire.x, fire.y + 0.2, fire.z, 1.0]);
   for (const [x, z] of [[41, -19.5], [42, -20], [58, -30], [58.6, -31]]) barrel(B, M, x, world.height(x, z), z);
   crate(B, M, 33, world.height(33, -20), -20, 0.9, 0.3); crate(B, M, 33.2, world.height(33, -21.2), -21.2, 0.7, 0.9); crate(B, M, 57, world.height(57, -40), -40, 1.0, 0.2);
   { const x = 40, z = -36, y = world.height(x, z); B.box(M.wood, 2.4, 0.1, 0.1, x, y + 1.5, z, { c: 0x5a4028 }); for (const s of [-1, 1]) B.box(M.wood, 0.1, 1.6, 0.1, x + s * 1.2, y, z, { c: 0x5a4028 });
@@ -810,7 +814,7 @@ function build({ game, gfx, world, B, M, root, rand, shared }) {
     if (i % 5 === 0) flowers.push({ x: x + 0.3, y: h, z: z + 0.2, ry: R() * 6, s: 0.7 + R() * 0.7, c: R.pick([0xffffff, 0xffe04a, 0xffffff, 0x6a8cf0, 0xf07aa8, 0xffe04a]) });
   }
   root.add(instanced(tuftGeo(5, 0x8a9a6a, 0xffffff), windify(M.flat2.clone(), shared, 0.22, 1, 1.9), tufts, { cast: false, thin: true }));
-  const flowerGeo = merge([gBox(0.012, 0.3, 0.012, 0x2a5a1c, [0, 0.15, 0]), xf(new THREE.IcosahedronGeometry(0.06, 0), [0, 0.32, 0], [0, 0, 0], [1, 0.6, 1], 0xffffff)]);
+  const flowerGeo = farGeo('flower') || merge([gBox(0.012, 0.3, 0.012, 0x2a5a1c, [0, 0.15, 0]), xf(new THREE.IcosahedronGeometry(0.06, 0), [0, 0.32, 0], [0, 0, 0], [1, 0.6, 1], 0xffffff)]);
   root.add(instanced(flowerGeo, windify(M.flat.clone(), shared, 0.2, 0.4, 1.9), flowers, { cast: false, thin: true }));
   for (let i = 0; i < 260; i++) {
     const x = (R() - 0.5) * 330, z = (R() - 0.5) * 330, h = world.height(x, z); if (h < 0.5 || nearBuilt(x, z)) continue;
@@ -819,6 +823,14 @@ function build({ game, gfx, world, B, M, root, rand, shared }) {
     if (s > 1 && Math.hypot(x - 6, z - 2) < 140) world.addCyl(x, z, s * 0.85, h - 2, h + s * 0.7);
   }
   root.add(instanced(rockGeo(4, 1), M.rock, rocks, { solid: true }));
+  { // Blender version: reeds along the shore of the lake and the stream (their own dice: nothing else moves)
+    let q = 2207; const Q = () => (q = (q * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff;
+    const rg = plantGeo('reed', 0x5a4a2a, 0xa8b45a), reeds = [];
+    if (rg) { for (let i = 0; i < 60000 && reeds.length < 900; i++) { const a = Q() * 6.283, r = Math.sqrt(Q()) * 131, x = 6 + Math.cos(a) * r, z = 2 + Math.sin(a) * r, h = world.height(x, z);
+        if (h < world.waterY - 0.3 || h > world.waterY + 0.7 || dPoly(PATH, x, z) < 1.5) continue;
+        const s = 0.7 + Q() * 0.7; reeds.push({ x, y: h - 0.05, z, ry: Q() * 6.28, s: [s, s * (0.8 + Q() * 0.4), s], c: [0xffffff, 0xe4ecc4, 0xd0dca8][i % 3] }); }
+      root.add(instanced(rg, windify(M.flat2.clone(), shared, 0.25, 1.5, 1.5), reeds, { cast: false, thin: true })); }
+  }
 
   // ---- atmosphere ------------------------------------------------------------------------------
   root.add(makeAmbient(shared, { count: 420, box: 40, boxY: 14, size: 0.045, colorA: 0xffffff, colorB: 0xfff8d0, alpha: 0.7, fall: -0.03, wind: [0.5, 0, 0.3], flutter: 0.9 }));
@@ -847,7 +859,7 @@ function build({ game, gfx, world, B, M, root, rand, shared }) {
     env: {
       sunDir: [-0.72, 0.56, 0.22], sunColor: 0xfff0d0, sunLight: 0xfff4e0, sunIntensity: 4.6, sunSize: 0.0005,
       skyTop: 0x1857c4, skyHorizon: 0xb8d6f2, skyGround: 0x8aa8c0, haze: 0.62,
-      fogColor: 0xb2cde6, fogDensity: 0.0011, hemiSky: 0xa9c9ff, hemiGround: 0x54703c, hemiIntensity: 1.9, envIntensity: 0.75,
+      mist: 0.3, cloudShadow: 0.42, fogColor: 0xb2cde6, fogDensity: 0.0011, hemiSky: 0xa9c9ff, hemiGround: 0x54703c, hemiIntensity: 1.9, envIntensity: 0.75,
       cloudCover: 0.55, cloudScale: 0.36, cloudLit: 0xffffff, cloudShade: 0x93a4bc,
       bloom: 0.28, bloomRadius: 0.6, bloomThreshold: 1.25, rays: 0.25, rayThreshold: 2.6, exposure: 0.95,
       saturation: 1.16, contrast: 1.07, vignette: 0.3, tintHi: 0xfffaf0, tintLo: 0xe8f0ff, shadowRange: 95,

@@ -36,6 +36,10 @@ if not want or 'nature' in want:
     import nature
     reset()
     export_building(os.path.join(OUT, 'nature.lhm'), nature.build())                           # plants, rocks, animals
+if not want or 'far' in want:
+    import far
+    reset()
+    export_building(os.path.join(OUT, 'far.lhm'), far.build())                                 # mesas, hills, the great mountain; bamboo, grass, reeds, ferns, a flower
 for ch in ('west', 'japan', 'swiss'):
     if not want or 'scenery' in want or (ch + '-scenery') in want:
         import refine
