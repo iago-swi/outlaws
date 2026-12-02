@@ -20,6 +20,17 @@ Versions 1.6.0 to 2.5.0 were made by raphfleury in
 [his own repository](https://github.com/raphfleury/Outlaws); they have no tag and no release
 here. Since 2.6.0 the game is developed in this repository again.
 
+## [2.7.2] - 2026-12-02
+
+### Fixed
+
+- **Dry Gulch: the train comes out of a tunnel, not out of the rock.** West of town the track runs
+  into a mesa, and the train used to drive out through the stone. Where the track meets the rock
+  there now stands the mouth of a tunnel: a gallery of timber, boarded and dark, that runs back
+  into the foot of the mesa. The train comes out of its dark with its lamp lit.
+- **Dry Gulch: nothing stands on the rails.** A rock, a cactus or a bush whose edge reached the
+  track is taken away; until now only its middle was looked at, and one bush lay half across a rail.
+
 ## [2.7.1] - 2026-11-28
 
 ### Fixed
@@ -695,6 +706,7 @@ The rounds published before versions were numbered, by date.
 - Duel mode for two players online, with twenty-five villains to play, and a new title
   screen.
 
+[2.7.2]: https://github.com/iago-swi/outlaws/releases/tag/lone-hand-v2.7.2
 [2.7.1]: https://github.com/iago-swi/outlaws/releases/tag/lone-hand-v2.7.1
 [2.7.0]: https://github.com/iago-swi/outlaws/releases/tag/lone-hand-v2.7.0
 [2.6.0]: https://github.com/iago-swi/outlaws/releases/tag/lone-hand-v2.6.0
