@@ -1,6 +1,6 @@
 # Lone Hand — Claude version
 
-**Version 2.7.2** · [What changed (changelog)](CHANGELOG.md) · [All releases](https://github.com/iago-swi/outlaws/releases)
+**Version 2.7.3** · [What changed (changelog)](CHANGELOG.md) · [All releases](https://github.com/iago-swi/outlaws/releases)
 
 A first-person shooter in nine chapters, built with Claude (Anthropic) in the spirit of
 late-1990s Western shooters. From a frontier town to a Japanese shrine, an alpine valley,
@@ -87,7 +87,7 @@ and some enemies wait indoors, on deck or behind the waterfall.
 
 | Uri · the Suone | Below Stalnogorsk · the metro | Inside the church of St Nicholas |
 | :---: | :---: | :---: |
-| <img src="screenshot-suone.jpg" width="280" alt="The Suone of Uri at the waterfall: the fall coming down the rock in spray, steps cut in the rock at its foot, the wooden channel hung on the rock face on the right, a footbridge over the stream on the left; pines and the mountains behind, the crossbow in the foreground"> | <img src="screenshot-metro.jpg" width="280" alt="Revolution Square Station, 10 m under Stalnogorsk: a vaulted hall of white columns and arches with a chandelier, the station's name on the walls, the blue train at the platform on the left, the Committee's men on the platform, a red banner at the far end, the submachine gun in the foreground"> | <img src="screenshot-church.jpg" width="280" alt="Inside the church of St Nicholas: the gilded screen of icons with its royal doors open, the priest in black with his tall hat behind the lectern, an old woman who raises her arm in greeting, candle stands on both sides"> |
+| <img src="screenshot-suone.jpg" width="280" alt="The Suone of Uri at the waterfall: the fall coming down the rock in spray, steps cut in the rock at its foot, the wooden channel hung on the rock face on the right, a footbridge over the stream on the left; pines and the mountains behind, the crossbow in the foreground"> | <img src="screenshot-metro.jpg" width="280" alt="Revolution Square Station, 10 m under Stalnogorsk: a vaulted hall of white columns and arches with a chandelier, the station's name on the walls, the blue train at the platform on the left, the Committee's men on the platform, a red banner at the far end, the submachine gun in the foreground"> | <img src="screenshot-church.jpg" width="280" alt="Inside the church of St Nicholas: the gilded screen of icons with its royal doors open, the priest in black with his tall hat behind the lectern, an old woman in a shawl before him, another at the edge of the picture, candle stands on both sides"> |
 
 Things to find on the way: mosaic floors and a bronze Athena in Ithaca; the hammer and
 sickle on the flags, the monument, the palace and the tower of Stalnogorsk; a gilded
@@ -116,7 +116,7 @@ Each chapter has a place that belongs to its culture or its time:
 
 | Chapter | Place |
 | --- | --- |
-| I · Dry Gulch | **The Mission**, south-west of town: a white church in the manner of the Spanish missions of the Sonoran desert (such as San Xavier del Bac near Tucson, finished in 1797), two bell towers with their bells, a carved portal of red-brown plaster between them, a dome over the sanctuary. The door stands open: pews, a gilded altarpiece, candles, a friar and a woman at prayer. |
+| I · Dry Gulch | **The Mission**, north-west of town, between the last houses and the railway: a white church in the manner of the Spanish missions of the Sonoran desert (such as San Xavier del Bac near Tucson, finished in 1797), two bell towers with their bells, a carved portal of red-brown plaster between them, a dome over the sanctuary. The door stands open: pews, a gilded altarpiece, candles, a friar and a woman at prayer. |
 | II · Kagemori | **Kagemori Castle**, on the eastern hillside: a keep of three storeys, white plaster and black boards under curved roofs of grey tile, gilded fish on the ridge, on a battered base of stone. From the valley its walls are out of reach; from the hillside behind, one walks onto its base, up to the keep. |
 | III · Uri | **The Devil's Bridge**: below the waterfall the stream runs in a gorge of bare rock, and a span of timber on struts crosses it, wet with spray. The first bridge over the Reuss in the Schöllenen gorge is usually dated to about 1230, and in 1306 it was called the *stiebende Brugge*, the spraying bridge; the legend says the Devil built it for the first soul to cross, and the men of Uri sent a goat. A goat grazes at the far end. |
 | IV · Ithaca | **The contest of the bow** (*Odyssey*, book XXI), in the court of the House of Odysseus: twelve axes set up in a row, a ring at the top of each, and at the end of the row the great bow on a stand, with its quiver. |
@@ -1056,9 +1056,10 @@ shadow map, gained two frames and was thrown away. The levels as built, same scr
 | Chapter IX | 17 | 37 | 79 |
 
 These are the figures of version 2.7.0, with 30 enemies on a medium map, each read over three
-seconds; the display of this laptop shows 120 pictures a second at most. They stand for 2.7.2
-as well: nothing that is drawn has changed since, apart from the tunnel of Dry Gulch (see
-*Testing and known limits* for why they were not read again). Version 1.5.0 measured
+seconds; the display of this laptop shows 120 pictures a second at most. They were read again in version 2.7.3, in a browser
+without a window and with the laptop at rest: 31 / 56 / 105, 26 / 45 / 96 and 20 / 34 / 77.
+Off-screen nothing holds the picture back to the display's 120, and High comes out a few
+frames faster than on the screen; the order and the gaps between the levels are the same. Version 1.5.0 measured
 24 / 55 / 120, 22 / 33 / 68 and 16 / 27 / 51, version 1.4.0, with smaller worlds,
 32 / 61 / 111, 26 / 43 / 96 and 19 / 30 / 78.
 
@@ -1066,7 +1067,7 @@ At 1280 × 720 the same machine runs seven of the nine chapters at 90 to 120 fra
 High, so there the setting makes no visible difference. Chapters II and IX run at 60 to 70
 there, and at about 100 on Medium.
 
-Measured in version 2.7.2 at 1280 × 720 on High, standing at the start of each chapter on a
+Measured in version 2.7.3 at 1280 × 720 on High, standing at the start of each chapter on a
 medium map with 30 enemies alive.
 A frame includes the shadow pass and the post-processing passes. Enemies count for much
 of the draw calls: each figure is five or six meshes, drawn once for the picture and
@@ -1077,7 +1078,7 @@ once for the shadow map.
 | I · Dry Gulch | 857 | 0.96 million | 8,000 | 1,475 | 53,500 |
 | II · Kagemori | 581 | 0.66 million | 15,000 | 1,964 | 50,800 |
 | III · Uri | 882 | 2.01 million | 52,900 | 1,140 | 153,700 |
-| IV · Ithaca | 836 | 1.00 million | 18,300 | 1,138 | 106,200 |
+| IV · Ithaca | 845 | 1.00 million | 18,300 | 1,137 | 106,200 |
 | V · Jarnvik | 730 | 1.09 million | 2,200 | 1,428 | 87,700 |
 | VI · Sainte-Aubine | 597 | 0.93 million | 22,900 | 1,017 | 98,000 |
 | VII · Stalnogorsk | 907 | 0.38 million | 143 | 1,166 | 81,100 |
@@ -1269,6 +1270,22 @@ again in 2.7.2, each from the standpoint of the old one: the nine chapters, the 
 boulder, the Suone, the metro, the church, the map, the hero screen and the title screen.
 The pictures of the Online screen, the choice of fighters and the duel are those of 2.7.0;
 these screens have not changed since.
+
+Version 2.7.3 went through all nine chapters by rule, in a browser without a window: everything
+drawn many times over (rocks, trees, bushes, cacti) was held against the colliders of what is
+built, against the water and against the ground; the ways of the train, the tank and the car
+against everything solid; every person, animal and thing to pick up was tested for standing in a
+wall, in the air or under water; and the route grid was flooded from the start to find floors
+nobody can walk to. Some forty places the rules pointed to were then looked at in pictures.
+Four were real faults and were mended (the mission across the railway of Dry Gulch, an olive
+tree in the temple stair of Ithaca, a rock in the hull of a ship there, and the church of St
+Nicholas of Stalnogorsk set down on the park: a birch in its refectory, a bench in its nave,
+its apse in the frozen pond); the others were as
+meant (paddlers in their canoes, trees on the hedge banks, roofs with no way up, pens and cages
+that are closed on purpose). The rules do not see what only looks wrong, and a fault of a kind
+they do not ask about can still be there. The pictures of the butte, the map, the title
+screen and the church of St Nicholas, outside and inside, were taken again in 2.7.3, and with the
+laptop at rest the frame rates of the *Performance* section could be read again.
 
 Version 2.3.0 was checked in a browser without a window: all nine chapters load without
 an error, every bystander has something to do, the animals are where they were (seven

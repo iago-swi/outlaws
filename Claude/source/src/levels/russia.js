@@ -283,11 +283,11 @@ function build({ game, gfx, world, B, M, root, rand, shared }) {
   }
   // the park behind the Palace of Culture
   {
-    B.cyl(M.metal, 6.5, 6.5, 0.06, -80, world.height(-80, 20) + 0.02, 20, { c: 0x8ab8c8, seg: 22 });
+    B.cyl(M.metal, 5, 5, 0.06, -72.5, world.height(-72.5, 20) + 0.02, 20, { c: 0x8ab8c8, seg: 22 });      // the frozen pond, between the church and the bandstand (it used to lie under the apse)
     const bx = -62, bz = 20; B.cyl(M.woodH, 3.4, 3.4, 0.5, bx, -0.1, bz, { c: 0x8a8a84, seg: 8, solid: true }); for (let k = 0; k < 8; k++) { const a = k * 0.785 + 0.39; B.cyl(M.wood, 0.1, 0.1, 3, bx + Math.cos(a) * 3, 0.4, bz + Math.sin(a) * 3, { c: 0xe8e4d8, seg: 6 }); world.addCyl(bx + Math.cos(a) * 3, bz + Math.sin(a) * 3, 0.14, 0, 3.5); }
     B.geo(M.shingle, new THREE.ConeGeometry(4.2, 1.8, 8), [bx, 4.3, bz], [0, 0.39, 0], 1, 0x4a6a5a); B.geo(M.flat, new THREE.ConeGeometry(3.6, 1.1, 8), [bx, 4.9, bz], [0, 0.39, 0], 1, SNOW);
-    for (const [x, z] of [[-96, 12], [-90, 26], [-86, 10], [-72, 28], [-70, 10], [-94, 20], [-66, 27], [-58, 12], [-76, 34], [-88, 34], [-100, 30], [-56, 26]]) birch(x, z);
-    bench(-72, 14, 0.4); bench(-86, 22, -1.2);
+    for (const [x, z] of [[-96, 12], [-90, 26], [-86, 10], [-72, 28], [-70, 10], [-78, 8], [-66, 27], [-58, 12], [-76, 34], [-88, 34], [-100, 30], [-56, 26]]) birch(x, z);
+    bench(-72, 14, 0.4); bench(-79, 28, 0.2);
   }
 
   // ---- the Committee: lobby, cells and archive under the tower ----------------------------------------
@@ -575,8 +575,8 @@ function build({ game, gfx, world, B, M, root, rand, shared }) {
     const ty = world.height(-39, 46.5) - 0.03; table(B, M, -39, ty, 46.5, 0, { w: 0.9, d: 0.9, h: 0.75 }); B.box(M.flat, 0.44, 0.02, 0.44, -39, ty + 0.75, 46.5, { c: 0xd8c8a0 });
     for (let k = 0; k < 6; k++) B.cyl(M.flat, 0.018, 0.024, 0.07, -39.16 + (k % 3) * 0.14, ty + 0.77, 46.36 + (k > 2 ? 0.28 : 0) + (k % 2) * 0.05, { c: k > 2 ? 0x1c1c1e : 0xf0ece0, seg: 6 });
     for (const s of [-1, 1]) { B.box(M.woodH, 0.4, 0.45, 0.4, -39 + s * 0.85, ty, 46.5, { c: 0x6a5a3a }); folk('russianMan', -39 + s * 0.85, 46.5, -s * PI / 2, { y: ty, pose: 'sit', seat: 0.45, arms: s < 0 ? [-1.0, -0.4] : [-0.5, -0.5] }); }
-    const py = world.height(-80, 20) + 0.08; B.cyl(M.flat, 0.22, 0.22, 0.02, -80.4, py, 21, { c: 0x16222e, seg: 10 }); B.box(M.wood, 0.4, 0.4, 0.4, -81.2, py, 21, { c: 0x6a5a3a });
-    folk('russianMan', -81.2, 21, PI / 2, { y: py, pose: 'sit', seat: 0.4, arms: [-0.9, -0.4] }); rod(B, M.wood, [-80.85, py + 0.8, 21.12], [-80.4, py + 0.55, 21], 0.012, 0x8a6a44); rod(B, M.flat, [-80.4, py + 0.55, 21], [-80.4, py, 21], 0.004, 0x1c1c1e);
+    const py = world.height(-72.5, 20) + 0.08; B.cyl(M.flat, 0.22, 0.22, 0.02, -72.9, py, 21, { c: 0x16222e, seg: 10 }); B.box(M.wood, 0.4, 0.4, 0.4, -73.7, py, 21, { c: 0x6a5a3a });
+    folk('russianMan', -73.7, 21, PI / 2, { y: py, pose: 'sit', seat: 0.4, arms: [-0.9, -0.4] }); rod(B, M.wood, [-73.35, py + 0.8, 21.12], [-72.9, py + 0.55, 21], 0.012, 0x8a6a44); rod(B, M.flat, [-72.9, py + 0.55, 21], [-72.9, py, 21], 0.004, 0x1c1c1e);
     folk('russianWoman', -72.3, -46.6, -PI / 2, { y: 0.06, arms: [-0.7, -0.6], over: { face: ['bun', 'glasses'], extras: ['dress', 'shawl'], shawl: 0x6a4a5a, shirt: 0x8a8a7a, sleeve: 0x8a8a7a, dress: 0x4a4a52 } });
   }
 

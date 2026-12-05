@@ -20,6 +20,25 @@ Versions 1.6.0 to 2.5.0 were made by raphfleury in
 [his own repository](https://github.com/raphfleury/Outlaws); they have no tag and no release
 here. Since 2.6.0 the game is developed in this repository again.
 
+## [2.7.3] - 2026-12-05
+
+Found by going through all nine chapters with a set of rules (nothing in a wall, nothing on a way a train or a tank takes,
+nothing growing through a stair) and looking at every place the rules pointed to.
+
+### Fixed
+
+- **Dry Gulch: the mission no longer stands across the railway.** The white mission had been set down on the track, and
+  the train drove through its nave. It now stands between the last houses and the rails, turned so that its door looks
+  towards the town; the track passes along its north wall. Its name on the map has moved with it.
+- **Ithaca: no tree grows out of the temple stair.** An olive tree stood in the marble steps that lead up to the temple
+  of Athena; trees now keep clear of the whole width of the stair.
+- **Ithaca: no rock lies in a ship.** A rock lay in the hull of the ship drawn up on the home beach; a rock whose edge
+  reaches a beached ship is taken away.
+- **Stalnogorsk: the church of St Nicholas no longer stands on the park.** A birch grew through its refectory, a park
+  bench stood in its nave, and its apse stood in the frozen pond, on top of the man who fishes through the ice. The pond
+  (a little smaller) and the fisherman now lie between the church and the bandstand; the birch stands north of the church and the bench south
+  of the church.
+
 ## [2.7.2] - 2026-12-02
 
 ### Fixed
@@ -706,6 +725,7 @@ The rounds published before versions were numbered, by date.
 - Duel mode for two players online, with twenty-five villains to play, and a new title
   screen.
 
+[2.7.3]: https://github.com/iago-swi/outlaws/releases/tag/lone-hand-v2.7.3
 [2.7.2]: https://github.com/iago-swi/outlaws/releases/tag/lone-hand-v2.7.2
 [2.7.1]: https://github.com/iago-swi/outlaws/releases/tag/lone-hand-v2.7.1
 [2.7.0]: https://github.com/iago-swi/outlaws/releases/tag/lone-hand-v2.7.0

@@ -722,11 +722,12 @@ function build({ game, gfx, world, B, M, root, rand, shared }) {
   who('westMan', 64, 0, 39.1, Math.PI, { pose: 'hips', over: { hat: 'fedora', hatC: 0x3a342c } });
   who('westWoman', -36.8, 0.14, 34, Math.PI, { pose: 'work' }); B.cyl(M.wood, 0.015, 0.015, 1.3, -36.8, 0.14, 33.52, { rx: -0.25, c: 0x8a6a44, seg: 5 }); B.box(M.thatch, 0.3, 0.2, 0.08, -36.8, 0.14, 33.35, { c: 0xc8a850 });
 
-  // ---- the mission south-west of town: a white church in the Spanish manner of the missions of the Sonoran desert, two bell towers,
+  // ---- the mission north-west of town, between the last houses and the railway (it used to stand across the track, and the train drove
+  //      through it): a white church in the Spanish manner of the missions of the Sonoran desert, its door towards the town, two bell towers,
   //      a carved portal of red-brown plaster between them, a dome over the sanctuary. The door stands open: a nave with pews, a gilded
   //      altarpiece, candles; a priest and a woman at prayer ------------------------------------------------------------------------
   {
-    const x = -40, z = -46, ry = 0.716, y = world.height(x, z), P = local(x, z, ry), WH = 0xf2ece0, PORT = 0x9a5a3a, GOLD = 0xc8962a;
+    const x = -41, z = -37, ry = Math.PI / 2, y = world.height(x, z), P = local(x, z, ry), WH = 0xf2ece0, PORT = 0x9a5a3a, GOLD = 0xc8962a;
     const at = (lx, ly, lz) => { const [a, b] = P(lx, lz); return [a, y + ly, b]; };
     const box = (mat, w, h, d, lx, ly, lz, c, solid = true) => { const [a, , b] = at(lx, 0, lz); B.box(mat, w, h, d, a, y + ly, b, { ry, c, solid }); };
     room(B, M, x, y, z, { w: 9, d: 20, h: 7.5, t: 0.5, ry, mat: M.plaster, c: WH, base: 0.4, doors: [{ side: 's', at: 0, w: 2.4, h: 3.6 }],
@@ -827,6 +828,11 @@ function build({ game, gfx, world, B, M, root, rand, shared }) {
   { const inB = (x, z) => (x > -10 && x < 22 && z > 33 && z < 64) || (x > 27 && x < 33 && z > 34.5 && z < 41) || (x > -19 && x < -7 && z > 31 && z < 39);      // nothing grows through the butte, the cellar or the ruin
     for (const L of [cacti, rocks, sage, tufts]) for (const it of L) if (inB(it.x, it.z)) it.s = 0;
     world.cyls = world.cyls.filter((c) => !inB(c.x, c.z)); }
+  {                                       // nothing grows through the mission either (its old place by the track stays bare: the rule above is left as it was, so that every other rock lies where it lay)
+    const inM = (x, z, r) => x > -54.5 - r && x < -26 + r && z > -48 - r && z < -26.5 + r;
+    for (const [L, rad] of [[cacti, 1.1], [rocks, 1.15], [sage, 1.0], [tufts, 0.3]]) for (const it of L) { const sz = Array.isArray(it.s) ? Math.max(it.s[0], it.s[2]) : it.s;
+      if (sz && inM(it.x, it.z, rad * sz)) { it.s = 0; world.cyls = world.cyls.filter((q) => Math.hypot(q.x - it.x, q.z - it.z) > 0.01); } }
+  }
   // Nothing stands on the railway: a rock, a cactus or a bush is taken away when its edge reaches the rails (the rule above looks at its
   // middle only, so that a big one could lie half across them).
   for (const [L, rad] of [[cacti, 1.1], [rocks, 1.15], [sage, 1.0]]) for (const it of L) {
