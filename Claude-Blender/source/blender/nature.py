@@ -103,7 +103,6 @@ def pine(tiers=8, n=8, seed=5):
     """A fir as high as the game's (9.6 m): a trunk, and tiers of boughs whose tips hang, dark underneath."""
     S = Soup(); r = random.Random(seed)
     tube(S, [(0, -0.3, 0), (0, 3.0, 0), (0, 9.0, 0)], [0.3, 0.2, 0.03], segs=5, up=(0, 0, 1), col=lin(0x4a3220), caps=(False, False))
-    dark, light = lin(0x2e5c34), lin(0x427c42)
     for t in range(tiers):
         f = t / (tiers - 1)
         y0 = 1.75 + f * 6.5; R = 2.35 * (1 - f * 0.85); h = 2.5 - f * 1.0
@@ -113,11 +112,11 @@ def pine(tiers=8, n=8, seed=5):
             a = rot + TAU * k / n; long = k % 2 == 0
             rr = R * (1.0 if long else 0.66) * (0.9 + 0.2 * r.random())
             p = (math.cos(a) * rr, y0 + (-0.26 * R / 2.35 - 0.1 if long else 0.16), math.sin(a) * rr)
-            V_.append(p); tint[p] = tuple(c * (1.25 if long else 0.85) for c in (light if t % 2 else dark))
+            V_.append(p); q = 1.25 if long else 0.85; tint[p] = (q, q, q)
         apex = (0.0, y0 + h, 0.0); under = (0.0, y0 + h * 0.34, 0.0)
-        V_ += [apex, under]; tint[apex] = tuple(c * 0.8 for c in dark); tint[under] = tuple(c * 0.3 for c in dark)
+        V_ += [apex, under]; tint[apex] = (0.8, 0.8, 0.8); tint[under] = (0.3, 0.3, 0.3)
         F = [(k, (k + 1) % n, n) for k in range(n)] + [((k + 1) % n, k, n + 1) for k in range(n)]
-        S.add(V_, F, tint=lambda p: tint[p], mat='flat')
+        S.add(V_, F, tint=lambda p: tint[p], mat='flat@light' if t % 2 else 'flat@dark')       # the game names the two greens (white with snow in Jarnvik)
     return S
 
 
@@ -262,4 +261,5 @@ def build():
     out.append(('blob.far', fin('blob.far', blob(5, 2, 11), angle=70.0, ao=(1.6, 0.7))))
     for name, S in (('horse', horse()), ('cow', cattle()), ('ox', cattle(True)), ('goat', goat()), ('hen', hen())):
         out.append((name, fin(name, S, ao=(0.3 if name != 'hen' else 0.08, 0.6), **org)))
-    return out
+    import nature2
+    return out + nature2.build()                 # chapters IV to IX

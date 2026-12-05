@@ -7,11 +7,11 @@ import * as THREE from 'three';
 
 const FILES = Object.fromEntries(Object.entries(import.meta.glob('./models/*.lhm', { query: '?inline', eager: true, import: 'default' })).map(([p, url]) => [p.match(/([^/]+)\.lhm$/)[1], url]));
 const params = new URLSearchParams(location.search);
-const CHAPTERS = new Set(['west', 'japan', 'swiss']);
+const CHAPTERS = new Set(['west', 'japan', 'swiss', 'greece', 'north', 'war', 'russia', 'tibet', 'aztec']);
 export const BL = { on: !params.has('classic'), live: false, models: {}, ms: 0, bytes: 0 };
 
 /** Called when a chapter is loaded: are its people and buildings the Blender ones? */
-export function blendChapter(id) { BL.live = BL.on && CHAPTERS.has(id) && !!BL.models.people; return BL.live; }
+export function blendChapter(id) { BL.live = BL.on && CHAPTERS.has(id) && !!BL.models.people; BL.chapter = id; return BL.live; }
 
 async function inflate(url) {
   const s = atob(url.slice(url.indexOf(',') + 1)), a = new Uint8Array(s.length);
@@ -61,11 +61,17 @@ export async function loadModels() {
 }
 
 // ---- figures ----------------------------------------------------------------------------------------------------
-const NOHAIR = new Set(['hood', 'helm', 'tengai', 'kabuto', 'kettle', 'cowl']), NOFACE = new Set(['hood', 'helm', 'tengai']), LONG = new Set(['coat', 'robe', 'dress', 'poncho', 'kosode', 'tabard', 'lion']);
-const HATC = { kasa: 0xc2a35e, kabuto: 0x1a1a1e, tengai: 0xcdb682, fedora: 0x2a2a2e };
+const NOHAIR = new Set(['hood', 'helm', 'tengai', 'kabuto', 'kettle', 'cowl', 'corinthian', 'lion', 'bull', 'wataboshi']), NOFACE = new Set(['hood', 'helm', 'tengai', 'bull']), LONG = new Set(['coat', 'robe', 'dress', 'poncho', 'kosode', 'tabard', 'lion']);
+const HATC = { kasa: 0xc2a35e, kabuto: 0x1a1a1e, tengai: 0xcdb682, fedora: 0x2a2a2e, corinthian: 0xb8893a, pilos: 0xe0d4b0, lion: 0xc9963a, ushanka: 0x5a5a5a, mao: 0x8a8a4a, furhat: 0x8a5a2a,
+  crown: 0xb01c1c, kamilavka: 0x0e0e12, fez: 0x15151a, stahl: 0x4a5248, m1: 0x4a4e3a, peaked: 0x5a6258, pilotka: 0x6a6a3a, beret: 0x1a1a22, bull: 0x4a2c1a, tiara: 0xd9b23a, wataboshi: 0xf4f0ea, feather: 0x1f9a5a };
 const DEF = { sleeve: 'shirt', cuff: 'sleeve', glove: 'skin', hatBand: 0x1a1208, vest: 0x2a2018, coat: 0x15120f, accent: 0xa81c1c, lip: 0x8a4a3c, poncho: 0xa8522a, poncho2: 0xe8d8a0, dress: 'shirt', hem: 'dress',
   bodice: 'shirt', apron: 0xe6e0d0, shawl: 0x6a4a3a, robe: 'pants', sash: 'robe', trim: 0xe8e0d0, armor: 0x7a1c1c, armor2: 0x1a1a1e, cape: 0x8a1414, kerchief: 0xe6e0d0, tie: 'hair', plume: 0xffffff,
-  umbrella: 0xb01c2c, umbrella2: 0xf0e8d8, cord: 0xc81c2c, shield: 0xb01c1c, fur: 0x5a4632, fur2: 0x8a7458 };
+  umbrella: 0xb01c2c, umbrella2: 0xf0e8d8, cord: 0xc81c2c, shield: 0xb01c1c, fur: 0x5a4632, fur2: 0x8a7458,
+  brooch: 0xc9a050, collar: 0xf0ece0, kilt: 0xe8e0d0, kilt2: 0x8a6424, belt2: 0x14120f, hide: 0x3a2a1c, scarf: 0xf0ece0, aspisBoss: 0xc9a050, lambda: 0xf0ece0, aspis2: 0xf0ece0 };
+/** Colours whose default is not a plain entry of the look: [the look's own field(s) in order, the colour when none is given]. */
+const ELSE = { crestC: [['plume'], 0xb01c1c], hornBand: [['hatBand'], 0x555a62], peakBand: [['hatBand'], 0x2a3a2e], furTop: [['hatBand'], 0xb01c1c], maoStar: [['hatStar'], 0xc81c1c], hatStar: [['hatStar'], 0xc81c1c],
+  bellyC: [['coat', 'shirt'], 0x888888], necktie: [['accent'], 0x15120f], chuba: [['coat'], 0x5a3a26], chubaFur: [['fur2'], 0xb89a70], chubaSash: [['accent'], 0xb8862a], sashX: [['sash'], 0xb01c1c],
+  strap: [['strap', 'dress', 'shirt'], 0x888888], beads: [['beads', 'brooch'], 0xc9a050] };
 function colourOf(S, k) {
   if (k[0] === '#') return parseInt(k.slice(1), 16);
   if (k.startsWith('tabard')) return (S.tabard ?? [0xb01c1c, 0xf0ece0, 0xb01c1c])[+k[6]];
@@ -74,22 +80,36 @@ function colourOf(S, k) {
   if (k === 'hair') return S.hair ?? S.skin;
   if (k === 'brow') return S.brow ?? S.hair ?? 0x3a2a1a;
   if (k === 'hatC') return S.hatC ?? HATC[S.hat] ?? 0x3a2a1a;
+  if (ELSE[k]) { for (const f of ELSE[k][0]) if (S[f] !== undefined && S[f] !== null) return S[f]; return ELSE[k][1]; }
+  if (k.startsWith('stripe')) { const a = S.stripes && S.stripes.length ? S.stripes : [0xffffff]; return a[Math.min(a.length - 1, Math.floor(+k.slice(6) * a.length / 7))]; }
   const v = S[k] ?? DEF[k];
   return typeof v === 'string' ? colourOf(S, v) : v ?? 0x888888;
 }
-/** The parts a look wears, as makeHumanoid reads it. */
-function wear(S, lib) {
+/** The names of the parts a look wears, as makeHumanoid reads it. */
+function partsOf(S) {
   const ex = S.extras || [], face = S.face || [], hat = S.hat, P = ['body'], hid = NOFACE.has(hat);
   if (!hid) P.push('face');
   if (S.hair !== null && !NOHAIR.has(hat) && !face.includes('kerchief')) P.push('hair');
-  if (hat) { P.push('hat:' + hat); if (hat === 'kabuto') P.push(S.crest ? 'kabuto:crest' : 'kabuto:horns'); if (hat === 'helm' && S.plume) P.push('helm:plume'); }
+  if (hat) { P.push('hat:' + hat); if (hat === 'kabuto') P.push(S.crest ? 'kabuto:crest' : 'kabuto:horns'); if (hat === 'helm' && S.plume) P.push('helm:plume');
+    if (hat === 'morion' && S.plume) P.push('morion:plume'); if (hat === 'corinthian') P.push(S.crestSide ? 'corinthian:crestSide' : 'corinthian:crest'); if (hat === 'ushanka' && S.hatStar) P.push('ushanka:star'); }
   for (const f of face) if (!hid || f === 'neckerchief') P.push('f:' + f);
-  for (const e of ex) P.push('x:' + e);
+  for (const e of ex) { P.push('x:' + e); if (e === 'pelt' && S.peltHead) P.push('pelt:head'); if (e === 'apron') { if (S.bib) P.push('apron:bib'); if (S.stripes) P.push('apron:stripes'); } }
   if (S.wideSleeve) P.push('wideSleeve');
   if (S.bootTop) P.push('bootTop');
   if (S.shield !== undefined) P.push('shield');
   if ((S.weapon === 'revolver' || S.weapon2 === 'revolver') && !ex.some((e) => LONG.has(e))) P.push('gunbelt');
-  return P.map((k) => lib.parts.get(k)).filter(Boolean);
+  for (const k of ALSO) if (S[k] !== undefined && S[k] !== false) P.push(k);
+  if (S.aspis !== undefined) { if (S.lambda) P.push('aspis:lambda'); if (S.aspis2 !== undefined) P.push('aspis:cross'); }
+  return P;
+}
+/** Things a look may carry besides hat, face and garments, each a part of its own name when the library has it. */
+const ALSO = ['aspis', 'armband', 'handBoards'];
+function wear(S, lib) { return partsOf(S).map((k) => lib.parts.get(k)).filter(Boolean); }
+/** Is everything this look wears in the library? If not, the figure is the game's own (so that nothing a look wears is ever left out). */
+export function blendCovers(S) {
+  const lib = BL.models.people; if (!lib) return false;
+  for (const k of partsOf(S)) if (!lib.parts.has(k)) { (BL.missing || (BL.missing = new Set())).add(k); return false; }
+  return true;
 }
 const _c = new THREE.Color(), SPHERE = new THREE.Sphere(new THREE.Vector3(0, 1.05, 0), 1.7);
 

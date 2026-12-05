@@ -31,7 +31,8 @@ if not want or 'swiss' in want:
 if not want or 'arms' in want:
     import arms
     reset()
-    export_building(os.path.join(OUT, 'arms.lhm'), arms.build())                               # the hands and the weapons
+    import arms2
+    export_building(os.path.join(OUT, 'arms.lhm'), arms.build() + arms2.build())               # the hands and the weapons (arms2: those of chapters IV to IX)
 if not want or 'nature' in want:
     import nature
     reset()
@@ -40,7 +41,7 @@ if not want or 'far' in want:
     import far
     reset()
     export_building(os.path.join(OUT, 'far.lhm'), far.build())                                 # mesas, hills, the great mountain; bamboo, grass, reeds, ferns, a flower
-for ch in ('west', 'japan', 'swiss'):
+for ch in ('west', 'japan', 'swiss', 'greece', 'north', 'war', 'russia', 'tibet', 'aztec'):
     if not want or 'scenery' in want or (ch + '-scenery') in want:
         import refine
         refine.build(ch, os.path.join(OUT, ch + '-scenery.lhm'))

@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { Heightfield, prismGeo, rockGeo } from '../build.js';
 import { makeAmbient, makeWater, windify } from '../gfx.js';
-import { instanced, room as shell, steps, rubble, tuftGeo, blobTreeGeo, barrel, crate, gCyl, gCone, merge, stand, den, ladder, shelf, table, bench, bed, chest, sacks, woodpile, haystack, cart, deck, rod, person, idle } from '../props.js';
+import { instanced, room as shell, steps, rubble, tuftGeo, blobTreeGeo, barrel, crate, gCyl, gCone, merge, stand, den, ladder, shelf, table, bench, bed, chest, sacks, woodpile, haystack, cart, deck, rod, person, idle, treeGeo } from '../props.js';
 import { fbm, smooth } from '../util.js';
 import { makeHumanoid } from '../actors.js';
 
@@ -558,7 +558,7 @@ function build({ game, gfx, world, B, M, root, rand, shared }) {
   for (let i = 0; i < 3000 && poplars.length < 54; i++) { const x = (R() - 0.5) * 236, z = -64 + R() * 168, h = world.height(x, z); if (built(x, z)) continue; const s = 0.9 + R() * 0.6; poplars.push({ x, y: h - 0.2, z, ry: R() * 6.28, s: [s, s * (1.1 + R() * 0.5), s] }); world.addCyl(x, z, 0.35 * s, h - 2, h + 9); }
   apples.push({ x: -7, y: world.height(-7, 89) - 0.15, z: 89, ry: 1, s: 1.3 });
   root.add(instanced(blobTreeGeo({ leaf: [0x3c5a30, 0x4a6a3a, 0x33502a], trunk: 0x3a2e24, h: 3.6, spread: 2.4, blobs: 9, seed: 8 }), M.rock, apples));
-  root.add(instanced(merge([gCyl(0.16, 0.24, 2.2, 0x4a3e30, [0, 1.1, 0], [0, 0, 0], 1, 6), gCone(1.1, 10, 0x35502e, [0, 6.8, 0], [0, 0, 0], 1, 8), gCone(0.85, 5, 0x41603a, [0, 5.4, 0], [0, 1, 0], 1, 7)]), windify(M.rock.clone(), shared, 0.2, 10, 1.1), poplars));
+  root.add(instanced(treeGeo('poplar') || merge([gCyl(0.16, 0.24, 2.2, 0x4a3e30, [0, 1.1, 0], [0, 0, 0], 1, 6), gCone(1.1, 10, 0x35502e, [0, 6.8, 0], [0, 0, 0], 1, 8), gCone(0.85, 5, 0x41603a, [0, 5.4, 0], [0, 1, 0], 1, 7)]), windify(M.rock.clone(), shared, 0.2, 10, 1.1), poplars));
   for (let i = 0; i < 90000 && tufts.length < 22000; i++) {
     const x = (R() - 0.5) * 240, z = -96 + R() * 200, h = world.height(x, z);
     if (h < 6 || dPoly(ROAD, x, z) < 1.8 || (Math.abs(x) < 10 && Math.abs(z - 2) < 22) || bare.some(([bx, bz, hw, hd, c, s]) => Math.abs((x - bx) * c - (z - bz) * s) < hw && Math.abs((x - bx) * s + (z - bz) * c) < hd)) continue;
@@ -593,7 +593,7 @@ function build({ game, gfx, world, B, M, root, rand, shared }) {
   return {
     env: {
       sunDir: [0.72, 0.075, -0.69], sunColor: 0xff9050, lightDir: [-0.42, 0.62, 0.66], sunLight: 0xa9bef2, sunIntensity: 2.3, sunSize: 0.0009,
-      skyTop: 0x0b1836, skyHorizon: 0x6a6686, skyGround: 0x2a3040, haze: 0.5,
+      skyTop: 0x0b1836, skyHorizon: 0x6a6686, skyGround: 0x2a3040, haze: 0.5, mist: 0.5, cloudShadow: 0.2,
       fogColor: 0x4a5268, fogDensity: 0.0046, hemiSky: 0x8ea4e2, hemiGround: 0x5c6458, hemiIntensity: 2.3, envIntensity: 0.9,
       cloudCover: 0.52, cloudScale: 0.4, cloudLit: 0xd88c70, cloudShade: 0x262c44, stars: 0.5, moonDir: [-0.5, 0.6, 0.6],
       bloom: 0.5, bloomRadius: 0.7, bloomThreshold: 1.1, rays: 0.5, rayThreshold: 1.4, exposure: 1.5,

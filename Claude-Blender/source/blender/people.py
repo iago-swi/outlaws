@@ -522,6 +522,8 @@ class Maker:
 
     def all(self):
         self.body(); self.hats(); self.faces(); self.clothes()
+        from people2 import more                                   # the parts of chapters IV to IX
+        more(self)
         return self.S
 
 

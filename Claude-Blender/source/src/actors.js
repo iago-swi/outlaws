@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import { xf, merge } from './build.js';
 import { clamp, damp, TAU } from './util.js';
-import { BL, blendHumanoid, blendGeo } from './blend.js';
+import { BL, blendHumanoid, blendGeo, blendCovers } from './blend.js';
 
 // --- tiny shape helpers: each returns a coloured, positioned geometry --------
 export const gBox = (w, h, d, c, p, r, s) => xf(new THREE.BoxGeometry(w, h, d), p, r, s, c);
@@ -28,7 +28,7 @@ const STEEL = 0xc9ced6, DARKSTEEL = 0x555a62, WOODC = 0x6b4526;
 /** Weapon geometry in the right arm's local space (hand at y = -0.6). */
 function weaponParts(kind, flat, metal) {
   const X = Math.PI / 2;
-  { const f = blendGeo('arms', 'tp:' + kind, { mat: 'flat' }), m = blendGeo('arms', 'tp:' + kind, { mat: 'metal' });      // Blender version: the modelled weapon, already in the arm's space
+  { const nm = 'tp:' + (kind === 'rifle' && BL.chapter !== 'west' ? 'rifle:bolt' : kind), f = blendGeo('arms', nm, { mat: 'flat' }), m = blendGeo('arms', nm, { mat: 'metal' });      // Blender version: the modelled weapon, already in the arm's space
     if (f || m) { if (f) flat.push(f); if (m) metal.push(m); return; } }
   switch (kind) {
     case 'revolver':
@@ -119,7 +119,7 @@ export function makeHumanoid(M, sp) {
   const S = { skin: 0xd6a37c, hair: 0x2a1a10, shirt: 0x8a3a2a, pants: 0x34425c, boots: 0x2a1c12, belt: 0x1c120a, legR: 0.085, ...sp };
   S.sleeve ??= S.shirt;
   const T = [], AL = [], AR = [], LL = [], LR = [], SL = [], SR = [], WM = [], TM = [];
-  if (BL.live && !S.classic) {      // Blender version: the figure dressed from the Blender parts; the weapon is still the game's own, in its right hand
+  if (BL.live && !S.classic && blendCovers(S)) {      // Blender version: the figure dressed from the Blender parts; the weapon is still the game's own, in its right hand
     const rig = blendHumanoid(M, S), mk = (list, m) => { const o = new THREE.Mesh(merge(list), m); o.castShadow = true; return o; };
     weaponParts(S.weapon, AR, WM);
     if (AR.length) rig.armR.add(mk(AR, rig.mat));

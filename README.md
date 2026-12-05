@@ -12,9 +12,9 @@ Two browser games inspired by LucasArts’ 1997 Western *Outlaws*, built to comp
 | --- | --- | --- |
 | Claude · Lone Hand | [Play](https://iago-swi.github.io/outlaws/Claude/) | [Claude/](Claude/) |
 | Gemini · Nine Horizons | [Play](https://iago-swi.github.io/outlaws/Gemini/) | [Gemini/](Gemini/) |
-| Claude · Lone Hand, Blender trial | [Play](https://iago-swi.github.io/outlaws/Claude-Blender/) | [Claude-Blender/](Claude-Blender/) |
+| Claude · Lone Hand, Blender version | [Play](https://iago-swi.github.io/outlaws/Claude-Blender/) | [Claude-Blender/](Claude-Blender/) |
 
-The third row is a trial, not a third game: Lone Hand 2.7.0 with the people, the buildings, the weapons, the trees, the animals and the far country of three chapters (Dry Gulch, Kagemori, Uri) made in Blender, and with mist, cloud shadows and fires that burn; only these three can be played in it. Its README shows [before and after](Claude-Blender/comparison.jpg).
+The third row is not a third game: it is Lone Hand 2.7.0 with the people, the buildings, the weapons, the trees, the animals and the far country made in Blender, and with mist, cloud shadows and fires that burn. It began as a trial of three chapters, covers all nine now, and since then carries the same number as Lone Hand (2.7.2 Blender); Lone Hand itself stays the game of record, and the two are kept side by side. Its README shows before and after: [chapters I to III](Claude-Blender/comparison.jpg), [chapters IV to IX](Claude-Blender/six-chapters.jpg).
 
 To play offline, download or clone this repository and open `index.html` in your browser. It is a landing page that links to both versions. Each version is self-contained in its own folder, with its own README.
 
@@ -77,7 +77,7 @@ To play offline, download or clone this repository and open `index.html` in your
 ```text
 outlaws/
 |-- Claude/    # version built with Claude: game, source code, screenshots, technical README
-|-- Claude-Blender/ # trial: Lone Hand with people, houses, weapons, trees and animals of three chapters modelled in Blender
+|-- Claude-Blender/ # Lone Hand with the people, houses, weapons, trees and animals of all nine chapters made in Blender
 |-- Gemini/    # version built with Gemini
 |-- index.html # shared landing page
 `-- README.md

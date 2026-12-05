@@ -14,7 +14,7 @@ import { World, Builder, Nav, merge } from './build.js';
 import { Player, Input } from './player.js';
 import { Enemy, Shots, makeHumanoid, lookFor, TYPES, dropMesh, wound, gBox, RETURNS, stride } from './actors.js';
 import { BL, loadModels, blendChapter, blendFlush, sceneryFor, blendRelease } from './blend.js';
-const PLAYABLE = 3;          // Blender trial: the chapters that can be played here (Dry Gulch, Kagemori, Uri)
+const PLAYABLE = 9;          // Blender version: the chapters that can be played here (all nine since 2.7.2 Blender)
 import { Crowd } from './crowd.js';
 import { Arc } from './arc.js';
 import { Life } from './life.js';
@@ -129,14 +129,14 @@ class Game {
   roster() { const d = this.def; return this.duel && this.duel.active ? d.heroes.concat(VILLAINS[d.id] || []) : d.heroes; }
 
   bindUI() {
-    // Blender trial: only the chapters redone in Blender can be played here; the others are greyed out on the title screen
-    document.querySelectorAll('.card').forEach((c) => { if (+c.dataset.level >= PLAYABLE) { c.classList.add('off'); c.title = 'Not part of the Blender trial: play it in Lone Hand'; } });
+    // Blender version: a chapter not redone in Blender would be greyed out on the title screen (none is, since 2.7.2 Blender)
+    document.querySelectorAll('.card').forEach((c) => { if (+c.dataset.level >= PLAYABLE) { c.classList.add('off'); c.title = 'Not part of the Blender version: play it in Lone Hand'; } });
     document.querySelectorAll('#dlevel option').forEach((o) => { if (+o.value >= PLAYABLE) o.remove(); });
     document.querySelectorAll('.card').forEach((c) => c.addEventListener('click', () => { if (c.classList.contains('off')) return; this.sound.init(); this.openLevel(+c.dataset.level); }));
     // hero cards: pointing at one previews that hero in the opening shot, clicking starts the chapter
     const cardOf = (e) => { const c = e.target.closest('.hero'); return c ? +c.dataset.hero : -1; };
     $('#heroes').addEventListener('mouseover', (e) => { const k = cardOf(e); if (k >= 0 && this.state === 'intro' && k !== this.heroIndex && !(this.duel && this.duel.myPick >= 0)) this.applyHero(k); });
-    $('#ver').textContent = 'Blender trial ' + __APP_VERSION__ + ' · from Lone Hand 2.7.0';                // from package.json, at build time
+    $('#ver').textContent = 'v' + __APP_VERSION__ + ' Blender';                // from package.json, at build time
     $('#gfxsel').addEventListener('change', (e) => { this.setGraphics(e.target.value); e.target.blur(); });
     if (params.has('fps')) { this.fpsEl = document.createElement('div'); this.fpsEl.id = 'fps'; document.body.appendChild(this.fpsEl); }
     this.gfxLabel();
@@ -1067,7 +1067,13 @@ class Game {
   pairDemo() {
     const LOOKS = { west: ['cowboy', 'bandit', 'westBoss', 'earp', 'calamity', 'billy', 'jesse', 'clanton', 'belle', 'westWoman', 'westMan', 'cure'],
       japan: ['ninja', 'ronin', 'archer', 'japanBoss', 'musashi', 'tomoe', 'date', 'nobunaga', 'kojiro', 'fuma', 'japanWoman', 'japanMan', 'komuso', 'geisha'],
-      swiss: ['halberdier', 'crossbowman', 'knight', 'swissBoss', 'tell', 'winkelried', 'stauffacher', 'gessler', 'charles', 'leopold', 'swissWoman', 'swissMan', 'monk'] }[this.def.id] || [];
+      swiss: ['halberdier', 'crossbowman', 'knight', 'swissBoss', 'tell', 'winkelried', 'stauffacher', 'gessler', 'charles', 'leopold', 'swissWoman', 'swissMan', 'monk'],
+      greece: ['ulysses', 'achilles', 'heracles', 'peltast', 'hoplite', 'greeceBoss', 'cyclops', 'medusa', 'antinous', 'minotaur', 'xerxes'],
+      north: ['erik', 'leif', 'ragnar', 'viking', 'bowman', 'chieftain', 'berserker', 'northBoss', 'norseWoman', 'norseMan', 'bloodaxe', 'ivar', 'loki'],
+      war: ['pavlichenko', 'hall', 'bavaud', 'soldier', 'officer', 'gunner', 'warBoss', 'frenchMan', 'frenchWoman', 'cure', 'hitler', 'mussolini', 'goring'],
+      russia: ['solzhenitsyn', 'sakharov', 'nureyev', 'agent', 'militia', 'russiaBoss', 'stalin', 'andropov', 'beria', 'brezhnev'],
+      tibet: ['gompo', 'pachen', 'songtsen', 'redguard', 'pla', 'plaGunner', 'tibetBoss', 'tibetWoman', 'dalai', 'khampa', 'monk', 'pilgrimWoman', 'tibetMan', 'nepalWoman', 'nun', 'mao', 'langdarma', 'jiangqing'],
+      aztec: ['cuauhtemoc', 'tzilacatzin', 'nezahualcoyotl', 'mexicaMan', 'mexicaWoman', 'rodelero', 'ballestero', 'arcabucero', 'jinete', 'cannoneer', 'aztecBoss', 'cortes', 'alvarado', 'guzman'] }[this.def.id] || [];
     const P = this.player.pos, S = this.level.spawn, fx = -Math.sin(S.yaw), fz = -Math.cos(S.yaw), rx = -fz, rz = fx, root = this.gfx.root, only = params.get('pair');
     const put = (sp, side, fwd, pose) => {
       const rig = makeHumanoid(this.M, sp), g = rig.group, x = P.x + fx * fwd + rx * side, z = P.z + fz * fwd + rz * side;

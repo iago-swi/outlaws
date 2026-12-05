@@ -1,18 +1,26 @@
-# Lone Hand — Blender trial
+# Lone Hand — Blender version
 
-**Version 0.5.1** · [What changed (changelog)](CHANGELOG.md) · built from [Lone Hand 2.7.0](../Claude/)
+**Version 2.7.2 Blender** · [What changed (changelog)](CHANGELOG.md) · the same game as [Lone Hand 2.7.2](../Claude/)
 
-A trial: what does *Lone Hand* look like when its people, its buildings, its weapons, its trees, its animals and its far country come from
+What does *Lone Hand* look like when its people, its buildings, its weapons, its trees, its animals and its far country come from
 [Blender](https://www.blender.org/) instead of being put together from coloured shapes by the game's own code?
-Three of the nine chapters are done this way, and only these three can be played here: **Dry Gulch**, **Kagemori**
-and **Uri**. The other six are greyed out on the title screen; play them in [Lone Hand](../Claude/). The game
-itself (rules, enemies, maps, online play) is that of Lone Hand 2.7.0.
+It began as a trial of three chapters (versions 0.1.0 to 0.5.1); now **all nine chapters** are done this way and can be played
+here. The game itself (rules, enemies, maps, online play) is that of Lone Hand 2.7.2, which is why it carries the same number.
 
 **[Play it in your browser](https://iago-swi.github.io/outlaws/Claude-Blender/)**
 
-The game of record is still [Lone Hand](../Claude/). Nothing in its folder was changed for this trial.
+The game of record is still [Lone Hand](../Claude/), and the two are kept side by side. Nothing in its folder was changed for
+this version.
 
-![Before and after in the three chapters: the street, the saloon, the church and the corral of Dry Gulch; the tea house, a farmhouse and the shrine of Kagemori; a chalet, a barn and the keep of Uri; and rows of figures, each as the game builds it and as it comes from Blender](comparison.jpg)
+![The people of chapters IV to IX in pairs: each look as the game builds it, then from the Blender parts: hoplites and a giant in Ithaca, Vikings in Jarnvik, soldiers and villagers in Sainte-Aubine, militia and officers in Stalnogorsk, pilgrims and monks in Che La, Spaniards in Tenochtitlan](six-chapters-people.jpg)
+
+![Two places of each of chapters IV to IX, as the game builds them and from Blender: the temple and the agora of Ithaca, the jarl's hall and the smithy of Jarnvik, the church and a farm of Sainte-Aubine, the square and the checkpoint of Stalnogorsk, the monastery and the mani wall of Che La, the great temple and the market of Tenochtitlan](six-chapters.jpg)
+
+In chapters IV to IX the people, the weapons, the animals and the trees are where the difference shows. The buildings there are
+reworked, not designed anew: from across a square they look much as before; the gain is in the woodwork, the edges and the shade
+when one stands next to them.
+
+![Before and after in chapters I to III: the street, the saloon, the church and the corral of Dry Gulch; the tea house, a farmhouse and the shrine of Kagemori; a chalet, a barn and the keep of Uri; and rows of figures, each as the game builds it and as it comes from Blender](comparison.jpg)
 
 ![The landmarks before and after: the train of Dry Gulch, its church and the headframe of the mine; the shrine, the pagoda and the castle of Kagemori; the keep and the mill of Uri](landmarks.jpg)
 
@@ -21,6 +29,8 @@ The game of record is still [Lone Hand](../Claude/). Nothing in its folder was c
 ![Version 0.4.0 and version 0.5.0: the mesas of Dry Gulch, the bamboo and the pond of Kagemori in the mist, the campfire, the meadow and the shore of Uri](air-and-far.jpg)
 
 ## What comes from Blender
+
+### Chapters I to III
 
 | | Dry Gulch | Kagemori | Uri |
 | --- | --- | --- | --- |
@@ -34,11 +44,25 @@ The game of record is still [Lone Hand](../Claude/). Nothing in its folder was c
 | Far off, **modelled** | the eleven mesas round the town; the one the railway runs into has its tunnel | the sixteen hills, the great mountain | (the mountains are the ground itself: their rock and snow are painted anew) |
 | Underfoot, **modelled** | grass | bamboo near the paths, grass, ferns, reeds | grass, flowers, reeds |
 
+### Chapters IV to IX (since 2.7.2 Blender)
+
+| | Ithaca | Jarnvik | Sainte-Aubine | Stalnogorsk | Che La | Tenochtitlan |
+| --- | --- | --- | --- | --- | --- | --- |
+| People, **modelled** | all 11 looks: hoplites, peltasts, their captain, heroes, villains | all 13: Vikings, bowmen, berserkers, the chieftain, heroes, villains, villagers | all 13: soldiers, officers, gunners, heroes, villains, the people of the village, the priest | all 10: agents, militia, heroes, villains | all 18: soldiers, Red Guards, heroes, villains, monks, nuns, pilgrims, Khampa | all 14: Spanish swordsmen, crossbowmen, arquebusiers, gunners, heroes, villains, the people of the city |
+| Everything that stands, **reworked** | 1 353 shapes | 1 813 shapes | 1 594 shapes | 2 378 shapes | 1 146 shapes | 1 049 shapes |
+| Weapons, **modelled** | javelin; the Spartans' short sword, spear and bronze shield | throwing axe, knife; the long axe and the round shield | rifle with scope, Sten, revolver, carbine | Sten, revolver, carbine | carbine, revolver, bow | dart-thrower and dart, bow, stones; the obsidian club and the feather shield |
+| Plants, **modelled** | cypress, bushes, flowers, grass | fir under snow | poplar, grass | birch | shrubs, grass | palm, undergrowth, reeds, grass |
+| Animals, **modelled** | the old dog, goats, pigs | sheep, ponies | | | yaks, horses | |
+| Air | cloud shadows, a faint mist over the sea | mist on the fjord | mist on the fields before dawn | mist | cloud shadows | mist on the lake, cloud shadows |
+
+In these six chapters the houses are **reworked**, not modelled anew: no house there is built on one repeated plan as Main
+Street is, so the general rework was the better tool.
+
 Two ways of using Blender, and the difference shows:
 
 - **Modelled.** The people and the houses of one plan were designed anew in Blender scripts. Every figure is
-  dressed from one library of parts on one skeleton: a body, a face, hair, 11 kinds of hat and helmet, 15 beards
-  and hairstyles, 25 garments. The game picks the parts a look wears and colours them, as it does with its own
+  dressed from one library of parts on one skeleton: a body, a face, hair, hats and helmets, beards and hairstyles,
+  garments, 123 parts in all (61 for the first three chapters, 62 more for the other six). The game picks the parts a look wears and colours them, as it does with its own
   shapes, so the random variety of the characters is kept; and the skeleton's joints sit exactly where the game's
   figures have theirs, so the game's own animation code moves them. The houses stand on the plans of the game's
   houses: clapboards, cornices, verandas, squared logs, curved roofs.
@@ -52,7 +76,7 @@ Two ways of using Blender, and the difference shows:
 - **Landmarks, redrawn.** Ten places stand out and got more than the general rework: in Dry Gulch the church, the
   railroad (the station and the train), the water tower and the mine; in Kagemori the shrine, the pagoda and the
   castle; in Uri the chapel, the keep and the mill.
-  - *The castle of Kagemori and the keep of Uri* are models of their own since 0.4.0 (`landmark.py`), because dressing
+  - *The castle of Kagemori and the keep of Uri* are models of their own (`landmark.py`), because dressing
     their walls changed little: they were stacked blocks. The castle stands on a base of great stones that leans in,
     steeper towards the top, with long stones laid crosswise up its corners; its keep has white plaster over black
     boards, barred windows, rafters under each curved roof, a gable front and back and the gilded fish on the ridge.
@@ -90,13 +114,13 @@ Two ways of using Blender, and the difference shows:
 
 ## What is new in the picture without Blender
 
-Since 0.5.0 the trial also changes how the game itself draws, in `src/gfx.js` and `src/fx.js`; this is not Blender's doing,
+The Blender version also changes how the game itself draws, in `src/gfx.js` and `src/fx.js`; this is not Blender's doing,
 and `?classic` shows it too.
 
 - **The air.** The haze of every surface takes the colour of the sun where one looks towards it, and a mist lies on the low
   ground and thins out upward (each chapter says how much). It is worked out at the corners of each shape, not at each
   point of the picture, which is why it costs next to nothing.
-- **Cloud shadows** drift over the land in Dry Gulch and Uri, with the wind that moves the clouds.
+- **Cloud shadows** drift over the land in Dry Gulch, Uri, Ithaca, Che La and Tenochtitlan, with the wind that moves the clouds.
 - **Fires**: a flame drawn by a small program on three crossed sheets, embers, smoke; lamps and fires flicker; chimneys
   smoke; in Dry Gulch gusts of dust run along the ground.
 
@@ -115,7 +139,8 @@ same roofs. The reworked wooden walls can still be shot through and broken, as i
 - The walls of the *modelled* houses (Main Street, the chalets, the barns) cannot be shot through or broken:
   each house is one model.
 - The mission of Dry Gulch is not in this version at all: a second church beside the first, it was taken out of the chapter here. It stands as ever in Lone Hand.
-- Chapters IV to IX.
+- In chapters IV to IX: riders on horseback, dogs that attack and the other beasts that fight; the hedges of Normandy, the
+  vines of Ithaca, the forest of the far shores of the lake of Mexico.
 - The models were made by scripts, not by a sculptor's hand: they are tidier and richer than the shapes they
   replace, not the work of a 3D artist.
 
@@ -124,43 +149,50 @@ same roofs. The reworked wooden walls can still be shot through and broken, as i
 Add these to the address of the game:
 
 - `?classic` shows the same game without anything from Blender.
-- `?level=1&pair` (or `2`, `3`) starts the chapter with all its looks in a row in front of you, each figure twice:
+- `?level=1&pair` (or `2` to `9`) starts the chapter with all its looks in a row in front of you, each figure twice:
   as the game builds it (left) and from the Blender parts (right).
 
 ## Figures
 
 Measured on the laptop named in Lone Hand's README (Intel Arc 140V), 1920 × 1080, high graphics, 30 enemies,
-from the place where the chapter starts; three runs of four seconds each. Read the two columns against each
-other, not against Lone Hand's own table.
+from the place where the chapter starts, in a Chrome without a window; three runs of four seconds each, Blender and classic
+turn and turn about, the middle one given. The numbers move by several frames from one run to the next: read the two rows
+against each other, not against Lone Hand's own table.
 
-| | Dry Gulch | Kagemori | Uri |
-| --- | --- | --- | --- |
-| Frames per second, Blender | 81 | 55 | 66 |
-| Frames per second, classic | 92 | 60 | 70 |
-| Triangles drawn, Blender | 2.49 million | 2.24 million | 3.76 million |
-| Triangles drawn, classic | 0.95 million | 0.67 million | 2.01 million |
-| Draw calls, Blender | 430 | 310 | 430 |
-| Draw calls, classic | 800 | 600 | 850 |
+| | Dry Gulch | Kagemori | Uri | Ithaca | Jarnvik | Sainte-Aubine | Stalnogorsk | Che La | Tenochtitlan |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Frames per second, Blender | 76 | 58 | 62 | 78 | 71 | 86 | 73 | 71 | 52 |
+| Frames per second, classic | 102 | 62 | 75 | 101 | 84 | 97 | 84 | 93 | 58 |
+| Triangles drawn (millions), Blender | 2.48 | 2.23 | 3.76 | 2.80 | 2.28 | 2.75 | 1.78 | 2.16 | 4.72 |
+| Triangles drawn (millions), classic | 0.95 | 0.67 | 2.01 | 1.00 | 1.08 | 0.93 | 0.38 | 0.98 | 2.14 |
+| Draw calls, Blender | 431 | 304 | 435 | 402 | 318 | 298 | 409 | 315 | 354 |
+| Draw calls, classic | 799 | 622 | 897 | 851 | 688 | 576 | 934 | 628 | 691 |
 
-These are measured in a Chrome without a window, three times each, turn and turn about with the version before; the
-middle one is given. Version 0.4.0 measured in the same minutes gave 77, 55, 66. The machine was warm
-and the numbers move by several frames from one run to the next: read them against each other.
+So the Blender version runs 5 to 25 % slower than the same game without the models, and stays above 50 frames a second in
+every chapter on this machine. Where you can walk, climb and take cover is the same with and without Blender in all nine chapters
+(the same boxes, cylinders and ladders, counted; Dry Gulch has seven more, for what only the Blender version has there, such as the headframe and the ore cart of the mine).
 
 | Model file | Contents | Size in the page |
 | --- | --- | --- |
-| `people.lhm` | 61 parts, 23 364 vertices, 35 848 triangles | 259 KB |
+| `people.lhm` | 123 parts, 38 022 vertices, 56 024 triangles | 418 KB |
 | `west.lhm` | 12 houses, the train, the headframe, the ore cart, the windmill's wheel: 164 344 vertices, 186 656 triangles | 1 682 KB |
 | `japan.lhm` | 6 houses and the castle, 67 732 vertices, 78 138 triangles | 693 KB |
 | `swiss.lhm` | 2 chalets, a barn and the keep, 34 788 vertices, 39 318 triangles | 351 KB |
 | `west-scenery.lhm` | 1 686 shapes, 122 594 vertices, 102 232 triangles | 820 KB |
 | `japan-scenery.lhm` | 726 shapes, 83 242 vertices, 83 472 triangles | 752 KB |
 | `swiss-scenery.lhm` | 1 055 shapes, 75 437 vertices, 65 774 triangles | 622 KB |
-| `arms.lhm` | the hand, the forearm, 8 weapons in the hand and 7 as the figures carry them: 23 067 vertices, 27 688 triangles | 214 KB |
-| `nature.lhm` | 9 rocks, 2 bushes, saguaro, fir, 3 broadleaf trees, 5 animals: 13 785 vertices, 21 099 triangles | 180 KB |
+| `greece-scenery.lhm` | 1 353 shapes, 103 208 vertices, 101 448 triangles | 801 KB |
+| `north-scenery.lhm` | 1 813 shapes, 127 675 vertices, 103 496 triangles | 900 KB |
+| `war-scenery.lhm` | 1 594 shapes, 211 444 vertices, 258 642 triangles | 1 769 KB |
+| `russia-scenery.lhm` | 2 378 shapes, 204 443 vertices, 234 132 triangles | 1 518 KB |
+| `tibet-scenery.lhm` | 1 146 shapes, 98 866 vertices, 98 990 triangles | 801 KB |
+| `aztec-scenery.lhm` | 1 049 shapes, 149 827 vertices, 187 960 triangles | 1 269 KB |
+| `arms.lhm` | the hand, the forearm, the weapons of nine chapters in the hand and as the figures carry them: 34 773 vertices, 39 104 triangles | 306 KB |
+| `nature.lhm` | 9 rocks, 2 bushes, saguaro, fir, 3 broadleaf trees, cypress, poplar, birch, palm, undergrowth, 9 animals: 17 179 vertices, 24 915 triangles | 216 KB |
 | `far.lhm` | 3 mesas and the one with the tunnel, 3 hills, the great mountain, a bamboo culm, grass, reeds, a fern, a flower: 13 411 vertices, 15 745 triangles | 147 KB |
 
-The game is still one file, `index.html`: 9.8 MB instead of 2.2 MB (6.4 MB instead of 0.9 MB when a web server
-compresses it). Reading the models takes about half a second when the game starts.
+The game is still one file, `index.html`: 19.6 MB instead of 2.2 MB (13.4 MB instead of 0.9 MB when a web server
+compresses it). Reading the models takes under a second when the game starts.
 
 ## Run it
 
@@ -171,16 +203,16 @@ How to play: see [Lone Hand's README](../Claude/README.md).
 ## Technical notes
 
 - **Scripts, not files drawn by hand.** `source/blender/` holds the Python scripts that Blender 5.3 runs without
-  its window: `people.py` (the library of parts), `town.py` (Main Street, from the options of the game's `bld()`,
+  its window: `people.py` and `people2.py` (the library of parts), `town.py` (Main Street, from the options of the game's `bld()`,
   kept in `west.json`), `village.py` (the Japanese houses, the chalets, the barn), `extras.py` (the train, the headframe,
-  the ore cart), `landmark.py` (the castle, the keep, the windmill's wheel), `arms.py` (hands and weapons), `nature.py`
+  the ore cart), `landmark.py` (the castle, the keep, the windmill's wheel), `arms.py` and `arms2.py` (hands and weapons), `nature.py` and `nature2.py`
   (plants, rocks, animals), `far.py` (mesas, hills, the great mountain; bamboo, grass, reeds, ferns), `refine.py` (the rework of everything else, from `dump/<chapter>.json`), `dress.py` (the
   landmarks' walls and roofs), `lib.py` (lofts, lathes, the mesh), `pack.py` (shading and the model file). Blender bevels the woodwork and weights the normals; the scripts bake ambient occlusion into the
   vertices with Blender's ray casting.
 - **The model file** (`.lhm`, see `pack.py`): positions as 16-bit numbers, normals and colours as bytes, deflated;
   about a tenth of the size of the same model as glTF. `source/src/blend.js` reads it with the browser's own
   `DecompressionStream`; no loader library is added to the game.
-- **Modelled things in the game**: `makeHumanoid()` hands over to `blendHumanoid()` in the three chapters; a house
+- **Modelled things in the game**: `makeHumanoid()` hands over to `blendHumanoid()` (if a look asked for a part the library lacks, the game's own figure would stand in); a house
   is placed with `blendPlace()` and the game's own builder for it becomes a "ghost" that makes colliders only
   (`Builder.ghost`).
 - **Reworked things in the game**: while a chapter is built, the builder sets the shapes of standing things aside
@@ -195,6 +227,6 @@ How to play: see [Lone Hand's README](../Claude/README.md).
   sight and standing on roofs work on them as before.
 - **Build**: in `source/`, `"C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" --background --factory-startup --python blender/build.py`
   writes `src/models/*.lhm`; then `npm ci` and `npx vite build` write `dist/index.html`. After a change to what a
-  chapter builds, open the built game with `?level=1&dump` (2, 3): `game.blend.dump` then holds the shapes to save
+  chapter builds, open the built game with `?level=1&dump` (2 to 9): `game.blend.dump` then holds the shapes to save
   as `blender/dump/<chapter>.json`, and the scenery files are built again from them.
 - **Licences**: as Lone Hand (`licenses/`). Blender is used as a tool; what it produces here is part of this project.
