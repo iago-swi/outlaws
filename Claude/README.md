@@ -20,11 +20,14 @@ files.
 
 **[Play it in your browser](https://iago-swi.github.io/outlaws/Claude/)**
 
+The same game stands beside this one a second time, under the same number, with its people, weapons, animals, trees and
+buildings made in Blender: [Lone Hand, Blender version](../Claude-Blender/).
+
 | Chapter I · Dry Gulch | Chapter II · Kagemori | Chapter III · Uri |
 | :---: | :---: | :---: |
 | <img src="screenshot.jpg" width="280" alt="Main Street of Dry Gulch at sunset, looking west: the telegraph office on the left and the jail on the right, false-fronted houses with lit windows along both sides, the sun low over the mesa at the end of the street, the six-shooter in the foreground; in the top right corner the mini-map names Main Street"> | <img src="screenshot-japan.jpg" width="280" alt="The hamlet of Kagemori at dusk: thatched houses, cherry trees in bloom, a red torii and the pagoda on the hill behind, lanterns and fireflies, the throwing stars in the foreground; the mini-map names the Hamlet Green"> | <img src="screenshot-uri.jpg" width="280" alt="The Rütli meadow on the Lake of Uri: three men raise their right hands for the oath beside a boulder and a spring, the lake and the pines behind, the crossbow in the foreground"> |
 | **Chapter IV · Ithaca** | **Chapter V · Jarnvik** | **Chapter VI · Sainte-Aubine** |
-| <img src="screenshot-greece.jpg" width="280" alt="The village of Ithaca in bright sun: women in white at the well, a mosaic floor, olive trees and white houses, the javelin in the foreground"> | <img src="screenshot-north.jpg" width="280" alt="The village of Jarnvik on a snowy night: a bonfire burning between the log houses, a watch platform and a sledge, snow-laden pines under the stars, a throwing axe in the foreground"> | <img src="screenshot-normandy.jpg" width="280" alt="The street of Sainte-Aubine before dawn: stone houses, cobbles, a lit street lamp, a barrier, searchlight beams crossing the sky, the scoped rifle in the foreground"> |
+| <img src="screenshot-greece.jpg" width="280" alt="The village of Ithaca in bright sun: women in white at the well, a mosaic floor with the statue of Athena, olive trees and white houses, the temple on its hill behind, the javelin in the foreground"> | <img src="screenshot-north.jpg" width="280" alt="The village of Jarnvik on a snowy night: a bonfire burning between the log houses, a watch platform on posts, the palisade, snow-laden pines under the stars, a throwing axe in the foreground"> | <img src="screenshot-normandy.jpg" width="280" alt="The street of Sainte-Aubine before dawn: stone houses, cobbles, sandbags, a lit street lamp, a barrier, a bunker at the end of the street, searchlight beams crossing the sky, the scoped rifle in the foreground"> |
 | **Chapter VII · Stalnogorsk** | **Chapter VIII · Che La** | **Chapter IX · Tenochtitlan** |
 | <img src="screenshot-russia.jpg" width="280" alt="The church of St Nicholas in Stalnogorsk in falling snow: white walls under onion domes in blue and gold with gold crosses, panel blocks with lit windows behind, bare birches, the submachine gun in the foreground"> | <img src="screenshot-tibet.jpg" width="280" alt="The gateway chorten at the foot of the great stair of Che La: prayer flags, a white stupa with a gilded spire beyond, snow peaks under a deep blue sky, the rifle in the foreground"> | <img src="screenshot-aztec.jpg" width="280" alt="The Great Temple of Tenochtitlan at sunset seen from the sacred precinct: its steep stair between the terraces, the two shrines on top, gardens on the walls, the dart-thrower in the foreground"> |
 
@@ -84,7 +87,7 @@ and some enemies wait indoors, on deck or behind the waterfall.
 
 | Uri · the Suone | Below Stalnogorsk · the metro | Inside the church of St Nicholas |
 | :---: | :---: | :---: |
-| <img src="screenshot-suone.jpg" width="280" alt="The Suone of Uri below the waterfall: a wooden channel hung on the rock face on beams, the keeper's plank beside it, steps cut in the rock leading up to it, and the channel going on across the meadow on trestles; pines and the mountains behind, the crossbow in the foreground"> | <img src="screenshot-metro.jpg" width="280" alt="Revolution Square Station, 10 m under Stalnogorsk: a vaulted hall of white columns and arches with a chandelier, the station's name on the walls, the blue train at the platform on the left, the Committee's men on the platform, a red banner at the far end, the submachine gun in the foreground"> | <img src="screenshot-church.jpg" width="280" alt="Inside the church of St Nicholas: the gilded screen of icons with its royal doors open, the priest in black with his tall hat behind the lectern, two old women at prayer before the candle stands, the chandelier above"> |
+| <img src="screenshot-suone.jpg" width="280" alt="The Suone of Uri at the waterfall: the fall coming down the rock in spray, steps cut in the rock at its foot, the wooden channel hung on the rock face on the right, a footbridge over the stream on the left; pines and the mountains behind, the crossbow in the foreground"> | <img src="screenshot-metro.jpg" width="280" alt="Revolution Square Station, 10 m under Stalnogorsk: a vaulted hall of white columns and arches with a chandelier, the station's name on the walls, the blue train at the platform on the left, the Committee's men on the platform, a red banner at the far end, the submachine gun in the foreground"> | <img src="screenshot-church.jpg" width="280" alt="Inside the church of St Nicholas: the gilded screen of icons with its royal doors open, the priest in black with his tall hat behind the lectern, an old woman who raises her arm in greeting, candle stands on both sides"> |
 
 Things to find on the way: mosaic floors and a bronze Athena in Ithaca; the hammer and
 sickle on the flags, the monument, the palace and the tower of Stalnogorsk; a gilded
@@ -162,7 +165,7 @@ from 40% less far, is hidden by anything about a metre high, and fits through lo
 Ladders need no key: face one and walk into it, and you climb; at the top you step onto
 the roof or the deck. A jump clears about 1.3 m.
 
-![The view from the top of Lookout Butte in Dry Gulch: red rocks in the foreground, the roofs of the town below with the saloon and the jail along the main street, mesas on the horizon, the six-shooter in the foreground](screenshot-butte.jpg)
+![The view from the top of Lookout Butte in Dry Gulch: red rocks in the foreground, the roofs of the town below with the saloon and the jail along the main street, the white mission beyond them, mesas on the horizon, the six-shooter in the foreground](screenshot-butte.jpg)
 
 ![The great boulder of Uri in a flowering meadow: a tall grey rock with a grassy top, a wooden ladder leaning against its flank, pines, the lake and the mountains behind, the crossbow in the foreground](screenshot-boulder.jpg)
 
@@ -474,7 +477,7 @@ G; neither U nor V); it may be typed in small letters or with spaces.
   look round. Enemies who close in on you while you cannot see them sneak as well (clever
   ones crouch).
 
-![The map of Dry Gulch, held open with Tab over the street: the ground found so far uncovered, the names of the places found (Main Street, the Railroad Depot, the Water Tower, the Church, the Corral, the Homestead, Boot Hill, Lookout Butte, the Stage Station, the Silver Queen Mine) and a mark on Boot Hill](screenshot-map.jpg)
+![The map of Dry Gulch, held open with Tab over the street: the ground found so far uncovered, the names of the places found (Main Street, the Railroad Depot, the Water Tower, the Church, the Corral, the Homestead, Boot Hill, Lookout Butte, the Stage Station, the Silver Queen Mine, the Mission)](screenshot-map.jpg)
 
 ### Bystanders, fists, wounds and aimed throws
 
@@ -581,8 +584,8 @@ green. The end-of-chapter screen notes that the result was reached in practice m
 
 | | |
 | --- | --- |
-| Delivery | One `index.html` of 2.17 MB: markup, CSS, JavaScript, GLSL and four fonts, all inlined. Most of the size is the three.js library. |
-| Source | About 15,700 lines of plain JavaScript (ES modules) in 33 files under [source/src/](source/src/), plus 368 lines of HTML and CSS. No framework. |
+| Delivery | One `index.html` of 2.18 MB (0.92 MB when a web server compresses it): markup, CSS, JavaScript, GLSL and four fonts, all inlined. Most of the size is the three.js library. |
+| Source | About 15,700 lines of plain JavaScript (ES modules) in 33 files under [source/src/](source/src/), plus 380 lines of HTML and CSS. No framework. |
 | Rendering | [three.js](https://threejs.org/) 0.187 on WebGL 2, with custom GLSL for the sky, water, waterfall, particles, wind and the final screen pass. HTML and CSS for the HUD and menu screens. |
 | Sound | Web Audio API. Every effect and all music is synthesised. |
 | Network | Online games only: a WebRTC data channel straight from one browser to the other, opened with [PeerJS](https://peerjs.com/) 1.5. Only the first contact passes through its public broker. |
@@ -1053,7 +1056,9 @@ shadow map, gained two frames and was thrown away. The levels as built, same scr
 | Chapter IX | 17 | 37 | 79 |
 
 These are the figures of version 2.7.0, with 30 enemies on a medium map, each read over three
-seconds; the display of this laptop shows 120 pictures a second at most. Version 1.5.0 measured
+seconds; the display of this laptop shows 120 pictures a second at most. They stand for 2.7.2
+as well: nothing that is drawn has changed since, apart from the tunnel of Dry Gulch (see
+*Testing and known limits* for why they were not read again). Version 1.5.0 measured
 24 / 55 / 120, 22 / 33 / 68 and 16 / 27 / 51, version 1.4.0, with smaller worlds,
 32 / 61 / 111, 26 / 43 / 96 and 19 / 30 / 78.
 
@@ -1061,7 +1066,7 @@ At 1280 × 720 the same machine runs seven of the nine chapters at 90 to 120 fra
 High, so there the setting makes no visible difference. Chapters II and IX run at 60 to 70
 there, and at about 100 on Medium.
 
-Measured in version 2.7.0 at 1280 × 720 on High, standing at the start of each chapter on a
+Measured in version 2.7.2 at 1280 × 720 on High, standing at the start of each chapter on a
 medium map with 30 enemies alive.
 A frame includes the shadow pass and the post-processing passes. Enemies count for much
 of the draw calls: each figure is five or six meshes, drawn once for the picture and
@@ -1069,15 +1074,15 @@ once for the shadow map.
 
 | Chapter | Draw calls per frame | Triangles per frame | Instances | Colliders | Route grid cells |
 | --- | --- | --- | --- | --- | --- |
-| I · Dry Gulch | 835 | 0.95 million | 8,000 | 1,475 | 53,500 |
-| II · Kagemori | 665 | 0.67 million | 15,000 | 1,964 | 50,800 |
-| III · Uri | 859 | 2.01 million | 52,900 | 1,140 | 153,700 |
-| IV · Ithaca | 857 | 1.00 million | 18,300 | 1,138 | 106,200 |
-| V · Jarnvik | 667 | 1.07 million | 2,200 | 1,428 | 87,700 |
-| VI · Sainte-Aubine | 552 | 0.93 million | 22,900 | 1,017 | 98,000 |
-| VII · Stalnogorsk | 902 | 0.37 million | 143 | 1,166 | 81,100 |
-| VIII · Che La | 617 | 0.97 million | 20,800 | 964 | 118,900 |
-| IX · Tenochtitlan | 694 | 2.14 million | 9,200 | 1,680 | 92,100 |
+| I · Dry Gulch | 857 | 0.96 million | 8,000 | 1,475 | 53,500 |
+| II · Kagemori | 581 | 0.66 million | 15,000 | 1,964 | 50,800 |
+| III · Uri | 882 | 2.01 million | 52,900 | 1,140 | 153,700 |
+| IV · Ithaca | 836 | 1.00 million | 18,300 | 1,138 | 106,200 |
+| V · Jarnvik | 730 | 1.09 million | 2,200 | 1,428 | 87,700 |
+| VI · Sainte-Aubine | 597 | 0.93 million | 22,900 | 1,017 | 98,000 |
+| VII · Stalnogorsk | 907 | 0.38 million | 143 | 1,166 | 81,100 |
+| VIII · Che La | 640 | 0.97 million | 20,800 | 964 | 118,900 |
+| IX · Tenochtitlan | 698 | 2.14 million | 9,200 | 1,680 | 92,100 |
 
 Chapter IX is the heaviest in triangles, with the trees of its shores and its city; chapter III has the most
 instances, with its 42,000 grass tufts. Chapter II has the most
@@ -1086,7 +1091,10 @@ with its tree trunks and the walls of its city. Chapter VII is the lightest
 in triangles, a city of boxes with painted windows, and has the most draw calls. Bystanders
 add to the draw calls as enemies do: each is five or six meshes, and chapter VII has 32 of
 them. Where the enemies stand is drawn anew for every game, so the first two columns move by a
-few units from one visit to the next. Version 1.5.0 counted 416 to 612 draw calls a frame and
+few units from one visit to the next, and by up to a hundred draw calls when many enemies happen to
+stand in view. Instances, colliders and the grid of routes are the same as in 2.7.0: the game's
+worlds have not changed since. The [Blender version](../Claude-Blender/README.md#figures) gives the same
+table for the same nine worlds built from models. Version 1.5.0 counted 416 to 612 draw calls a frame and
 716 to 1,890 colliders; the grid of routes has not changed since.
 
 ### Versions
@@ -1245,13 +1253,22 @@ browsers, the partner at his side, a kill by the one who joined counted for him 
 the end of the mission on both screens). Not tested: players on different networks, the
 effect of real network delay, the timed duel, Safari.
 
-The figures of the *Performance* section were measured again in version 2.7.0, in an
-automated browser on the same laptop: draw calls and triangles were read from the renderer
-over about a second at the start of each chapter, the frame rates over three seconds each.
-The pictures of the title screen, the Online screen, the choice of fighters, the duel and the
-Suone were taken in that version too. The nine chapter pictures and the others date from
-version 2.1.0; the hero screen and the display during play were compared with them and have
-not changed, but the views were not taken again one by one.
+The figures of the *Performance* section were measured in version 2.7.0, in an automated
+browser on the same laptop: draw calls and triangles were read from the renderer over about
+a second at the start of each chapter, the frame rates over three seconds each.
+
+Version 2.7.2 (5 December 2026, the day the [Blender version](../Claude-Blender/) reached the
+same number) was gone through again in a browser without a window and without sound. The
+table per chapter was read anew: triangles, instances, colliders and route grid are those of
+2.7.0 to within a rounding, the draw calls within what the placing of the enemies moves them
+by. The count of people who take no part came out at 160, 78 of them women, and the count of
+ladders at 62. The frame rates were *not* read again: the laptop was in use that day, and
+off-screen readings came out unsteady and at about half the known values, so the figures of
+2.7.0 are left standing rather than replaced by worse ones. Seventeen pictures were taken
+again in 2.7.2, each from the standpoint of the old one: the nine chapters, the butte, the
+boulder, the Suone, the metro, the church, the map, the hero screen and the title screen.
+The pictures of the Online screen, the choice of fighters and the duel are those of 2.7.0;
+these screens have not changed since.
 
 Version 2.3.0 was checked in a browser without a window: all nine chapters load without
 an error, every bystander has something to do, the animals are where they were (seven
