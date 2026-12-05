@@ -12,6 +12,29 @@ here. The game itself (rules, enemies, maps, online play) is that of Lone Hand 2
 The game of record is still [Lone Hand](../Claude/), and the two are kept side by side. Nothing in its folder was changed for
 this version.
 
+## The nine chapters
+
+Taken in version 2.7.2 Blender, each from the standpoint of the same picture in [Lone Hand's README](../Claude/README.md), so
+that the two can be held side by side. All nine pairs on one sheet, Lone Hand beside this version: [nine-views.jpg](nine-views.jpg).
+
+| Chapter I · Dry Gulch | Chapter II · Kagemori | Chapter III · Uri |
+| :---: | :---: | :---: |
+| <img src="screenshot.jpg" width="280" alt="Main Street of Dry Gulch at sunset in the Blender version, looking west: clapboard fronts with cornices and porches on posts, the telegraph office on the left and the jail on the right, lit windows, a tumbleweed, the sun low over the mesa; in the foreground a hand with fingers holds the revolver with its fluted drum"> | <img src="screenshot-japan.jpg" width="280" alt="The hamlet of Kagemori at dusk in the Blender version: farmhouses under thatch with curved eaves, one of them smoking, a red torii, the pagoda behind, a cherry tree in bloom, mist on the green and fireflies; the throwing stars in the foreground"> | <img src="screenshot-uri.jpg" width="280" alt="The Rütli meadow on the Lake of Uri in the Blender version: three men swear the oath beside a boulder and a spring, firs with hanging boughs on the slopes, the lake and the snow mountains behind; a hand with fingers holds the crossbow with its steel bow"> |
+| **Chapter IV · Ithaca** | **Chapter V · Jarnvik** | **Chapter VI · Sainte-Aubine** |
+| <img src="screenshot-greece.jpg" width="280" alt="The village of Ithaca in bright sun in the Blender version: an olive tree with a twisted trunk, women in long white dresses at the well, the mosaic floor with the statue of Athena, cypresses, the temple on its hill; the javelin in the foreground"> | <img src="screenshot-north.jpg" width="280" alt="The village of Jarnvik on a snowy night in the Blender version: the bonfire burning between the log houses, a watch platform on posts, the palisade, firs carrying snow under the stars; a throwing axe with a forged head in the foreground"> | <img src="screenshot-normandy.jpg" width="280" alt="The street of Sainte-Aubine before dawn in the Blender version: stone houses with shutters, cobbles, sandbags, a lit street lamp, a barrier, a bunker at the end of the street, searchlight beams crossing the sky; the rifle with its scope in the foreground"> |
+| **Chapter VII · Stalnogorsk** | **Chapter VIII · Che La** | **Chapter IX · Tenochtitlan** |
+| <img src="screenshot-russia.jpg" width="280" alt="The church of St Nicholas in Stalnogorsk in falling snow in the Blender version: white walls under onion domes in blue and gold, the bell tower, panel blocks with lit windows behind, a bare birch, mist over the snow; the submachine gun in the foreground"> | <img src="screenshot-tibet.jpg" width="280" alt="The gateway at the foot of the great stair of Che La in the Blender version: prayer flags, the white stupa with its gilded spire beyond, snow peaks under a deep blue sky; the rifle in the foreground"> | <img src="screenshot-aztec.jpg" width="280" alt="The Great Temple of Tenochtitlan at sunset in the Blender version, seen from the sacred precinct: the steep stair between the terraces, the two shrines on top, trees over the walls; a hand with fingers holds the dart-thrower, the feather shield on the other arm"> |
+
+| Dry Gulch from Lookout Butte | The great boulder of Uri |
+| :---: | :---: |
+| <img src="screenshot-butte.jpg" width="400" alt="The view from the top of Lookout Butte in the Blender version: red rocks in the foreground, the roofs of Dry Gulch below with the saloon and the jail along the main street, the mesas on their skirts of fallen rock on the horizon; the revolver in the foreground"> | <img src="screenshot-boulder.jpg" width="400" alt="The great boulder of Uri in the Blender version: a tall grey rock with a grassy top, a wooden ladder leaning against its flank, firs, the lake and the mountains behind; the crossbow in the foreground"> |
+| **Uri · the Suone at the waterfall** | **Below Stalnogorsk · the metro** |
+| <img src="screenshot-suone.jpg" width="400" alt="The Suone of Uri at the waterfall in the Blender version: the fall coming down the rock in spray, steps cut in the rock at its foot, the wooden channel hung on the rock face on the right, a footbridge on the left, firs and the mountains behind; the crossbow in the foreground"> | <img src="screenshot-metro.jpg" width="400" alt="Revolution Square Station under Stalnogorsk in the Blender version: a vaulted hall of white columns and arches with a chandelier, the blue train at the platform on the left, people on the platform, a red banner at the far end; the submachine gun in the foreground"> |
+| **Inside the church of St Nicholas** | **The title screen** |
+| <img src="screenshot-church.jpg" width="400" alt="Inside the church of St Nicholas in the Blender version: the gilded screen of icons with its royal doors open, the priest in black with his tall hat behind the lectern, an old woman in a shawl on the left, another who raises her arm on the right, candle stands on both sides"> | <img src="screenshot-title.jpg" width="400" alt="The title screen of the Blender version: the name of the game over a Japanese garden at dusk, nine chapter cards in three rows, none of them greyed out, and at the foot of the screen the Sound button, the Graphics list, the Online button and, on the right, the number v2.7.2 Blender"> |
+
+## Before and after
+
 ![The people of chapters IV to IX in pairs: each look as the game builds it, then from the Blender parts: hoplites and a giant in Ithaca, Vikings in Jarnvik, soldiers and villagers in Sainte-Aubine, militia and officers in Stalnogorsk, pilgrims and monks in Che La, Spaniards in Tenochtitlan](six-chapters-people.jpg)
 
 ![Two places of each of chapters IV to IX, as the game builds them and from Blender: the temple and the agora of Ithaca, the jarl's hall and the smithy of Jarnvik, the church and a farm of Sainte-Aubine, the square and the checkpoint of Stalnogorsk, the monastery and the mani wall of Che La, the great temple and the market of Tenochtitlan](six-chapters.jpg)
@@ -172,6 +195,29 @@ So the Blender version runs 5 to 25 % slower than the same game without the mode
 every chapter on this machine. Where you can walk, climb and take cover is the same with and without Blender in all nine chapters
 (the same boxes, cylinders and ladders, counted; Dry Gulch has seven more, for what only the Blender version has there, such as the headframe and the ore cart of the mine).
 
+Against Lone Hand 2.7.2 itself, the game of record in its own folder, the nine worlds count as follows (both read on
+5 December 2026 at 1280 × 720, high graphics, 30 enemies on a medium map, from the place where the chapter starts):
+
+| | Dry Gulch | Kagemori | Uri | Ithaca | Jarnvik | Sainte-Aubine | Stalnogorsk | Che La | Tenochtitlan |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Draw calls a frame, Lone Hand | 857 | 581 | 882 | 836 | 730 | 597 | 907 | 640 | 698 |
+| Draw calls a frame, Blender version | 409 | 293 | 428 | 390 | 326 | 318 | 397 | 325 | 325 |
+| Triangles a frame (millions), Lone Hand | 0.96 | 0.66 | 2.01 | 1.00 | 1.09 | 0.93 | 0.38 | 0.97 | 2.14 |
+| Triangles a frame (millions), Blender version | 2.48 | 2.24 | 3.76 | 2.79 | 2.28 | 2.75 | 1.78 | 2.16 | 4.72 |
+| Instances, Lone Hand | 8,000 | 15,000 | 52,900 | 18,300 | 2,200 | 22,900 | 143 | 20,800 | 9,200 |
+| Instances, Blender version | 8,100 | 15,800 | 53,200 | 18,300 | 2,200 | 22,900 | 143 | 20,800 | 9,200 |
+| Colliders, Lone Hand | 1,475 | 1,964 | 1,140 | 1,138 | 1,428 | 1,017 | 1,166 | 964 | 1,680 |
+| Colliders, Blender version | 1,425 | 1,964 | 1,140 | 1,138 | 1,428 | 1,017 | 1,166 | 964 | 1,680 |
+
+Two to four times the triangles, half the draw calls: a figure from Blender is one body where the game's own is five or six
+separate blocks, each drawn once for the picture and once for the shadows. The colliders, the route grid (50,800 to 153,700
+cells), the 62 ladders and the 160 people who take no part are the same in both, except in Dry Gulch, where this version has
+no mission: 50 colliders and two bystanders fewer. The frame rates above were read with the laptop left alone; when these
+counts were taken it was in use, and the same readings came out unsteady and far lower for both versions alike, so no second
+set of frame rates is given.
+
+The pictures at the top of this page were taken in version 2.7.2 Blender, in a Chrome without a window and without sound.
+
 | Model file | Contents | Size in the page |
 | --- | --- | --- |
 | `people.lhm` | 123 parts, 38 022 vertices, 56 024 triangles | 418 KB |
@@ -192,7 +238,9 @@ every chapter on this machine. Where you can walk, climb and take cover is the s
 | `far.lhm` | 3 mesas and the one with the tunnel, 3 hills, the great mountain, a bamboo culm, grass, reeds, a fern, a flower: 13 411 vertices, 15 745 triangles | 147 KB |
 
 The game is still one file, `index.html`: 19.6 MB instead of 2.2 MB (13.4 MB instead of 0.9 MB when a web server
-compresses it). Reading the models takes under a second when the game starts.
+compresses it). Reading the models takes under a second when the game starts. Behind it stand about 16,300 lines of JavaScript
+in 35 files (Lone Hand: 15,700 in 33), 4,900 lines of Python in the 16 scripts that Blender runs, and the 16 model files, 13.1 MB
+together.
 
 ## Run it
 
