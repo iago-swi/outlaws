@@ -1,14 +1,16 @@
 # Versioning in this repository
 
 This repository holds two games that are numbered separately. A change to one never raises
-the number of the other. A trial of Lone Hand with people and houses modelled in Blender has a
-folder and a number of its own; it is published by the same route as Lone Hand.
+the number of the other. The Blender version of Lone Hand (the same game with its people, houses, weapons and
+scenery made in Blender) has a folder, a tag and a changelog of its own, and is published by
+the same route as Lone Hand; its number is Lone Hand's (see "The number of the Blender
+version" below).
 
 | Game | Folder | Tag | Changelog | Where the number lives |
 | --- | --- | --- | --- | --- |
 | Lone Hand (Claude version) | `Claude/` | `lone-hand-vX.Y.Z` | `Claude/CHANGELOG.md` | `Claude/source/package.json` |
 | Nine Horizons (Gemini version) | `Gemini/` | `eight-horizons-vX.Y.Z` | `Gemini/CHANGELOG.md` | `Gemini/package.json` |
-| Lone Hand, Blender trial | `Claude-Blender/` | `lone-hand-blender-vX.Y.Z` | `Claude-Blender/CHANGELOG.md` | `Claude-Blender/source/package.json` |
+| Lone Hand, Blender version | `Claude-Blender/` | `lone-hand-blender-vX.Y.Z` | `Claude-Blender/CHANGELOG.md` | `Claude-Blender/source/package.json` |
 
 ## The number
 
@@ -20,6 +22,21 @@ folder and a number of its own; it is published by the same route as Lone Hand.
 - `MAJOR`: a rebuilt game, or changes that make old habits or old links stop working.
 
 Changes to documentation only (READMEs, screenshots, this file) get no version.
+
+## The number of the Blender version
+
+The Blender version carries the number of the Lone Hand version it plays like, and shows it
+on its title screen as `v2.7.2 Blender`. Up to 0.5.1 it was a trial of three chapters with
+numbers of its own; since it covers all nine chapters it is the same game as Lone Hand, and
+its first version under this rule is 2.7.2.
+
+- When Lone Hand gets a new version, the same change is made in the Blender version, and
+  both are published under the same number: two pull requests or one, two tags
+  (`lone-hand-vX.Y.Z` and `lone-hand-blender-vX.Y.Z`), two releases.
+- A change to the Blender version alone (a better model, a fix to something only it has)
+  keeps Lone Hand's number and adds a counter after a plus sign: `2.7.2+1`, `2.7.2+2`
+  (tag `lone-hand-blender-v2.7.2+1`). Lone Hand's number does not move.
+- Only Lone Hand's release is marked as the latest on GitHub.
 
 ## Publishing a version of Lone Hand
 

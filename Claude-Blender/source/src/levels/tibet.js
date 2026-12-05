@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { Heightfield, prismGeo, rockGeo } from '../build.js';
 import { makeAmbient, windify } from '../gfx.js';
 import { signTexture } from '../tex.js';
-import { instanced, room, steps, crate, tuftGeo, horseGeo, gBox, gCyl, gCone, gSph, gCap, xf, merge, stand, den, beast, ladder, boulder, shelf, barrel, rubble, table, bench, bed, chest, pots, sacks, rug, hearth, woodpile, haystack, deck, person, idle, animal } from '../props.js';
+import { instanced, room, steps, crate, tuftGeo, horseGeo, gBox, gCyl, gCone, gSph, gCap, xf, merge, stand, den, beast, ladder, boulder, shelf, barrel, rubble, table, bench, bed, chest, pots, sacks, rug, hearth, woodpile, haystack, deck, person, idle, animal, beastGeo, bushGeo } from '../props.js';
 import { fbm, ridged, smooth, damp } from '../util.js';
 
 export const tibet = {
@@ -200,7 +200,7 @@ function build({ game, gfx, world, B, M, root, rand, shared }) {
   const yakGeo = (c) => merge([gCap(0.5, 1.2, c, [0, 1.05, 0], [PI / 2, 0, 0], [1, 1, 1.1]), gBox(0.96, 0.55, 1.6, c, [0, 0.62, 0]), gSph(0.4, c, [0, 1.52, 0.45], [1, 1, 1.3]), gCap(0.23, 0.3, c, [0, 1.0, 1.15], [1.2, 0, 0]),
     gBox(0.3, 0.22, 0.24, 0x4a3c30, [0, 0.8, 1.42]), gCone(0.05, 0.4, 0xd8d0c0, [0.3, 1.32, 1.12], [0, 0, -0.9]), gCone(0.05, 0.4, 0xd8d0c0, [-0.3, 1.32, 1.12], [0, 0, 0.9]),
     ...[[0.28, 0.55], [-0.28, 0.55], [0.28, -0.55], [-0.28, -0.55]].map(([lx, lz]) => gCap(0.1, 0.5, c, [lx, 0.3, lz])), gBox(0.16, 0.75, 0.16, c, [0, 0.78, -0.98])]);
-  const yak = (x, z, ry, c = 0x1a1410) => animal(B, M, root, 'yak', yakGeo(c), x, world.height(x, z), z, ry, { coat: c, box: [1.1, 2.6, 1.7, 0.1] });
+  const yak = (x, z, ry, c = 0x1a1410) => animal(B, M, root, 'yak', beastGeo('yak', { coat: c }) || yakGeo(c), x, world.height(x, z), z, ry, { coat: c, box: [1.1, 2.6, 1.7, 0.1] });
   const figure = (look, x, z, yaw, pose) => who(look, x, world.height(x, z), z, yaw, { pose: pose || 'stand', rand: R });   // bystanders like the others
   const tent = (x, z, ry) => { const y = world.height(x, z) - 0.2; B.geo(M.cloth, prismGeo(4.2, 2.3, 5.4, 2), [x, y, z], [0, ry, 0], 1, 0x5a6038); world.addBox(x, z, 3.6, 5.2, ry, y - 1, y + 2); };
   /** Army tent you can walk through: canvas walls, a door at each end. Returns { P, f } (its local frame and its floor). */
@@ -591,7 +591,7 @@ function build({ game, gfx, world, B, M, root, rand, shared }) {
     if (Math.hypot(x + 24, z - 2) < 9 || Math.hypot(x + 74, z - 30) < 4.8 || inSite(x, z)) tufts.pop();
   }
   root.add(instanced(rockGeo(5, 1), M.rock, rocks, { solid: true }));
-  root.add(instanced(new THREE.IcosahedronGeometry(1, 1), M.rock, shrubs));
+  root.add(instanced(bushGeo('sage'), M.rock, shrubs));
   root.add(instanced(tuftGeo(5, 0xa8904a, 0xffffff), windify(M.flat2.clone(), shared, 0.26, 1, 2.4), tufts, { cast: false, thin: true }));
   root.add(makeAmbient(shared, { count: 320, box: 40, boxY: 14, size: 0.04, colorA: 0xffffff, colorB: 0xfff4d8, alpha: 0.55, fall: -0.02, wind: [0.9, 0, 0.3], flutter: 0.9 }));
   const eagle = new THREE.Mesh(merge([gBox(2.8, 0.03, 0.55, 0x2a2018, [0, 0, 0]), gBox(0.3, 0.06, 1.0, 0x2a2018, [0, 0, 0.1]), gBox(0.5, 0.03, 0.3, 0x2a2018, [0, 0, 0.6])]), M.flat); root.add(eagle);
@@ -615,7 +615,7 @@ function build({ game, gfx, world, B, M, root, rand, shared }) {
   return {
     env: {
       sunDir: [0.46, 0.72, 0.52], sunColor: 0xfff4e0, sunLight: 0xfff6ea, sunIntensity: 4.9, sunSize: 0.0005,
-      skyTop: 0x0c40a8, skyHorizon: 0x9ac6ee, skyGround: 0x8aa0b8, haze: 0.45,
+      skyTop: 0x0c40a8, skyHorizon: 0x9ac6ee, skyGround: 0x8aa0b8, haze: 0.45, mist: 0.1, cloudShadow: 0.45,
       fogColor: 0xb2d0ec, fogDensity: 0.0009, hemiSky: 0xa8c8ff, hemiGround: 0x9a8a62, hemiIntensity: 1.7, envIntensity: 0.7,
       cloudCover: 0.42, cloudScale: 0.34, cloudLit: 0xffffff, cloudShade: 0xa0b0c8,
       bloom: 0.3, bloomRadius: 0.6, bloomThreshold: 1.4, rays: 0.22, rayThreshold: 2.6, exposure: 0.9,

@@ -4,7 +4,7 @@ import { Heightfield, prismGeo, rockGeo } from '../build.js';
 import { makeAmbient, makeWater, windify } from '../gfx.js';
 import { makeHumanoid } from '../actors.js';
 import { drawTexture } from '../tex.js';
-import { instanced, room, steps, tuftGeo, blobTreeGeo, ship, brazier, gBox, gCyl, gCone, gSph, gCap, xf, merge, stand, ladder, boulder, rod, shelf, local, table, bench, bed, chest, pots, sacks, rug, hearth, woodpile, haystack, deck, stall, crawlway, person, idle, beast, rubble, animal } from '../props.js';
+import { instanced, room, steps, tuftGeo, blobTreeGeo, ship, brazier, gBox, gCyl, gCone, gSph, gCap, xf, merge, stand, ladder, boulder, rod, shelf, local, table, bench, bed, chest, pots, sacks, rug, hearth, woodpile, haystack, deck, stall, crawlway, person, idle, beast, rubble, animal, beastGeo, treeGeo, bushGeo, farGeo } from '../props.js';
 import { fbm, smooth } from '../util.js';
 
 export const greece = {
@@ -324,7 +324,7 @@ function build({ game, gfx, world, B, M, root, rand, shared }) {
       B.geo(M.wood, merge([xf(new THREE.TorusGeometry(0.85, 0.03, 6, 22, 2.3), [0, 0, 0], [0, 0, 0], 1, 0x4a2e1a), gBox(0.05, 0.05, 0.12, 0xd9b23a, [0, 0.85, 0])]), [x + 0.95, f + 0.8, z + 2.05 - 0.37], [Math.PI / 2, Math.PI / 2 + 0.05, 0], 1, 0xffffff);   // the bow, laid on its side
       B.geo(M.flat, merge([gCyl(0.07, 0.06, 0.6, 0x6a3a1c, [0, 0.3, 0]), ...[-0.03, 0, 0.03].map((dx) => gCyl(0.006, 0.006, 0.3, 0xc8b890, [dx, 0.72, 0]))]), [x + 1.05, f + 0.75, z + 2.7], [0.0, 0, -1.3], 1, 0xffffff); }   // the quiver
     // Argos, Odysseus' old grey dog, lies by the door and still listens for his master
-    animal(B, M, root, 'dog', dogGeo, x - 7.7, world.height(x - 7.7, z + 2.4), z + 2.4, -2.4, { lying: true, coat: 0x8a8780, box: [0.5, 1.2, 0.35, 0.05] });
+    animal(B, M, root, 'dog', beastGeo('dog') || dogGeo, x - 7.7, world.height(x - 7.7, z + 2.4), z + 2.4, -2.4, { lying: true, coat: 0x8a8780, box: [0.5, 1.2, 0.35, 0.05] });
     extraFoes.push(['hoplite', x - 4.6, z + 1.2, { up: 1.8, patrol: false, yaw: -1.57 }], ['peltast', x + 4.8, z + 3.6, { up: 1.8, patrol: false, yaw: -1.57 }]); extraPicks.push([x + 4.6, z - 3.4, 0, 1.8]);
   }
   { // theatre: five rows of marble seats round a mosaic floor, and a stage house with three doors
@@ -466,7 +466,7 @@ function build({ game, gfx, world, B, M, root, rand, shared }) {
     extraPicks.push([cx + 1.3, cz - 0.8, 0, 0.9]); extraFoes.push(['peltast', -52, -42, {}]);
   }
   { // a shepherd with his crook, and his goats, on the meadow above the cave
-    flock('goat', goatGeo, [[-50.5, -37, 0.4, 1], [-48.2, -38.4, 2.1, 0.9], [-52.6, -35.2, -1.2, 1.05], [-47.4, -35.6, 3.0, 0.85], [-51.2, -33.2, 1.5, 0.95]], [0xe8e0d0, 0x8a7458, 0xf0ece0, 0x5a4a3c, 0xc8b898], 0.4, 1.1, 1.0);
+    flock('goat', beastGeo('goat') || goatGeo, [[-50.5, -37, 0.4, 1], [-48.2, -38.4, 2.1, 0.9], [-52.6, -35.2, -1.2, 1.05], [-47.4, -35.6, 3.0, 0.85], [-51.2, -33.2, 1.5, 0.95]], [0xe8e0d0, 0x8a7458, 0xf0ece0, 0x5a4a3c, 0xc8b898], 0.4, 1.1, 1.0);
     const s = folk('greekMan', -49.2, -34.2, -2.6, { arms: [-1.0, 0.05], over: { hat: 'pilos', hatC: 0xc8b890, shirt: 0xd8c8a0 } }); inHand(s, staffParts(s, 1.9, true));
   }
   { // the swineherd's farm (Odyssey XIV): a hut, a walled yard, sties with roofs so low that only a crouching man gets under them.
@@ -474,7 +474,7 @@ function build({ game, gfx, world, B, M, root, rand, shared }) {
     house(-51, 61, X, 6, 5, 3.1, { fit: (P, f) => { const [hx, hz] = P(1.7, 1.2); hearth(B, M, hx, f, hz, { pot: true }); const [rx, rz] = P(-0.4, 0.9); rug(B, M, rx, f, rz, X, { w: 1.8, d: 1.1, c: 0xb8a070, border: 0x6a5a40 }); } });
     wall(-45, 55, -33, 55); wall(-45, 69, -33, 69); wall(-33, 55, -33, 60.3); wall(-33, 63.7, -33, 69);
     for (const dx of [-42.2, -36.8]) { const y = world.height(dx, 57); deck(B, M, dx, y, 57, 0, { w: 4.4, d: 2.8, h: 1.3, c: 0xb89a5a, mat: M.thatch }); rug(B, M, dx, y + 0.03, 57, 0, { w: 3.6, d: 2.2, c: 0xc8a850, border: 0xb89a4a }); }
-    flock('pig', pigGeo, [[-42.4, 57.1, 1.2, 1], [-37.0, 56.9, -0.7, 0.9], [-39.9, 63.6, 0, 1.05], [-38.9, 65.7, Math.PI, 0.95], [-36.2, 61, -2.0, 1], [-41.5, 61.4, 1.0, 0.8]], [0x6a5448, 0x8a6a5a, 0x4a3c34, 0xb89080], 0.5, 1.1, 0.75);
+    flock('pig', beastGeo('pig') || pigGeo, [[-42.4, 57.1, 1.2, 1], [-37.0, 56.9, -0.7, 0.9], [-39.9, 63.6, 0, 1.05], [-38.9, 65.7, Math.PI, 0.95], [-36.2, 61, -2.0, 1], [-41.5, 61.4, 1.0, 0.8]], [0x6a5448, 0x8a6a5a, 0x4a3c34, 0xb89080], 0.5, 1.1, 0.75);
     { const y = world.height(-39.5, 64.6); B.box(M.wood, 2.2, 0.32, 0.5, -39.5, y, 64.6, { c: 0x5a4028, solid: true }); B.box(M.flat, 2.0, 0.03, 0.34, -39.5, y + 0.3, 64.6, { c: 0x8a7a52 }); }
     haystack(B, M, -35.3, world.height(-35.3, 66.7), 66.7); haystack(B, M, -43.3, world.height(-43.3, 67), 67, { r: 1.2, h: 1.9 });
     const e = folk('greekMan', -40.4, 60.0, 0.5, { arms: [-1.0, 0.05], over: { hair: 0x9a9a90, hat: null, face: ['beard'], shirt: 0xb8a888 } }); inHand(e, staffParts(e, 1.8));
@@ -542,7 +542,7 @@ function build({ game, gfx, world, B, M, root, rand, shared }) {
   for (let i = 0; i < 4000 && cypress.length < 46; i++) { const x = (R() - 0.5) * 180, z = -85 + R() * 190, h = world.height(x, z); if (h < 2.8 || h > 9 || built(x, z)) continue; const s = 0.8 + R() * 0.7; cypress.push({ x, y: h - 0.2, z, ry: R() * 6.28, s: [s, s * (1 + R() * 0.4), s] }); world.addCyl(x, z, 0.4 * s, h - 2, h + 8); }
   for (const o of grove) olives.push(o);
   root.add(instanced(blobTreeGeo({ leaf: [0x8f9f6a, 0xa8b47e, 0x7c8c5a], trunk: 0x5a4a3a, h: 3.4, spread: 2.5, blobs: 9, seed: 5 }), M.rock, olives));
-  root.add(instanced(merge([gCyl(0.14, 0.2, 1.4, 0x4a3a2c, [0, 0.7, 0], [0, 0, 0], 1, 6), gCone(0.95, 8.6, 0x2f4d30, [0, 5.4, 0], [0, 0, 0], 1, 8), gCone(0.7, 4, 0x3a5a38, [0, 4.2, 0], [0, 1, 0], 1, 7)]), windify(M.rock.clone(), shared, 0.12, 9, 1.0), cypress));
+  root.add(instanced(treeGeo('cypress') || merge([gCyl(0.14, 0.2, 1.4, 0x4a3a2c, [0, 0.7, 0], [0, 0, 0], 1, 6), gCone(0.95, 8.6, 0x2f4d30, [0, 5.4, 0], [0, 0, 0], 1, 8), gCone(0.7, 4, 0x3a5a38, [0, 4.2, 0], [0, 1, 0], 1, 7)]), windify(M.rock.clone(), shared, 0.12, 9, 1.0), cypress));
   for (let i = 0; i < 300; i++) { const a = R() * 6.283, d = 80 + R() * 26, x = Math.cos(a) * d, z = Math.sin(a) * d * 1.25, h = world.height(x, z); if (h < -2.5 || h > 3) continue; const s = 0.4 + R() * R() * 2.6; rocks.push({ x, y: h + s * 0.2, z, ry: R() * 6, s: [s, s * 0.8, s], c: R.pick([0xd8cfb8, 0xc8bea6, 0xb8ae98]) }); if (s > 1 && h > -0.5) world.addCyl(x, z, s * 0.8, h - 2, h + s * 0.7); }
   for (const [ix, iz, r] of ISLETS) for (let k = 0; k < 6; k++) { const a = R() * 6.28, x = ix + Math.cos(a) * r * 0.9, z = iz + Math.sin(a) * r * 0.9, s = 2 + R() * 5; rocks.push({ x, y: world.height(x, z) + s * 0.3, z, ry: R() * 6, s: [s, s * 1.3, s], c: 0xc8bea6 }); }
   root.add(instanced(rockGeo(6, 1), M.rock, rocks, { solid: true }));
@@ -554,8 +554,8 @@ function build({ game, gfx, world, B, M, root, rand, shared }) {
     if (i % 120 === 0 && !built(x, z)) { const s = 0.5 + R() * 0.6; bushes.push({ x, y: h + 0.2, z, ry: R() * 6, s: [s * 1.3, s * 0.8, s * 1.3], c: R.pick([0x5a7040, 0x6a7c4a, 0x4c6238]) }); }
   }
   root.add(instanced(tuftGeo(5, 0xa89a5a, 0xffffff), windify(M.flat2.clone(), shared, 0.22, 1, 2.0), tufts, { cast: false, thin: true }));
-  root.add(instanced(merge([gBox(0.012, 0.3, 0.012, 0x4a6a2a, [0, 0.15, 0]), xf(new THREE.IcosahedronGeometry(0.06, 0), [0, 0.32, 0], [0, 0, 0], [1, 0.6, 1], 0xffffff)]), windify(M.flat.clone(), shared, 0.2, 0.4, 2.0), poppies, { cast: false, thin: true }));
-  root.add(instanced(new THREE.IcosahedronGeometry(1, 1), M.rock, bushes));
+  root.add(instanced(farGeo('flower') || merge([gBox(0.012, 0.3, 0.012, 0x4a6a2a, [0, 0.15, 0]), xf(new THREE.IcosahedronGeometry(0.06, 0), [0, 0.32, 0], [0, 0, 0], [1, 0.6, 1], 0xffffff)]), windify(M.flat.clone(), shared, 0.2, 0.4, 2.0), poppies, { cast: false, thin: true }));
+  root.add(instanced(bushGeo('bush'), M.rock, bushes));
 
   // ---- atmosphere ---------------------------------------------------------------------------------
   root.add(makeAmbient(shared, { count: 300, box: 40, boxY: 14, size: 0.04, colorA: 0xffffff, colorB: 0xfff4c8, alpha: 0.6, fall: -0.02, wind: [0.5, 0, 0.2], flutter: 0.8 }));
@@ -584,7 +584,7 @@ function build({ game, gfx, world, B, M, root, rand, shared }) {
   return {
     env: {
       sunDir: [-0.42, 0.74, 0.52], sunColor: 0xfff2d8, sunLight: 0xfff6e6, sunIntensity: 4.6, sunSize: 0.0005,
-      skyTop: 0x1462c6, skyHorizon: 0xa6d2f0, skyGround: 0x6aa8c8, haze: 0.6,
+      skyTop: 0x1462c6, skyHorizon: 0xa6d2f0, skyGround: 0x6aa8c8, haze: 0.6, mist: 0.15, cloudShadow: 0.4,
       fogColor: 0xa9d2ec, fogDensity: 0.0011, hemiSky: 0xb4d6ff, hemiGround: 0xd6c494, hemiIntensity: 1.7, envIntensity: 0.7,
       cloudCover: 0.44, cloudScale: 0.36, cloudLit: 0xffffff, cloudShade: 0xa6b6cc,
       bloom: 0.3, bloomRadius: 0.6, bloomThreshold: 1.5, rays: 0.2, rayThreshold: 2.8, exposure: 0.88,

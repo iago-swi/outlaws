@@ -4,7 +4,7 @@ import { Heightfield, prismGeo } from '../build.js';
 import { makeAmbient } from '../gfx.js';
 import { signTexture, drawTexture } from '../tex.js';
 import { makeHumanoid } from '../actors.js';
-import { instanced, room, bars, steps, shelf, barrel, crate, gCyl, merge, ladder, den, rod, table, bed, sacks, rug, pots, deck, stall, crawlway, person, idle } from '../props.js';
+import { instanced, room, bars, steps, shelf, barrel, crate, gCyl, merge, ladder, den, rod, table, bed, sacks, rug, pots, deck, stall, crawlway, person, idle, treeGeo } from '../props.js';
 import { fbm, smooth } from '../util.js';
 
 export const russia = {
@@ -385,7 +385,7 @@ function build({ game, gfx, world, B, M, root, rand, shared }) {
     rod(B, M.metal, [53, 3.88, -62.5], [75, 3.88, -62.5], 0.28, 0x8a8478, 0.28, 8); for (const px of [56, 64, 72]) { B.box(M.metal, 0.2, 3.6, 0.2, px, 0, -62.5, { c: IRON }); world.addCyl(px, -62.5, 0.2, 0, 3.6); }
     cwall(60, -36, 60, -64, 2.4, 0x8a8c8c); car(66, -40, 1.6, 0x5a6a4a, true);
   }
-  root.add(instanced(merge([gCyl(0.07, 0.13, 5, 0xe6e4de, [0, 2.5, 0], [0, 0, 0], 1, 6), gCyl(0.02, 0.07, 2.6, 0xd8d6d0, [0, 6.2, 0], [0, 0, 0], 1, 5),
+  root.add(instanced(treeGeo('birch') || merge([gCyl(0.07, 0.13, 5, 0xe6e4de, [0, 2.5, 0], [0, 0, 0], 1, 6), gCyl(0.02, 0.07, 2.6, 0xd8d6d0, [0, 6.2, 0], [0, 0, 0], 1, 5),
     ...[0, 1, 2, 3, 4, 5, 6].map((i) => gCyl(0.012, 0.045, 2.4, 0x3a3432, [Math.cos(i * 2.2) * 0.75, 3.7 + i * 0.36, Math.sin(i * 2.2) * 0.75], [Math.sin(i * 2.2) * 0.8, 0, -Math.cos(i * 2.2) * 0.8], 1, 4))]), M.flat, trees));
   // ---- the hammer and sickle: on the flags, the tower, the monument, the palace -------------------------
   const EMB =new THREE.MeshStandardMaterial({ roughness: 0.9, side: THREE.DoubleSide, map: (() => {
@@ -805,7 +805,7 @@ function build({ game, gfx, world, B, M, root, rand, shared }) {
   return {
     env: {
       sunDir: [-0.52, 0.2, 0.62], sunColor: 0xffc8a0, sunLight: 0xd6dcea, sunIntensity: 1.7, sunSize: 0.0006,
-      skyTop: 0x5c6676, skyHorizon: 0xb8b4b2, skyGround: 0x6a6e76, haze: 0.75,
+      skyTop: 0x5c6676, skyHorizon: 0xb8b4b2, skyGround: 0x6a6e76, haze: 0.75, mist: 0.35,
       fogColor: 0xa2a6ae, fogDensity: 0.0072, hemiSky: 0xc4d0e4, hemiGround: 0x8a8e98, hemiIntensity: 2.3, envIntensity: 0.8,
       cloudCover: 0.93, cloudScale: 0.3, cloudLit: 0xd8d4d0, cloudShade: 0x6a7080,
       bloom: 0.42, bloomRadius: 0.7, bloomThreshold: 1.2, rays: 0.12, rayThreshold: 2.4, exposure: 1.02,

@@ -1,8 +1,53 @@
-# Changelog — Lone Hand, Blender trial
+# Changelog — Lone Hand, Blender version
 
-All notable changes to this trial are listed here, newest first.
-The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); the numbers follow
-[Semantic Versioning](https://semver.org/). The trial is numbered apart from Lone Hand (see `VERSIONING.md`).
+All notable changes to the Blender version are listed here, newest first.
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+**The number.** Up to 0.5.1 this was a trial of three chapters, called "Blender trial", with numbers of its own. Now that it
+holds the whole game it carries the number of the Lone Hand version it plays like, shown as `v2.7.2 Blender` on the title
+screen (see `VERSIONING.md`). That is why 2.7.2 follows 0.5.1 here: there are no versions in between.
+
+## [2.7.2] - 2026-12-05
+
+The whole game: all nine chapters now come from Blender, and the Blender version takes the number of Lone Hand, 2.7.2.
+Lone Hand itself is unchanged and stays the game of record.
+
+### Added
+
+- **Chapters IV to IX can be played**: Ithaca, Jarnvik, Sainte-Aubine, Stalnogorsk, Che La and Tenochtitlan are no longer
+  greyed out on the title screen, and after a chapter the game goes on to the next, up to the ninth.
+- **Their people, modelled.** Every look of the six chapters is dressed from the same library of parts as before, which
+  grew from 61 parts to 123: Corinthian helmets with their crests, the lion skin, Viking helmets, braids and pelts, the
+  steel helmets of both armies in Normandy, peaked caps, fur hats with their star, medals and epaulettes, the long coats
+  of Tibet, the feather crowns, pectorals and aprons of Tenochtitlan, the morions of the Spaniards; round shields with
+  the lambda, armbands, new beards, a pipe, an eye patch.
+- **Everything that stands in them, reworked** as in the first three chapters: 9 333 shapes in all (temples, long houses,
+  the church and the bunkers of Sainte-Aubine, the blocks and the palace of Stalnogorsk, the monastery of Che La, the
+  pyramids and the causeway of Tenochtitlan, fences, furniture) get boards in relief, planed edges, rounder columns,
+  roofs with a thickness, and shade where things meet the ground.
+- **Their weapons, modelled**, in the hand and as the figures carry them: javelin, the short Greek sword and the bronze
+  shield; throwing axes, the long axe and the round shield; the Sten, the rifle with its scope, the knife; the
+  dart-thrower and its dart, the obsidian-edged club and the feather shield; spear and club.
+- **Their animals and trees, modelled**: the old dog and the pigs of Ithaca, its goats, the sheep of Jarnvik, the yaks of
+  Che La; cypresses, the poplars of Normandy, the bare birches of Stalnogorsk, the palms and the big-leaved undergrowth
+  of the lake of Mexico. The firs of Jarnvik carry snow.
+- **Their air.** Mist lies on the fjord of Jarnvik, on the fields of Normandy before dawn, on the lake of Mexico; the
+  shadows of the clouds drift over Ithaca, Che La and Tenochtitlan. Braziers, hearths and campfires burn with a flame
+  that moves, embers and smoke.
+
+### Changed
+
+- The name and the number: "Blender version" instead of "Blender trial", and `v2.7.2 Blender` in the corner of the title
+  screen: the number of the Lone Hand version this is the same game as.
+- The game file grew from 9.8 MB to 19.6 MB (13.4 MB when a web server compresses it): it now carries the models of nine
+  chapters.
+- `?level=4&pair` (to `9`) shows the looks of the new chapters side by side, as the game builds them and from Blender.
+
+### Not from Blender
+
+- In chapters IV to IX the houses are reworked, not modelled anew as Main Street, the houses of Kagemori and the chalets
+  of Uri are: they are the same houses, better made.
+- Riders on horseback, dogs that attack and the beasts of the later chapters are still the game's own figures.
 
 ## [0.5.1] - 2026-12-02
 
@@ -140,6 +185,7 @@ The first trial: Lone Hand 2.7.0 with the people and the houses of three chapter
 - The walls of the Blender houses cannot be shot through or broken.
 - The game file is 5.4 MB (Lone Hand 2.7.0: 2.2 MB).
 
+[2.7.2]: https://github.com/iago-swi/outlaws/releases/tag/lone-hand-blender-v2.7.2
 [0.5.1]: https://github.com/iago-swi/outlaws/releases/tag/lone-hand-blender-v0.5.1
 [0.5.0]: https://github.com/iago-swi/outlaws/releases/tag/lone-hand-blender-v0.5.0
 [0.4.0]: https://github.com/iago-swi/outlaws/releases/tag/lone-hand-blender-v0.4.0

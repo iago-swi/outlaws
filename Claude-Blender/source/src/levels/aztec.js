@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import { Heightfield, rockGeo } from '../build.js';
 import { makeAmbient, makeWater, windify } from '../gfx.js';
-import { instanced, room, steps, blobTreeGeo, tuftGeo, cactusGeo, brazier, gBox, gCyl, gCone, gSph, xf, merge, stand, den, ladder, rod, deck, stall, pots, sacks, rug, hearth, bench, chest, barrel, crate, rubble, boulder, local, person, idle } from '../props.js';
+import { instanced, room, steps, blobTreeGeo, tuftGeo, cactusGeo, brazier, gBox, gCyl, gCone, gSph, xf, merge, stand, den, ladder, rod, deck, stall, pots, sacks, rug, hearth, bench, chest, barrel, crate, rubble, boulder, local, person, idle, treeGeo } from '../props.js';
 import { fbm, ridged, smooth } from '../util.js';
 
 export const aztec = {
@@ -476,7 +476,7 @@ function build({ game, gfx, world, B, M, root, rand, shared }) {
     world.addCyl(x, z, 0.3 * s, h - 2, h + 7);
   }
   GROVE.forEach(([x, z, s], i) => { trees[i % 3].push({ x, y: PY - 0.3, z, ry: i * 1.7, s: [s, s * 1.1, s], c: [0xffffff, 0xd8e8d0, 0xe8f0d0][i % 3] }); world.addCyl(x, z, 0.3 * s, PY - 1, PY + 7); });   // the fruit trees of the city's gardens
-  [[0x46964a, 0x5cae54, 0x3a8040], [0x5aa046, 0x72b852, 0x488a3a], [0x44946a, 0x58ac78, 0x387c58]].forEach((leaf, k) => root.add(instanced(blobTreeGeo({ leaf, trunk: 0x5a4632, h: 8 + k, spread: 3.0, blobs: 5, seed: 3 + k * 4 }), windify(M.rock.clone(), shared, 0.2, 8, 1.2), trees[k])));
+  [[0x46964a, 0x5cae54, 0x3a8040], [0x5aa046, 0x72b852, 0x488a3a], [0x44946a, 0x58ac78, 0x387c58]].forEach((leaf, k) => root.add(instanced(blobTreeGeo({ leaf, trunk: 0x5a4632, h: 8 + k, spread: 3.0, blobs: 5, seed: 3 + k * 4, far: true }), windify(M.rock.clone(), shared, 0.2, 8, 1.2), trees[k])));
   // the forest of the far shores and the lower slopes: the same trees, drawn more simply
   for (let i = 0; i < 120000 && far.length < 2600; i++) {
     const x = (R() - 0.5) * 1000, z = (R() - 0.5) * 1000, h = world.height(x, z);
@@ -491,13 +491,13 @@ function build({ game, gfx, world, B, M, root, rand, shared }) {
     const s = 0.85 + R() * 0.7; palms.push({ x, y: h - 0.2, z, ry: R() * 6.28, s: [s, s * (0.9 + R() * 0.3), s], c: R.pick([0xffffff, 0xd8e8d0]) });
     if (play) world.addCyl(x, z, 0.2 * s, h - 2, h + 6);
   }
-  root.add(instanced(palmGeo(2), windify(M.rock.clone(), shared, 0.3, 6, 1.5), palms));
+  root.add(instanced(treeGeo('palm') || palmGeo(2), windify(M.rock.clone(), shared, 0.3, 6, 1.5), palms));
   for (let i = 0; i < 60000 && bushes.length < 1500; i++) {
     const x = (R() - 0.5) * 176, z = -144 + R() * 282, h = world.height(x, z);
     if (h < 0.7 || h > 16 || open(x, z)) continue;
     const s = 0.5 + R() * 0.6; bushes.push({ x, y: h - 0.05, z, ry: R() * 6.28, s: [s, s * (0.7 + R() * 0.5), s], c: R.pick([0xffffff, 0xc8e0c0, 0xe8f0d0]) });
   }
-  root.add(instanced(bushGeo(), windify(M.rock.clone(), shared, 0.25, 1.5, 1.8), bushes, { cast: false, thin: true }));
+  root.add(instanced(treeGeo('leafbush') || bushGeo(), windify(M.rock.clone(), shared, 0.25, 1.5, 1.8), bushes, { cast: false, thin: true }));
   for (let i = 0; i < 60000 && reeds.length < 2600; i++) {
     const x = (R() - 0.5) * 200, z = (R() - 0.5) * 300, h = world.height(x, z);
     if (h < -0.7 || h > 0.9 || (Math.abs(x) < CW + 0.8 && z < 36) || (Math.abs(x) < 73 && z > 39.5 && z < 108.5) || (Math.abs(x - AQ) < 1.6 && z < 31) || (Math.abs(x - 23) < 2.2 && (z > 19 || z < -91))) continue;   // none through the paving, the aqueduct or the planks
@@ -544,7 +544,7 @@ function build({ game, gfx, world, B, M, root, rand, shared }) {
   return {
     env: {
       sunDir: [0.52, 0.24, -0.82], sunColor: 0xff9a52, sunLight: 0xffbc84, sunIntensity: 4.2, sunSize: 0.0009,
-      skyTop: 0x34488e, skyHorizon: 0xf2a462, skyGround: 0x7a5e58, haze: 0.5,
+      skyTop: 0x34488e, skyHorizon: 0xf2a462, skyGround: 0x7a5e58, haze: 0.5, mist: 0.4, cloudShadow: 0.3,
       fogColor: 0xd29c7a, fogDensity: 0.002, hemiSky: 0xa8b4e4, hemiGround: 0x8e7a5c, hemiIntensity: 2.3, envIntensity: 0.8,
       cloudCover: 0.62, cloudScale: 0.42, cloudLit: 0xffc88e, cloudShade: 0x6e4c5e,
       bloom: 0.36, bloomRadius: 0.65, bloomThreshold: 1.3, rays: 0.4, rayThreshold: 1.8, exposure: 1.12,

@@ -18,6 +18,8 @@ export const farGeo = (name, c) => blendGeo('far', name, { c });
 export const bushGeo = (kind) => blendGeo('nature', kind) || new THREE.IcosahedronGeometry(1, 1);
 /** Blender version of an animal the levels put together themselves ('cow', 'ox', 'goat', 'hen'); c: its colours by name. */
 export const beastGeo = (kind, c) => blendGeo('nature', kind, { c });
+/** Blender version of a tree or a plant a level puts together itself ('cypress', 'poplar', 'birch', 'palm', 'leafbush'), or null. */
+export const treeGeo = (kind) => blendGeo('nature', kind);
 
 const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e = new THREE.Euler(), _p = new THREE.Vector3(), _s = new THREE.Vector3(), _c = new THREE.Color();
 
@@ -154,7 +156,7 @@ export function cactusGeo() {
 
 /** Conifer: trunk + stacked cones. Height ~ 9. */
 export function pineGeo(dark = 0x2e5c34, light = 0x427c42) {
-  { const b = blendGeo('nature', 'pine'); if (b) return b; }
+  { const b = blendGeo('nature', 'pine', { c: { dark, light } }); if (b) return b; }
   const parts = [gCyl(0.16, 0.3, 3.2, 0x4a3220, [0, 1.6, 0], [0, 0, 0], 1, 6)];
   const n = 6;
   for (let i = 0; i < n; i++) {
