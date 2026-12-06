@@ -1,6 +1,7 @@
 // Chapter VI - Normandy, before dawn on 6 June 1944: hedgerows, a stone village, a coastal battery.
 import * as THREE from 'three';
-import { Heightfield, prismGeo, rockGeo } from '../build.js';
+import { Builder, Heightfield, prismGeo, rockGeo } from '../build.js';
+import { BL, blendPlace } from '../blend.js';
 import { makeAmbient, makeWater, windify } from '../gfx.js';
 import { instanced, room as shell, steps, rubble, tuftGeo, blobTreeGeo, barrel, crate, gCyl, gCone, merge, stand, den, ladder, shelf, table, bench, bed, chest, sacks, woodpile, haystack, cart, deck, rod, person, idle, treeGeo } from '../props.js';
 import { fbm, smooth } from '../util.js';
@@ -82,6 +83,12 @@ function build({ game, gfx, world, B, M, root, rand, shared }) {
     run(a, len);
     for (let d = 0; d <= len; d += 1.3) { const t = d / len, over = cuts.some((q) => Math.abs(q - d) < 1.6), s = (0.7 + R() * 0.7) * (over ? 0.6 : 1);
       bushes.push({ x: x0 + (x1 - x0) * t + (R() - 0.5) * 0.7, y: world.height(x0 + (x1 - x0) * t, z0 + (z1 - z0) * t) + (over ? 2.5 + R() * 0.3 : 1.9 + R() * 0.9), z: z0 + (z1 - z0) * t + (R() - 0.5) * 0.7, ry: R() * 6, s: [s * 1.2, s, s * 1.2], c: R.pick([0x2e4426, 0x3a5230, 0x28401f]) }); }
+    if (BL.live) for (let d = 0.8, i = 0; d <= len - 0.6; d += 1.5, i++) for (const sd of [-1, 1]) {      // Blender version: growth down both flanks, so that the hedge is a hedge and not a green wall with a crown (placed without the chapter's random numbers, which the rest of the chapter goes on using as before)
+      if (cuts.some((q) => Math.abs(q - d) < 1.7)) continue;
+      const h1 = Math.abs(Math.sin((x0 + z0) * 12.9898 + i * 78.233 + sd * 3.1) * 43758.5453) % 1, h2 = Math.abs(Math.sin((x1 - z1) * 4.898 + i * 39.346 + sd * 7.7) * 24634.6345) % 1;
+      const t = d / len, bx = x0 + (x1 - x0) * t - uz * sd * (0.72 + h1 * 0.2), bz = z0 + (z1 - z0) * t + ux * sd * (0.72 + h1 * 0.2), s = 0.62 + h2 * 0.3;
+      bushes.push({ x: bx, y: world.height(bx, bz) + 0.75 + h1 * 0.55, z: bz, ry: h2 * 6.28, s: [s * 1.15, s * 0.95, s * 1.15], c: [0x2e4426, 0x3a5230, 0x28401f][Math.floor(h1 * 3) % 3] });
+    }
   };
   const people = [], extraFoes = [], extraPicks = [], bare = [], HALF = Math.PI / 2, OAK = 0xa8875c;
   const noGrass = (x, z, w, d, ry = 0) => bare.push([x, z, w / 2, d / 2, Math.cos(ry), Math.sin(ry)]);                     // a floor through which no grass grows
@@ -298,7 +305,7 @@ function build({ game, gfx, world, B, M, root, rand, shared }) {
   for (const h of [[-7, 100, -7, 68, 18], [7, 94, 7, 70, 14], [-62, 64, -11, 64, 26], [11, 68, 64, 68, 19], [-42, 64, -42, 30, 10], [40, 68, 40, 30, 13], [-78, 36, -63.3, 36], [-56.7, 36, -42, 36], [40, 44, 80, 44],
     [-64, -30, -9, -30, 39], [9, -34, 64, -34, 21], [-34, -30, -34, -62, 18], [36, -34, 36, -64, 18], [-80, 0, -34, 0, 20], [36, -4, 82, -4], [64, 6, 64, 40], [110, 2, 110, 42],
     [-62.4, 61, -62.4, 0.9], [-57.6, 61, -57.6, 0.9, 13, 45]]) hedge(h[0], h[1], h[2], h[3], h.slice(4));
-  root.add(instanced(new THREE.IcosahedronGeometry(1, 1), M.rock, bushes));
+  root.add(instanced(treeGeo('hedge') || new THREE.IcosahedronGeometry(1, 1), M.rock, bushes));      // Blender version: hawthorn and hazel grown wild, with long shoots
 
   // ---- farm --------------------------------------------------------------------------------
   house(-25, 50, 0.1, 10, 7, 5.2, true); house(-13, 44, 1.5, 11, 7, 4.2);
@@ -311,10 +318,11 @@ function build({ game, gfx, world, B, M, root, rand, shared }) {
   const hanging = [];
   { // church with its tower
     const x = 24, z = 2, y = world.height(x, z) - 0.3;
-    room(B, M, x, y + 0.3, z, { w: 9, d: 18, h: 3.6, t: 0.6, mat: M.stone, c: STONE, base: 2.4, doors: [{ side: 'w', at: 6, w: 2.0, h: 3.0 }, { side: 'w', at: -5.5, w: 2.2, h: 3.6 }, { side: 'e', at: -2, w: 3.4, h: 3.6 }, { side: 'n', at: 1.6, w: 2.6, h: 3.6 }],
+    const G = BL.live && blendPlace('war', 'church', x, y, z, 0) ? Builder.ghost(world) : B;          // Blender version: the walls, the floors and the tower are one model on the same plan (blender/monument_war.py); these shapes then only make its colliders
+    room(G, M, x, y + 0.3, z, { w: 9, d: 18, h: 3.6, t: 0.6, mat: M.stone, c: STONE, base: 2.4, doors: [{ side: 'w', at: 6, w: 2.0, h: 3.0 }, { side: 'w', at: -5.5, w: 2.2, h: 3.6 }, { side: 'e', at: -2, w: 3.4, h: 3.6 }, { side: 'n', at: 1.6, w: 2.6, h: 3.6 }],
       floor: { mat: M.cobble, c: 0xa8a294 }, ceil: false });   // the church was hit in the bombing: breaches in three walls, no roof
     for (const [lx, lz, w2, d2, hh] of [[-4.2, -8.7, 0.6, 0.6, 3.6], [4.2, -8.7, 0.6, 0.6, 2.2], [-1.8, -8.7, 2.4, 0.6, 4.4], [-4.2, 1.5, 0.6, 5, 3.0], [-4.2, 8.2, 0.6, 1.6, 4.6], [4.2, 5.5, 0.6, 6, 2.6], [4.2, -6.5, 0.6, 3, 1.4], [4.2, 0.6, 0.6, 1.4, 3.8]])
-      B.box(M.stone, w2, hh, d2, x + lx, y + 3.9, z + lz, { c: STONE, solid: true });                       // what is left of the upper walls
+      G.box(M.stone, w2, hh, d2, x + lx, y + 3.9, z + lz, { c: STONE, solid: true });                       // what is left of the upper walls
     for (const [bx, bz, ry, rz, L] of [[0.5, -3, 0.5, 0.35, 7], [-1.5, 3.5, -0.9, 0.5, 6], [1.8, 6, 1.4, 0.25, 5]]) B.box(M.wood, L, 0.24, 0.24, x + bx, y + 1.3, z + bz, { ry, rz, c: 0x1a1612 });   // charred roof beams
     rubble(B, M, x + 1.5, y + 0.36, z - 1, 1.6, 0xb8b0a0, 9); rubble(B, M, x - 2, y + 0.36, z + 4.5, 1.3, 0xb8b0a0); rubble(B, M, x + 6.4, y + 0.3, z - 2, 1.8, 0xb8b0a0, 9); rubble(B, M, x - 0.5, y + 0.3, z - 11, 1.5, 0xb8b0a0); rubble(B, M, x - 6.2, y + 0.3, z - 5.5, 1.4, 0xb8b0a0);
     fires.push([x + 1.5, y + 1.0, z - 1]);
@@ -326,12 +334,12 @@ function build({ game, gfx, world, B, M, root, rand, shared }) {
         for (let i = 0; i < 5; i++) { B.box(M.woodH, 2.6, 0.45, 0.45, x + s * 2.3, f, z - 4.4 + i * 1.7, { c: 0x4a3626, solid: true }); B.box(M.woodH, 2.6, 0.5, 0.07, x + s * 2.3, f + 0.45, z - 4.2 + i * 1.7, { c: 0x4a3626 }); } } }
     { // the tower is hollow: a ladder to a landing, a second one to the broken belfry, high above the square. Its parapets hide whoever crouches.
       const tz = z + 11.4, F = y + 0.36, L1 = F + 4.4, T = y + 9.3;
-      room(B, M, x, y + 0.3, tz, { w: 5.2, d: 5.2, h: 9, t: 0.6, mat: M.stone, c: STONE, base: 2.4, doors: [{ side: 'w', at: 0, w: 1.6, h: 2.4 }], wins: [{ side: 'e', at: 0, w: 0.6, y: 5.5, h: 1.2 }],
+      room(G, M, x, y + 0.3, tz, { w: 5.2, d: 5.2, h: 9, t: 0.6, mat: M.stone, c: STONE, base: 2.4, doors: [{ side: 'w', at: 0, w: 1.6, h: 2.4 }], wins: [{ side: 'e', at: 0, w: 0.6, y: 5.5, h: 1.2 }],
         floor: { mat: M.cobble, c: 0xa8a294 }, ceil: false });
       B.box(M.woodH, 1.8, 0.2, 4.0, x + 1.1, L1 - 0.2, tz, { c: 0x8a7252, solid: true }); ladder(B, M, x + 0.2, tz + 1.2, -1, 0, F, L1);
       B.box(M.woodH, 2.8, 0.2, 4.0, x - 0.6, T - 0.2, tz, { c: 0x8a7252, solid: true }); B.box(M.woodH, 1.2, 0.2, 2.0, x + 1.4, T - 0.2, tz - 1.0, { c: 0x8a7252, solid: true }); ladder(B, M, x + 0.8, tz + 1.0, 1, 0, L1, T);
-      for (const [a, b, hh] of [[-2, -2, 3.6], [2, -2, 1.5], [-2, 2, 2.3], [2, 2, 5.2]]) B.box(M.stone, 1.2, hh, 1.2, x + a, T, tz + b, { c: STONE, solid: true });   // the broken top of the tower
-      for (const [a, b, hh] of [[-2.3, 0, 0.9], [2.3, 0, 1.1], [0, -2.3, 0.7], [0, 2.3, 1.3]]) B.box(M.stone, a ? 0.6 : 2.8, hh, a ? 2.8 : 0.6, x + a, T, tz + b, { c: STONE, solid: true });
+      for (const [a, b, hh] of [[-2, -2, 3.6], [2, -2, 1.5], [-2, 2, 2.3], [2, 2, 5.2]]) G.box(M.stone, 1.2, hh, 1.2, x + a, T, tz + b, { c: STONE, solid: true });   // the broken top of the tower
+      for (const [a, b, hh] of [[-2.3, 0, 0.9], [2.3, 0, 1.1], [0, -2.3, 0.7], [0, 2.3, 1.3]]) G.box(M.stone, a ? 0.6 : 2.8, hh, a ? 2.8 : 0.6, x + a, T, tz + b, { c: STONE, solid: true });
       B.box(M.wood, 0.22, 0.22, 4.4, x - 1.2, T + 2.3, tz, { c: 0x1a1612, rx: 0.14 }); B.box(M.woodH, 0.08, 2.4, 1.5, x - 2.66, y + 0.3, tz - 1.6, { c: 0x3a2a1c });        // a charred bell beam; the door stands open
       rubble(B, M, x - 1.2, F, tz - 1.2, 0.9, 0xb8b0a0, 5); crate(B, M, x + 1.4, L1, tz - 1.3, 0.7, 0.3); extraPicks.push([x - 1.0, tz - 0.9, T]);
       // a paratrooper dropped in the night, his canopy caught on the highest stump of the tower: he hangs against the east wall, kicking,
@@ -353,7 +361,7 @@ function build({ game, gfx, world, B, M, root, rand, shared }) {
         hanging.push({ f, fy, ph: 0 }); }
     }
     B.cyl(M.metal, 0.5, 0.78, 1.0, x - 4.6, y + 0.5, z + 14.2, { rz: 1.25, c: 0x6a7a5a, seg: 12 }); world.addCyl(x - 4.6, z + 14.2, 0.8, y, y + 1.2); rubble(B, M, x + 3.4, y + 0.3, z + 14.6, 1.6, 0xb8b0a0, 9);   // the bell lies where it fell
-    B.box(M.flat, 0.1, 1.4, 1.0, x - 4.52, y + 2.2, z, { c: 0x141c26 });
+    G.box(M.flat, 0.1, 1.4, 1.0, x - 4.52, y + 2.2, z, { c: 0x141c26 });
   }
   { const y = world.height(0, 2); B.box(M.cobble, 20, 0.14, 44, 0, y - 0.06, 2, { c: 0xb8b2a4 }); B.cyl(M.stone, 1.9, 2.1, 0.8, 0, y, 2, { c: STONE, solid: true, seg: 14 }); B.cyl(M.stone, 0.35, 0.45, 1.9, 0, y + 0.3, 2, { c: STONE, seg: 8 }); B.cyl(M.flat, 1.6, 1.6, 0.02, 0, y + 0.7, 2, { c: 0x0c1820, seg: 14 }); }
   tank(6.5, -8, 0.25); truck(-6.5, 12, 3.3);

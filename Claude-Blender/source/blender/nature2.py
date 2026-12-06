@@ -64,7 +64,7 @@ def yak():
     return S
 
 
-def pig():
+def pig(with_legs=True):
     """A pig, all in the colour the game gives it but for its snout."""
     S = Soup()
     tube(S, [(0, 0.42, -0.34), (0, 0.43, -0.24), (0, 0.42, 0.0), (0, 0.42, 0.26), (0, 0.42, 0.5), (0, 0.4, 0.64), (0, 0.38, 0.72)],
@@ -73,7 +73,7 @@ def pig():
     for sx in (-1, 1):
         tube(S, [(sx * 0.09, 0.56, 0.46), (sx * 0.13, 0.63, 0.5), (sx * 0.15, 0.6, 0.57)], [(0.02, 0.045), (0.016, 0.05), (0.003, 0.008)], segs=5, up=(0, 0, 1), col=(0.9, 0.82, 0.8))
         ball(S, (sx * 0.085, 0.5, 0.62), 0.014, (0.03, 0.03, 0.03), 'flat', segs=5, rings=4)
-        for z0 in (0.25, -0.25):
+        for z0 in ((0.25, -0.25) if with_legs else ()):                # (blender/beasts.py makes the legs of the pig that fights apart from its body)
             tube(S, [(sx * 0.12, 0.26, z0), (sx * 0.12, 0.1, z0), (sx * 0.12, 0.0, z0 + 0.01)], [0.06, 0.042, 0.04], segs=6, up=(0, 0, 1), col=(0.9, 0.84, 0.82))
     tube(S, cr([(0, 0.5, -0.36), (0.02, 0.56, -0.4), (0, 0.6, -0.38), (-0.02, 0.56, -0.37)], 2), 0.012, segs=4, up=(1, 0, 0), col=W1)
     return S
@@ -189,4 +189,5 @@ def build():
     out.append(('birch', fin('birch', birch(), angle=50.0, ao=(0.3, 0.3))))
     out.append(('palm', fin('palm', palm(), angle=40.0, ao=(0.8, 0.45))))
     out.append(('leafbush', fin('leafbush', leafbush(), angle=40.0, ao=(0.5, 0.45))))
-    return out
+    import nature3
+    return out + nature3.build()                # hedgerow crowns, vines, the trees of the far shores

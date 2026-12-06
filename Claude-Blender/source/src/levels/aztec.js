@@ -1,7 +1,8 @@
 // Chapter IX - Tenochtitlan, the evening of 30 June 1520: the last rain, a low sun, the Great Temple, the city round it (palace, market, canal),
 // and three ways over the lake to the western shore: the causeway, the aqueduct beside it and the garden plots.
 import * as THREE from 'three';
-import { Heightfield, rockGeo } from '../build.js';
+import { Builder, Heightfield, rockGeo } from '../build.js';
+import { BL, blendPlace } from '../blend.js';
 import { makeAmbient, makeWater, windify } from '../gfx.js';
 import { instanced, room, steps, blobTreeGeo, tuftGeo, cactusGeo, brazier, gBox, gCyl, gCone, gSph, xf, merge, stand, den, ladder, rod, deck, stall, pots, sacks, rug, hearth, bench, chest, barrel, crate, rubble, boulder, local, person, idle, treeGeo } from '../props.js';
 import { fbm, ridged, smooth } from '../util.js';
@@ -147,22 +148,23 @@ function build({ game, gfx, world, B, M, root, rand, shared }) {
   }
   // The Great Temple: four terraces, a stair as steep as the pyramid's own face, two shrines on top.
   const F = 62, TOP = PY + 17, SX = 6.5, NS = 38, RISE = 17 / NS, RUN = 0.48, SET = NS * RUN / 4;   // front of the base, height of the top, half width of the stair, its steps
+  const G = BL.live && blendPlace('aztec', 'temple', 0, PY, F, 0) ? Builder.ghost(world) : B;      // Blender version: the pyramid, its stair, the serpents' heads and the two shrines are one model on the same plan (blender/monument_aztec.py); these shapes then only make its colliders
   for (let k = 0; k < 4; k++) {
     const z0 = F + SET * k, z1 = 102 - 2 * k, hw = 20 - 2.5 * k, top = PY + 4.25 * (k + 1), c = k % 2 ? 0xd8d2c2 : STUC;
-    for (const e of [-1, 1]) B.box(M.plaster, hw - SX, top - PY + 1, z1 - z0, e * (hw + SX) / 2, PY - 1, (z0 + z1) / 2, { c, solid: true });      // the terrace on either side of the stair
-    B.box(M.plaster, SX * 2, top - PY + 1, z1 - (z0 + SET), 0, PY - 1, (z0 + SET + z1) / 2, { c, solid: true });                                  // and behind it
-    for (const e of [-1, 1]) B.box(M.flat, hw - SX + 0.1, 0.45, z1 - z0 + 0.1, e * (hw + SX) / 2, top - 0.45, (z0 + z1) / 2, { c: k % 2 ? BLUE : RED });
+    for (const e of [-1, 1]) G.box(M.plaster, hw - SX, top - PY + 1, z1 - z0, e * (hw + SX) / 2, PY - 1, (z0 + z1) / 2, { c, solid: true });      // the terrace on either side of the stair
+    G.box(M.plaster, SX * 2, top - PY + 1, z1 - (z0 + SET), 0, PY - 1, (z0 + SET + z1) / 2, { c, solid: true });                                  // and behind it
+    for (const e of [-1, 1]) G.box(M.flat, hw - SX + 0.1, 0.45, z1 - z0 + 0.1, e * (hw + SX) / 2, top - 0.45, (z0 + z1) / 2, { c: k % 2 ? BLUE : RED });
   }
-  for (let j = 1; j <= NS; j++) B.box(M.stone, SX * 2, j * RISE + 1, RUN + 0.02, 0, PY - 1, F + (j - 0.5) * RUN, { c: j % 2 ? 0xbcb6a8 : 0xb2ac9e, solid: true });   // the stair: solid stone under every tread
+  for (let j = 1; j <= NS; j++) G.box(M.stone, SX * 2, j * RISE + 1, RUN + 0.02, 0, PY - 1, F + (j - 0.5) * RUN, { c: j % 2 ? 0xbcb6a8 : 0xb2ac9e, solid: true });   // the stair: solid stone under every tread
   for (const e of [-1, 1]) {                                                                 // balustrades, each ending in a serpent's head
-    B.box(M.stone, 1.3, 1.1, 2.0, e * (SX + 0.45), PY, F - 1.2, { c: 0x8a9484, solid: true }); for (const k of [-1, 1]) B.box(M.glow, 0.18, 0.18, 0.06, e * (SX + 0.45) + k * 0.35, PY + 0.8, F - 2.22, { c: 0xff8a30 });
+    G.box(M.stone, 1.3, 1.1, 2.0, e * (SX + 0.45), PY, F - 1.2, { c: 0x8a9484, solid: true }); for (const k of [-1, 1]) B.box(M.glow, 0.18, 0.18, 0.06, e * (SX + 0.45) + k * 0.35, PY + 0.8, F - 2.22, { c: 0xff8a30 });
   }
   for (const [e, col, nm] of [[-1, BLUE, 0xe8f0f8], [1, RED, 0xf0ece0]]) {                    // the shrine of the rain god and the shrine of the war god
     const x = e * 5.8, z = 90.5;
-    room(B, M, x, TOP, z, { w: 8, d: 7, h: 4.6, t: 0.4, mat: M.plaster, c: STUC, base: 0.4, doors: [{ side: 'n', at: 0, w: 2.6, h: 3.1 }], floor: { mat: M.stone, c: 0x9a9488 }, ceil: { mat: M.plaster, c: 0xd8d2c2 } });
-    B.box(M.flat, 8.5, 3.8, 3.2, x, TOP + 4.8, z + 0.6, { c: col }); B.box(M.flat, 8.7, 0.5, 3.4, x, TOP + 8.6, z + 0.6, { c: nm });               // the tall roof comb
-    for (let i = 0; i < 5; i++) for (let j = 0; j < 2; j++) B.geo(M.flat, new THREE.CylinderGeometry(0.28, 0.28, 0.1, 10), [x - 2.8 + i * 1.4, TOP + 5.8 + j * 1.5, z - 1.02], [Math.PI / 2, 0, 0], 1, e < 0 ? 0xf0f4f8 : 0xf0ece0);
-    for (const k of [-1, 1]) B.box(M.flat, 0.5, 3.1, 0.3, x + k * 1.6, TOP, z - 3.6, { c: col });                                                 // painted door posts
+    room(G, M, x, TOP, z, { w: 8, d: 7, h: 4.6, t: 0.4, mat: M.plaster, c: STUC, base: 0.4, doors: [{ side: 'n', at: 0, w: 2.6, h: 3.1 }], floor: { mat: M.stone, c: 0x9a9488 }, ceil: { mat: M.plaster, c: 0xd8d2c2 } });
+    G.box(M.flat, 8.5, 3.8, 3.2, x, TOP + 4.8, z + 0.6, { c: col }); G.box(M.flat, 8.7, 0.5, 3.4, x, TOP + 8.6, z + 0.6, { c: nm });               // the tall roof comb
+    for (let i = 0; i < 5; i++) for (let j = 0; j < 2; j++) G.geo(M.flat, new THREE.CylinderGeometry(0.28, 0.28, 0.1, 10), [x - 2.8 + i * 1.4, TOP + 5.8 + j * 1.5, z - 1.02], [Math.PI / 2, 0, 0], 1, e < 0 ? 0xf0f4f8 : 0xf0ece0);
+    for (const k of [-1, 1]) G.box(M.flat, 0.5, 3.1, 0.3, x + k * 1.6, TOP, z - 3.6, { c: col });                                                 // painted door posts
     B.box(M.stone, 1.6, 0.9, 1.0, x, TOP + 0.06, z + 2.3, { c: 0x7a7468, solid: true }); gold(x, TOP + 0.98, z + 2.3, e * 0.4, 6); gold(x - 2.4, TOP + 0.08, z + 1.2, 2, 4); gold(x + 2.4, TOP + 0.08, z + 1.4, 4.2, 5);   // an altar heaped with gold
     torch(x, TOP + 2.6, z, 30, 12);
   }
@@ -484,7 +486,7 @@ function build({ game, gfx, world, B, M, root, rand, shared }) {
     if (fbm(x * 0.012, z * 0.012 + 4, 3, 5) < 0.3 && R() < 0.7) continue;
     const s = 1.3 + R() * 1.4; far.push({ x, y: h - 0.3, z, ry: R() * 6.28, s: [s, s * (0.9 + R() * 0.4), s], c: R.pick([0xffffff, 0xd8e8d0, 0xb8d0b0, 0xe8f0c8]) });
   }
-  root.add(instanced(farTreeGeo(), M.rock, far, { cast: false, thin: true }));
+  root.add(instanced(treeGeo('jungle.far') || farTreeGeo(), M.rock, far, { cast: false, thin: true }));      // Blender version: the same little tree with rounded, shaded crowns
   for (let i = 0; i < 40000 && palms.length < 520; i++) {
     const x = (R() - 0.5) * 520, z = (R() - 0.5) * 620, h = world.height(x, z), play = inPlay(x, z);
     if (h < 0.75 || h > 18 || (play && open(x, z))) continue;

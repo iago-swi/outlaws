@@ -1,11 +1,11 @@
 # Lone Hand — Blender version
 
-**Version 2.7.2 Blender** · [What changed (changelog)](CHANGELOG.md) · the same game as [Lone Hand 2.7.2](../Claude/)
+**Version 2.7.3 Blender** · [What changed (changelog)](CHANGELOG.md) · the same game as [Lone Hand 2.7.3](../Claude/)
 
 What does *Lone Hand* look like when its people, its buildings, its weapons, its trees, its animals and its far country come from
 [Blender](https://www.blender.org/) instead of being put together from coloured shapes by the game's own code?
 It began as a trial of three chapters (versions 0.1.0 to 0.5.1); now **all nine chapters** are done this way and can be played
-here. The game itself (rules, enemies, maps, online play) is that of Lone Hand 2.7.2, which is why it carries the same number.
+here. The game itself (rules, enemies, maps, online play) is that of Lone Hand 2.7.3, which is why it carries the same number.
 
 **[Play it in your browser](https://iago-swi.github.io/outlaws/Claude-Blender/)**
 
@@ -14,7 +14,7 @@ this version.
 
 ## The nine chapters
 
-Taken in version 2.7.2 Blender, each from the standpoint of the same picture in [Lone Hand's README](../Claude/README.md), so
+Taken in version 2.7.3 Blender, each from the standpoint of the same picture in [Lone Hand's README](../Claude/README.md), so
 that the two can be held side by side. All nine pairs on one sheet, Lone Hand beside this version: [nine-views.jpg](nine-views.jpg).
 
 | Chapter I · Dry Gulch | Chapter II · Kagemori | Chapter III · Uri |
@@ -23,7 +23,7 @@ that the two can be held side by side. All nine pairs on one sheet, Lone Hand be
 | **Chapter IV · Ithaca** | **Chapter V · Jarnvik** | **Chapter VI · Sainte-Aubine** |
 | <img src="screenshot-greece.jpg" width="280" alt="The village of Ithaca in bright sun in the Blender version: an olive tree with a twisted trunk, women in long white dresses at the well, the mosaic floor with the statue of Athena, cypresses, the temple on its hill; the javelin in the foreground"> | <img src="screenshot-north.jpg" width="280" alt="The village of Jarnvik on a snowy night in the Blender version: the bonfire burning between the log houses, a watch platform on posts, the palisade, firs carrying snow under the stars; a throwing axe with a forged head in the foreground"> | <img src="screenshot-normandy.jpg" width="280" alt="The street of Sainte-Aubine before dawn in the Blender version: stone houses with shutters, cobbles, sandbags, a lit street lamp, a barrier, a bunker at the end of the street, searchlight beams crossing the sky; the rifle with its scope in the foreground"> |
 | **Chapter VII · Stalnogorsk** | **Chapter VIII · Che La** | **Chapter IX · Tenochtitlan** |
-| <img src="screenshot-russia.jpg" width="280" alt="The church of St Nicholas in Stalnogorsk in falling snow in the Blender version: white walls under onion domes in blue and gold, the bell tower, panel blocks with lit windows behind, a bare birch, mist over the snow; the submachine gun in the foreground"> | <img src="screenshot-tibet.jpg" width="280" alt="The gateway at the foot of the great stair of Che La in the Blender version: prayer flags, the white stupa with its gilded spire beyond, snow peaks under a deep blue sky; the rifle in the foreground"> | <img src="screenshot-aztec.jpg" width="280" alt="The Great Temple of Tenochtitlan at sunset in the Blender version, seen from the sacred precinct: the steep stair between the terraces, the two shrines on top, trees over the walls; a hand with fingers holds the dart-thrower, the feather shield on the other arm"> |
+| <img src="screenshot-russia.jpg" width="280" alt="The church of St Nicholas in Stalnogorsk in falling snow in the Blender version: rounded gables and carved window surrounds under true onion domes in blue and gold, the tented bell tower, panel blocks with lit windows behind, a bare birch, mist over the snow; the submachine gun in the foreground"> | <img src="screenshot-tibet.jpg" width="280" alt="The gateway at the foot of the great stair of Che La in the Blender version: prayer flags, the white stupa with its gilded spire beyond, snow peaks under a deep blue sky; the rifle in the foreground"> | <img src="screenshot-aztec.jpg" width="280" alt="The Great Temple of Tenochtitlan at sunset in the Blender version, seen from the sacred precinct: the steep stair between sloping stages banded in red and blue, the two crested shrines on top, trees over the walls; a hand with fingers holds the dart-thrower, the feather shield on the other arm"> |
 
 | Dry Gulch from Lookout Butte | The great boulder of Uri |
 | :---: | :---: |
@@ -31,17 +31,22 @@ that the two can be held side by side. All nine pairs on one sheet, Lone Hand be
 | **Uri · the Suone at the waterfall** | **Below Stalnogorsk · the metro** |
 | <img src="screenshot-suone.jpg" width="400" alt="The Suone of Uri at the waterfall in the Blender version: the fall coming down the rock in spray, steps cut in the rock at its foot, the wooden channel hung on the rock face on the right, a footbridge on the left, firs and the mountains behind; the crossbow in the foreground"> | <img src="screenshot-metro.jpg" width="400" alt="Revolution Square Station under Stalnogorsk in the Blender version: a vaulted hall of white columns and arches with a chandelier, the blue train at the platform on the left, people on the platform, a red banner at the far end; the submachine gun in the foreground"> |
 | **Inside the church of St Nicholas** | **The title screen** |
-| <img src="screenshot-church.jpg" width="400" alt="Inside the church of St Nicholas in the Blender version: the gilded screen of icons with its royal doors open, the priest in black with his tall hat behind the lectern, an old woman in a shawl on the left, another who raises her arm on the right, candle stands on both sides"> | <img src="screenshot-title.jpg" width="400" alt="The title screen of the Blender version: the name of the game over a Japanese garden at dusk, nine chapter cards in three rows, none of them greyed out, and at the foot of the screen the Sound button, the Graphics list, the Online button and, on the right, the number v2.7.2 Blender"> |
+| <img src="screenshot-church.jpg" width="400" alt="Inside the church of St Nicholas in the Blender version: the gilded screen of icons with its royal doors open, light through the barred windows, the priest in black with his tall hat behind the lectern, an old woman in a shawl on the left, the arm of another at the right edge, candle stands on both sides"> | <img src="screenshot-title.jpg" width="400" alt="The title screen of the Blender version: the name of the game over a Japanese garden at dusk, nine chapter cards in three rows, none of them greyed out, and at the foot of the screen the Sound button, the Graphics list, the Online button and, on the right, the number v2.7.3 Blender"> |
 
 ## Before and after
+
+![The monuments of chapters IV to IX, as the game builds them and as models of their own: the temple of Athena of Ithaca with fluted columns, a frieze and sculpted pediments; the hall of the jarl of Jarnvik under snow, with dragon heads on its gables and a carved portal; the ruined Norman church of Sainte-Aubine with its round-headed windows and its doorway; St Nicholas of Stalnogorsk with rounded gables, carved window surrounds and true onion domes; the monastery of Che La with its painted portico, its frieze and its gilded roof; the Great Temple of Tenochtitlan with its sloping stages, its serpents' heads and its two crested shrines](monuments.jpg)
+
+Since 2.7.3 each of chapters IV to IX has its monument designed anew, as the castle of Kagemori and the keep of Uri were: the
+left column is the game's own building, the right one the model that now stands on the same plan.
 
 ![The people of chapters IV to IX in pairs: each look as the game builds it, then from the Blender parts: hoplites and a giant in Ithaca, Vikings in Jarnvik, soldiers and villagers in Sainte-Aubine, militia and officers in Stalnogorsk, pilgrims and monks in Che La, Spaniards in Tenochtitlan](six-chapters-people.jpg)
 
 ![Two places of each of chapters IV to IX, as the game builds them and from Blender: the temple and the agora of Ithaca, the jarl's hall and the smithy of Jarnvik, the church and a farm of Sainte-Aubine, the square and the checkpoint of Stalnogorsk, the monastery and the mani wall of Che La, the great temple and the market of Tenochtitlan](six-chapters.jpg)
 
-In chapters IV to IX the people, the weapons, the animals and the trees are where the difference shows. The buildings there are
-reworked, not designed anew: from across a square they look much as before; the gain is in the woodwork, the edges and the shade
-when one stands next to them.
+In chapters IV to IX the monuments, the people, the weapons, the animals and the trees are where the difference shows. The other
+buildings there are reworked, not designed anew: from across a square they look much as before; the gain is in the woodwork, the
+edges and the shade when one stands next to them.
 
 ![Before and after in chapters I to III: the street, the saloon, the church and the corral of Dry Gulch; the tea house, a farmhouse and the shrine of Kagemori; a chalet, a barn and the keep of Uri; and rows of figures, each as the game builds it and as it comes from Blender](comparison.jpg)
 
@@ -63,23 +68,27 @@ when one stands next to them.
 | Everything else that stands, **reworked** | 1 686 shapes: church, station, barn, corral, water tower, windmill, mine, fences, bridge, furniture | 726 shapes: shrine, pagoda, gates, bridges, lanterns, furniture | 1 055 shapes: chapel, the keep's ground floor, mill, camp, palisade, landing, tower, fences, furniture |
 | Weapons and hands, **modelled** | revolver, carbine, sabre | katana, long bow and arrow | crossbow and bolt, halberd, sword |
 | Plants and rocks, **modelled** | saguaro, sagebrush, boulders | cherry, maple and pine, bushes, boulders | fir, boulders |
-| Animals, **modelled** | horses, a mule, hens | the ox | cows, a goat, mules |
+| Animals, **modelled** | the old dog, goats, pigs | sheep, ponies |  | the guard dogs | yaks, horses | the horses of the Spanish horsemen |
 | Far off, **modelled** | the eleven mesas round the town; the one the railway runs into has its tunnel | the sixteen hills, the great mountain | (the mountains are the ground itself: their rock and snow are painted anew) |
 | Underfoot, **modelled** | grass | bamboo near the paths, grass, ferns, reeds | grass, flowers, reeds |
 
-### Chapters IV to IX (since 2.7.2 Blender)
+### Chapters IV to IX (since 2.7.2 Blender; the monuments and the animals that fight since 2.7.3)
 
 | | Ithaca | Jarnvik | Sainte-Aubine | Stalnogorsk | Che La | Tenochtitlan |
 | --- | --- | --- | --- | --- | --- | --- |
 | People, **modelled** | all 11 looks: hoplites, peltasts, their captain, heroes, villains | all 13: Vikings, bowmen, berserkers, the chieftain, heroes, villains, villagers | all 13: soldiers, officers, gunners, heroes, villains, the people of the village, the priest | all 10: agents, militia, heroes, villains | all 18: soldiers, Red Guards, heroes, villains, monks, nuns, pilgrims, Khampa | all 14: Spanish swordsmen, crossbowmen, arquebusiers, gunners, heroes, villains, the people of the city |
-| Everything that stands, **reworked** | 1 353 shapes | 1 813 shapes | 1 594 shapes | 2 378 shapes | 1 146 shapes | 1 049 shapes |
+| The monument, **modelled** | the temple of Athena: a Doric temple of 30 fluted columns, frieze, pediments, tiled roof, coffered ceilings | the hall of the jarl: stave walls, shingles under snow, dragon heads, carved portal, the roof frame inside | the church: the ruin of a Norman church, with windows, buttresses, a doorway of two orders, the broken belfry | St Nicholas: rounded gables, carved windows, five onion domes, apse, tented bell tower, vaults inside | the monastery: leaning white walls, frieze, painted portico, great doors, gilded roof and ornaments, pillars and gallery inside; its kitchen | the Great Temple: four sloping stages, the stair, two serpents' heads, the two shrines with their crests, inside and out |
+| Everything that stands, **reworked** | 1 208 shapes | 1 753 shapes | 1 552 shapes | 2 262 shapes | 997 shapes | 963 shapes |
 | Weapons, **modelled** | javelin; the Spartans' short sword, spear and bronze shield | throwing axe, knife; the long axe and the round shield | rifle with scope, Sten, revolver, carbine | Sten, revolver, carbine | carbine, revolver, bow | dart-thrower and dart, bow, stones; the obsidian club and the feather shield |
-| Plants, **modelled** | cypress, bushes, flowers, grass | fir under snow | poplar, grass | birch | shrubs, grass | palm, undergrowth, reeds, grass |
+| Plants, **modelled** | cypress, vines, bushes, flowers, grass | fir under snow | poplar, hedgerows, grass | birch | shrubs, grass | palm, undergrowth, the trees of the far shores, reeds, grass |
 | Animals, **modelled** | the old dog, goats, pigs | sheep, ponies | | | yaks, horses | |
 | Air | cloud shadows, a faint mist over the sea | mist on the fjord | mist on the fields before dawn | mist | cloud shadows | mist on the lake, cloud shadows |
 
 In these six chapters the houses are **reworked**, not modelled anew: no house there is built on one repeated plan as Main
-Street is, so the general rework was the better tool.
+Street is, so the general rework was the better tool. The monument of each chapter is the exception: it is one model on the
+game's own plan, and the game's shapes for it now only make the colliders, so you walk, climb and take cover on it as before.
+An animal that turns on you (a horse, a cow, a yak, a goat, a pig), the guard dog and the horseman's horse are modelled too, each
+in three pieces (the body, the forelegs, the hind legs), which the game moves as it moved its own.
 
 Two ways of using Blender, and the difference shows:
 
@@ -156,14 +165,15 @@ same roofs. The reworked wooden walls can still be shot through and broken, as i
 - The leaves of the bamboo, and the bamboo that stands away from the paths.
 - The throwing stars, the blowgun, what is thrown from the bag (dynamite, stones) and what heals: the hand that holds
   them is Blender's, the thing is the game's. Glass, cloth, paper screens, lamps.
-- An animal that turns on you becomes an enemy, and that enemy is the game's own figure.
 - Small things that break at a touch (bottles, cups, tools) and what the levels made breakable themselves
   (crates, barrels, tables): they are the game's, and break as before.
 - The walls of the *modelled* houses (Main Street, the chalets, the barns) cannot be shot through or broken:
   each house is one model.
 - The mission of Dry Gulch is not in this version at all: a second church beside the first, it was taken out of the chapter here. It stands as ever in Lone Hand.
-- In chapters IV to IX: riders on horseback, dogs that attack and the other beasts that fight; the hedges of Normandy, the
-  vines of Ithaca, the forest of the far shores of the lake of Mexico.
+- The walls of the jarl's hall cannot be broken either, and a few small ornaments that could be shot off (the white discs of the
+  Great Temple and of the monastery of Che La) now stay on the building: a monument is one model. The windows of St Nicholas have
+  glass, which stops a shot.
+- In chapters IV to IX the houses other than the monument are the game's own, reworked.
 - The models were made by scripts, not by a sculptor's hand: they are tidier and richer than the shapes they
   replace, not the work of a 3D artist.
 
@@ -178,68 +188,76 @@ Add these to the address of the game:
 ## Figures
 
 Measured on the laptop named in Lone Hand's README (Intel Arc 140V), 1920 × 1080, high graphics, 30 enemies,
-from the place where the chapter starts, in a Chrome without a window; three runs of four seconds each, Blender and classic
-turn and turn about, the middle one given. The numbers move by several frames from one run to the next: read the two rows
+from the place where the chapter starts, in a Chrome without a window, with the laptop at rest; two runs of four seconds each,
+Blender and classic turn and turn about, their mean given (version 2.7.3). The numbers move by several frames from one run to the next: read the two rows
 against each other, not against Lone Hand's own table.
 
 | | Dry Gulch | Kagemori | Uri | Ithaca | Jarnvik | Sainte-Aubine | Stalnogorsk | Che La | Tenochtitlan |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Frames per second, Blender | 76 | 58 | 62 | 78 | 71 | 86 | 73 | 71 | 52 |
-| Frames per second, classic | 102 | 62 | 75 | 101 | 84 | 97 | 84 | 93 | 58 |
-| Triangles drawn (millions), Blender | 2.48 | 2.23 | 3.76 | 2.80 | 2.28 | 2.75 | 1.78 | 2.16 | 4.72 |
-| Triangles drawn (millions), classic | 0.95 | 0.67 | 2.01 | 1.00 | 1.08 | 0.93 | 0.38 | 0.98 | 2.14 |
-| Draw calls, Blender | 431 | 304 | 435 | 402 | 318 | 298 | 409 | 315 | 354 |
-| Draw calls, classic | 799 | 622 | 897 | 851 | 688 | 576 | 934 | 628 | 691 |
+| Frames per second, Blender | 96 | 59 | 72 | 73 | 69 | 71 | 89 | 82 | 50 |
+| Frames per second, classic | 88 | 66 | 73 | 89 | 80 | 96 | 84 | 86 | 56 |
+| Triangles drawn (millions), Blender | 2.48 | 2.24 | 3.76 | 2.88 | 2.35 | 3.17 | 1.86 | 2.23 | 4.70 |
+| Triangles drawn (millions), classic | 0.96 | 0.67 | 2.01 | 1.00 | 1.08 | 0.93 | 0.38 | 0.98 | 2.13 |
+| Draw calls, Blender | 393 | 286 | 447 | 414 | 302 | 310 | 401 | 317 | 327 |
+| Draw calls, classic | 845 | 593 | 857 | 858 | 692 | 549 | 886 | 646 | 683 |
 
-So the Blender version runs 5 to 25 % slower than the same game without the models, and stays above 50 frames a second in
-every chapter on this machine. Where you can walk, climb and take cover is the same with and without Blender in all nine chapters
+So the Blender version runs from as fast as the same game without the models to about a quarter slower, and stays at 50 frames
+a second or more in every chapter on this machine. One run differs from the next by up to 20 frames (the two runs of chapter I
+without the models gave 101 and 74), so only the larger gaps mean anything. Where you can walk, climb and take cover is the same with and without Blender in all nine chapters
 (the same boxes, cylinders and ladders, counted; Dry Gulch has seven more, for what only the Blender version has there, such as the headframe and the ore cart of the mine).
 
-Against Lone Hand 2.7.2 itself, the game of record in its own folder, the nine worlds count as follows (both read on
+Against Lone Hand 2.7.3 itself, the game of record in its own folder, the nine worlds count as follows (both read on
 5 December 2026 at 1280 × 720, high graphics, 30 enemies on a medium map, from the place where the chapter starts):
 
 | | Dry Gulch | Kagemori | Uri | Ithaca | Jarnvik | Sainte-Aubine | Stalnogorsk | Che La | Tenochtitlan |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Draw calls a frame, Lone Hand | 857 | 581 | 882 | 836 | 730 | 597 | 907 | 640 | 698 |
-| Draw calls a frame, Blender version | 409 | 293 | 428 | 390 | 326 | 318 | 397 | 325 | 325 |
-| Triangles a frame (millions), Lone Hand | 0.96 | 0.66 | 2.01 | 1.00 | 1.09 | 0.93 | 0.38 | 0.97 | 2.14 |
-| Triangles a frame (millions), Blender version | 2.48 | 2.24 | 3.76 | 2.79 | 2.28 | 2.75 | 1.78 | 2.16 | 4.72 |
+| Draw calls a frame, Lone Hand | 824 | 612 | 863 | 845 | 726 | 599 | 932 | 642 | 669 |
+| Draw calls a frame, Blender version | 409 | 290 | 432 | 401 | 303 | 311 | 437 | 326 | 332 |
+| Triangles a frame (millions), Lone Hand | 0.96 | 0.67 | 2.01 | 1.00 | 1.08 | 0.93 | 0.38 | 0.98 | 2.13 |
+| Triangles a frame (millions), Blender version | 2.48 | 2.23 | 3.76 | 2.88 | 2.34 | 3.17 | 1.86 | 2.23 | 4.70 |
 | Instances, Lone Hand | 8,000 | 15,000 | 52,900 | 18,300 | 2,200 | 22,900 | 143 | 20,800 | 9,200 |
-| Instances, Blender version | 8,100 | 15,800 | 53,200 | 18,300 | 2,200 | 22,900 | 143 | 20,800 | 9,200 |
-| Colliders, Lone Hand | 1,475 | 1,964 | 1,140 | 1,138 | 1,428 | 1,017 | 1,166 | 964 | 1,680 |
-| Colliders, Blender version | 1,425 | 1,964 | 1,140 | 1,138 | 1,428 | 1,017 | 1,166 | 964 | 1,680 |
+| Instances, Blender version | 8,100 | 15,800 | 53,200 | 18,300 | 2,200 | 23,800 | 143 | 20,800 | 9,200 |
+| Colliders, Lone Hand | 1,475 | 1,964 | 1,140 | 1,137 | 1,428 | 1,017 | 1,166 | 964 | 1,680 |
+| Colliders, Blender version | 1,425 | 1,964 | 1,140 | 1,137 | 1,428 | 1,017 | 1,166 | 964 | 1,680 |
 
 Two to four times the triangles, half the draw calls: a figure from Blender is one body where the game's own is five or six
 separate blocks, each drawn once for the picture and once for the shadows. The colliders, the route grid (50,800 to 153,700
 cells), the 62 ladders and the 160 people who take no part are the same in both, except in Dry Gulch, where this version has
-no mission: 50 colliders and two bystanders fewer. The frame rates above were read with the laptop left alone; when these
-counts were taken it was in use, and the same readings came out unsteady and far lower for both versions alike, so no second
-set of frame rates is given.
+no mission: 50 colliders and two bystanders fewer. Sainte-Aubine has 900 instances more
+here: the growth down the flanks of its hedgerows.
 
-The pictures at the top of this page were taken in version 2.7.2 Blender, in a Chrome without a window and without sound.
+The pictures at the top of this page were taken in version 2.7.3 Blender, in a Chrome without a window and without sound.
 
 | Model file | Contents | Size in the page |
 | --- | --- | --- |
-| `people.lhm` | 123 parts, 38 022 vertices, 56 024 triangles | 418 KB |
-| `west.lhm` | 12 houses, the train, the headframe, the ore cart, the windmill's wheel: 164 344 vertices, 186 656 triangles | 1 682 KB |
+| `people.lhm` | 123 parts, 38 022 vertices, 56 024 triangles | 417 KB |
+| `west.lhm` | 12 houses, the train, the headframe, the ore cart, the windmill's wheel: 164 344 vertices, 186 656 triangles | 1 681 KB |
 | `japan.lhm` | 6 houses and the castle, 67 732 vertices, 78 138 triangles | 693 KB |
 | `swiss.lhm` | 2 chalets, a barn and the keep, 34 788 vertices, 39 318 triangles | 351 KB |
-| `west-scenery.lhm` | 1 686 shapes, 122 594 vertices, 102 232 triangles | 820 KB |
-| `japan-scenery.lhm` | 726 shapes, 83 242 vertices, 83 472 triangles | 752 KB |
-| `swiss-scenery.lhm` | 1 055 shapes, 75 437 vertices, 65 774 triangles | 622 KB |
-| `greece-scenery.lhm` | 1 353 shapes, 103 208 vertices, 101 448 triangles | 801 KB |
-| `north-scenery.lhm` | 1 813 shapes, 127 675 vertices, 103 496 triangles | 900 KB |
-| `war-scenery.lhm` | 1 594 shapes, 211 444 vertices, 258 642 triangles | 1 769 KB |
-| `russia-scenery.lhm` | 2 378 shapes, 204 443 vertices, 234 132 triangles | 1 518 KB |
-| `tibet-scenery.lhm` | 1 146 shapes, 98 866 vertices, 98 990 triangles | 801 KB |
-| `aztec-scenery.lhm` | 1 049 shapes, 149 827 vertices, 187 960 triangles | 1 269 KB |
-| `arms.lhm` | the hand, the forearm, the weapons of nine chapters in the hand and as the figures carry them: 34 773 vertices, 39 104 triangles | 306 KB |
-| `nature.lhm` | 9 rocks, 2 bushes, saguaro, fir, 3 broadleaf trees, cypress, poplar, birch, palm, undergrowth, 9 animals: 17 179 vertices, 24 915 triangles | 216 KB |
-| `far.lhm` | 3 mesas and the one with the tunnel, 3 hills, the great mountain, a bamboo culm, grass, reeds, a fern, a flower: 13 411 vertices, 15 745 triangles | 147 KB |
+| `greece.lhm` | the temple of Athena, 69 874 vertices, 48 662 triangles | 476 KB |
+| `north.lhm` | the hall of the jarl, 58 354 vertices, 46 755 triangles | 521 KB |
+| `war.lhm` | the church of Sainte-Aubine, 52 089 vertices, 37 138 triangles | 437 KB |
+| `russia.lhm` | the church of St Nicholas, 59 543 vertices, 44 458 triangles | 425 KB |
+| `tibet.lhm` | the monastery of Che La and its kitchen, 73 377 vertices, 58 830 triangles | 502 KB |
+| `aztec.lhm` | the Great Temple, 33 911 vertices, 28 416 triangles | 281 KB |
+| `west-scenery.lhm` | 1 686 shapes, 122 594 vertices, 102 232 triangles | 819 KB |
+| `japan-scenery.lhm` | 726 shapes, 83 242 vertices, 83 472 triangles | 751 KB |
+| `swiss-scenery.lhm` | 1 055 shapes, 75 437 vertices, 65 774 triangles | 621 KB |
+| `greece-scenery.lhm` | 1 208 shapes, 90 991 vertices, 87 346 triangles | 715 KB |
+| `north-scenery.lhm` | 1 753 shapes, 115 557 vertices, 92 206 triangles | 810 KB |
+| `war-scenery.lhm` | 1 552 shapes, 207 354 vertices, 254 406 triangles | 1 732 KB |
+| `russia-scenery.lhm` | 2 262 shapes, 196 987 vertices, 226 808 triangles | 1 462 KB |
+| `tibet-scenery.lhm` | 997 shapes, 78 718 vertices, 77 022 triangles | 643 KB |
+| `aztec-scenery.lhm` | 963 shapes, 118 318 vertices, 139 712 triangles | 995 KB |
+| `arms.lhm` | the hand, the forearm, the weapons of nine chapters in the hand and as the figures carry them: 34 773 vertices, 39 104 triangles | 305 KB |
+| `beasts.lhm` | the animals that fight (horse, cow, yak, goat, pig, the guard dog) and the horseman's horse, each as body, forelegs and hind legs: 8 325 vertices, 11 410 triangles | 83 KB |
+| `nature.lhm` | 9 rocks, 2 bushes, saguaro, fir, 3 broadleaf trees, cypress, poplar, birch, palm, undergrowth, hedgerow, vine, the far tree, 9 animals: 17 608 vertices, 25 383 triangles | 220 KB |
+| `far.lhm` | 3 mesas and the one with the tunnel, 3 hills, the great mountain, a bamboo culm, grass, reeds, a fern, a flower: 13 411 vertices, 15 745 triangles | 146 KB |
 
-The game is still one file, `index.html`: 19.6 MB instead of 2.2 MB (13.4 MB instead of 0.9 MB when a web server
-compresses it). Reading the models takes under a second when the game starts. Behind it stand about 16,300 lines of JavaScript
-in 35 files (Lone Hand: 15,700 in 33), 4,900 lines of Python in the 16 scripts that Blender runs, and the 16 model files, 13.1 MB
+The game is still one file, `index.html`: 22.3 MB instead of 2.2 MB (15.3 MB instead of 0.9 MB when a web server
+compresses it). Reading the models takes half a second to a second when a chapter starts; the page itself takes two to six
+seconds longer to load than Lone Hand's. Behind it stand about 16,400 lines of JavaScript
+in 35 files (Lone Hand: 15,700 in 33), 8,900 lines of Python in the 24 scripts that Blender runs, and the 23 model files, 15.1 MB
 together.
 
 ## Run it
@@ -254,7 +272,7 @@ How to play: see [Lone Hand's README](../Claude/README.md).
   its window: `people.py` and `people2.py` (the library of parts), `town.py` (Main Street, from the options of the game's `bld()`,
   kept in `west.json`), `village.py` (the Japanese houses, the chalets, the barn), `extras.py` (the train, the headframe,
   the ore cart), `landmark.py` (the castle, the keep, the windmill's wheel), `arms.py` and `arms2.py` (hands and weapons), `nature.py` and `nature2.py`
-  (plants, rocks, animals), `far.py` (mesas, hills, the great mountain; bamboo, grass, reeds, ferns), `refine.py` (the rework of everything else, from `dump/<chapter>.json`), `dress.py` (the
+  (plants, rocks, animals), `nature3.py` (hedgerow, vine, the far tree), `beasts.py` (the animals that fight, in three pieces each), `far.py` (mesas, hills, the great mountain; bamboo, grass, reeds, ferns), `monument_greece.py`, `monument_north.py`, `monument_war.py`, `monument_russia.py`, `monument_tibet.py` and `monument_aztec.py` (the monument of each later chapter), `refine.py` (the rework of everything else, from `dump/<chapter>.json`), `dress.py` (the
   landmarks' walls and roofs), `lib.py` (lofts, lathes, the mesh), `pack.py` (shading and the model file). Blender bevels the woodwork and weights the normals; the scripts bake ambient occlusion into the
   vertices with Blender's ray casting.
 - **The model file** (`.lhm`, see `pack.py`): positions as 16-bit numbers, normals and colours as bytes, deflated;

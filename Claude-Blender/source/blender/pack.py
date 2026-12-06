@@ -69,8 +69,10 @@ def _write(path, head, arrays):
     h = json.dumps(head, separators=(',', ':')).encode('utf-8')
     raw = struct.pack('<I', len(h)) + h + blob
     z = zlib.compress(raw, 9)
-    with open(path, 'wb') as f:
+    tmp = path + '.tmp'                                   # written beside the file and moved into place: a build of the game that runs meanwhile never reads half a model
+    with open(tmp, 'wb') as f:
         f.write(z)
+    os.replace(tmp, path)
     return len(raw), len(z)
 
 

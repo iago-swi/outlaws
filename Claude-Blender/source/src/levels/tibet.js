@@ -1,6 +1,7 @@
 // Chapter VIII - the road south of Lhasa, March 1959.
 import * as THREE from 'three';
-import { Heightfield, prismGeo, rockGeo } from '../build.js';
+import { Heightfield, prismGeo, rockGeo, Builder } from '../build.js';
+import { BL, blendPlace } from '../blend.js';
 import { makeAmbient, windify } from '../gfx.js';
 import { signTexture } from '../tex.js';
 import { instanced, room, steps, crate, tuftGeo, horseGeo, gBox, gCyl, gCone, gSph, gCap, xf, merge, stand, den, beast, ladder, boulder, shelf, barrel, rubble, table, bench, bed, chest, pots, sacks, rug, hearth, woodpile, haystack, deck, person, idle, animal, beastGeo, bushGeo } from '../props.js';
@@ -408,27 +409,28 @@ function build({ game, gfx, world, B, M, root, rand, shared }) {
   }
   {
     const x = 0, z = -84, Y = HILL.top + 0.05, F = Y + 0.06, WINS = [['s', -9.5], ['s', 9.5], ['e', -2], ['e', 4.6], ['w', 0], ['w', 4.6]];
-    room(B, M, x, Y, z, { w: 26, d: 18, h: 7, t: 0.7, mat: M.plaster, c: WHITE, base: 1.6, doors: [{ side: 's', at: 0, w: 3.4, h: 3.4 }, { side: 'e', at: 1.6, w: 1.8, h: 2.4 }, { side: 'n', at: 8, w: 1.8, h: 2.4 }],
+    const G = BL.live && blendPlace('tibet', 'hall', x, Y, z, 0) ? Builder.ghost(world) : B;          // Blender version: the hall is one model on the same plan (blender/monument_tibet.py); the shapes given to G then only make its colliders
+    room(G, M, x, Y, z, { w: 26, d: 18, h: 7, t: 0.7, mat: M.plaster, c: WHITE, base: 1.6, doors: [{ side: 's', at: 0, w: 3.4, h: 3.4 }, { side: 'e', at: 1.6, w: 1.8, h: 2.4 }, { side: 'n', at: 8, w: 1.8, h: 2.4 }],
       wins: WINS.map(([side, a]) => ({ side, at: a, w: 1.6, y: 4.5, h: 1.2 })), floor: { mat: M.woodH, c: 0x6a3a22 }, ceil: { mat: M.woodH, c: MAROON } });
     for (const [side, a] of WINS) {                                                                           // the windows of the gallery: black frames, a yellow valance
       const ns = side === 's', wx = ns ? x + a : x + (side === 'e' ? 13.04 : -13.04), wz = ns ? z + 9.04 : z + a;
-      for (const [yy, hh, c] of [[4.4, 0.1, 0x15120f], [5.7, 0.14, 0x15120f], [5.84, 0.2, 0xe0a82a]]) B.box(c === 0xe0a82a ? M.cloth : M.flat, ns ? 2.0 : 0.1, hh, ns ? 0.1 : 2.0, wx, Y + yy, wz, { c });
+      for (const [yy, hh, c] of [[4.4, 0.1, 0x15120f], [5.7, 0.14, 0x15120f], [5.84, 0.2, 0xe0a82a]]) G.box(c === 0xe0a82a ? M.cloth : M.flat, ns ? 2.0 : 0.1, hh, ns ? 0.1 : 2.0, wx, Y + yy, wz, { c });
     }
-    B.box(M.plaster, 26.3, 2.2, 18.3, x, Y + 7.2, z, { c: MAROON, solid: true }); B.box(M.flat, 26.6, 0.2, 18.6, x, Y + 9.4, z, { c: 0x2a2018 });
-    for (let i = 0; i < 12; i++) B.cyl(M.flat, 0.22, 0.22, 0.06, x - 11 + i * 2, Y + 8.3, z + 9.18, { rx: PI / 2, c: WHITE, seg: 10 });
-    B.geo(M.metal, new THREE.ConeGeometry(6.4, 2.8, 4), [x, Y + 11.0, z], [0, PI / 4, 0], [1.25, 1, 0.9], GOLD); B.box(M.plaster, 9, 0.9, 6.4, x, Y + 9.5, z, { c: MAROON });
-    B.cyl(M.metal, 0.3, 0.4, 1.4, x, Y + 12.2, z, { c: GOLD, seg: 10 }); B.geo(M.metal, new THREE.SphereGeometry(0.34, 8, 6), [x, Y + 13.8, z], [0, 0, 0], 1, GOLD);
-    for (const s of [-1, 1]) { B.cyl(M.metal, 0.26, 0.3, 1.6, x + s * 12.4, Y + 9.6, z + 8.4, { c: GOLD, seg: 9 }); B.geo(M.metal, new THREE.ConeGeometry(0.28, 0.6, 9), [x + s * 12.4, Y + 11.5, z + 8.4], [0, 0, 0], 1, GOLD); }
-    B.geo(M.metal, new THREE.TorusGeometry(0.62, 0.09, 6, 16), [x, Y + 10.4, z + 9.3], [0, 0, 0], 1, GOLD); for (let k = 0; k < 4; k++) B.box(M.metal, 0.05, 1.2, 0.05, x, Y + 9.8, z + 9.3, { rz: k * PI / 4, c: GOLD });
-    for (const s of [-1, 1]) B.box(M.metal, 0.3, 0.5, 0.7, x + s * 1.5, Y + 9.6, z + 9.3, { ry: s * 0.2, c: GOLD });                     // the two deer beside the wheel
+    G.box(M.plaster, 26.3, 2.2, 18.3, x, Y + 7.2, z, { c: MAROON, solid: true }); G.box(M.flat, 26.6, 0.2, 18.6, x, Y + 9.4, z, { c: 0x2a2018 });
+    for (let i = 0; i < 12; i++) G.cyl(M.flat, 0.22, 0.22, 0.06, x - 11 + i * 2, Y + 8.3, z + 9.18, { rx: PI / 2, c: WHITE, seg: 10 });
+    G.geo(M.metal, new THREE.ConeGeometry(6.4, 2.8, 4), [x, Y + 11.0, z], [0, PI / 4, 0], [1.25, 1, 0.9], GOLD); G.box(M.plaster, 9, 0.9, 6.4, x, Y + 9.5, z, { c: MAROON });
+    G.cyl(M.metal, 0.3, 0.4, 1.4, x, Y + 12.2, z, { c: GOLD, seg: 10 }); G.geo(M.metal, new THREE.SphereGeometry(0.34, 8, 6), [x, Y + 13.8, z], [0, 0, 0], 1, GOLD);
+    for (const s of [-1, 1]) { G.cyl(M.metal, 0.26, 0.3, 1.6, x + s * 12.4, Y + 9.6, z + 8.4, { c: GOLD, seg: 9 }); G.geo(M.metal, new THREE.ConeGeometry(0.28, 0.6, 9), [x + s * 12.4, Y + 11.5, z + 8.4], [0, 0, 0], 1, GOLD); }
+    G.geo(M.metal, new THREE.TorusGeometry(0.62, 0.09, 6, 16), [x, Y + 10.4, z + 9.3], [0, 0, 0], 1, GOLD); for (let k = 0; k < 4; k++) G.box(M.metal, 0.05, 1.2, 0.05, x, Y + 9.8, z + 9.3, { rz: k * PI / 4, c: GOLD });
+    for (const s of [-1, 1]) G.box(M.metal, 0.3, 0.5, 0.7, x + s * 1.5, Y + 9.6, z + 9.3, { ry: s * 0.2, c: GOLD });                     // the two deer beside the wheel
     // porch
-    B.box(M.woodH, 14, 0.3, 3.2, x, Y + 4.6, z + 10.4, { c: MAROON }); B.box(M.cloth, 14, 0.5, 0.05, x, Y + 4.1, z + 11.95, { c: 0xe0a82a });
-    for (const px of [-6, -2.4, 2.4, 6]) { B.cyl(M.flat, 0.28, 0.32, 4.6, x + px, Y, z + 11.4, { c: 0xa01c1c, seg: 10 }); B.box(M.flat, 0.9, 0.3, 0.9, x + px, Y + 4.3, z + 11.4, { c: 0x2a5ac8 }); world.addCyl(x + px, z + 11.4, 0.34, Y - 1, Y + 4.6); }
-    for (const s of [-1, 1]) { B.box(M.cloth, 0.6, 3.4, 0.05, x + s * 2.0, Y, z + 9.06, { c: 0x15120f }); B.box(M.woodH, 5.4, 0.12, 0.5, x + s * 10, Y + 1.5, z + 9.4, { c: MAROON }); B.box(M.woodH, 5.4, 0.12, 0.5, x + s * 10, Y + 0.6, z + 9.4, { c: MAROON });
+    G.box(M.woodH, 14, 0.3, 3.2, x, Y + 4.6, z + 10.4, { c: MAROON }); G.box(M.cloth, 14, 0.5, 0.05, x, Y + 4.1, z + 11.95, { c: 0xe0a82a });
+    for (const px of [-6, -2.4, 2.4, 6]) { G.cyl(M.flat, 0.28, 0.32, 4.6, x + px, Y, z + 11.4, { c: 0xa01c1c, seg: 10 }); G.box(M.flat, 0.9, 0.3, 0.9, x + px, Y + 4.3, z + 11.4, { c: 0x2a5ac8 }); world.addCyl(x + px, z + 11.4, 0.34, Y - 1, Y + 4.6); }
+    for (const s of [-1, 1]) { G.box(M.cloth, 0.6, 3.4, 0.05, x + s * 2.0, Y, z + 9.06, { c: 0x15120f }); B.box(M.woodH, 5.4, 0.12, 0.5, x + s * 10, Y + 1.5, z + 9.4, { c: MAROON }); B.box(M.woodH, 5.4, 0.12, 0.5, x + s * 10, Y + 0.6, z + 9.4, { c: MAROON });
       for (let k = 0; k < 6; k++) B.cyl(M.metal, 0.26, 0.26, 0.74, x + s * (7.8 + k * 0.88), Y + 0.72, z + 9.4, { c: k % 2 ? GOLD : 0xb8862a, seg: 10 });               // prayer wheels
       world.addBox(x + s * 10, z + 9.4, 5.4, 0.6, 0, Y, Y + 1.6); }
     // inside: pillars, cushions, the great image, butter lamps
-    for (const px of [-4.6, 4.6]) for (const pz of [5.2, 1.6, -2, -5.6]) { B.cyl(M.flat, 0.3, 0.34, 7, x + px, F, z + pz, { c: 0xa01c1c, seg: 10 }); B.box(M.flat, 1.0, 0.3, 1.0, x + px, F + 6.6, z + pz, { c: 0x2a5ac8 }); B.box(M.cloth, 0.5, 2.6, 0.5, x + px, F + 3.6, z + pz, { c: FLAGS[(pz + 6) % 5 | 0] }); world.addCyl(x + px, z + pz, 0.36, F - 0.2, F + 7); }
+    for (const px of [-4.6, 4.6]) for (const pz of [5.2, 1.6, -2, -5.6]) { G.cyl(M.flat, 0.3, 0.34, 7, x + px, F, z + pz, { c: 0xa01c1c, seg: 10 }); G.box(M.flat, 1.0, 0.3, 1.0, x + px, F + 6.6, z + pz, { c: 0x2a5ac8 }); G.box(M.cloth, 0.5, 2.6, 0.5, x + px, F + 3.6, z + pz, { c: FLAGS[(pz + 6) % 5 | 0] }); world.addCyl(x + px, z + pz, 0.36, F - 0.2, F + 7); }
     for (const px of [-2.3, 2.3, -7.4, 7.4]) B.box(M.cloth, 1.1, 0.24, 9.4, x + px, F, z - 0.2, { c: px * px > 20 ? 0x8a2a2a : MAROON });
     B.box(M.woodH, 5.6, 1.3, 4.0, x, F, z - 6.3, { c: 0xa01c1c, solid: true }); B.box(M.metal, 5.8, 0.14, 4.2, x, F + 1.3, z - 6.3, { c: GOLD });
     buddha(x, F + 1.44, z - 6.35, 0, 1.5);                                                                    // the great image
@@ -436,19 +438,19 @@ function build({ game, gfx, world, B, M, root, rand, shared }) {
     for (let k = 0; k < 9; k++) { B.cyl(M.metal, 0.07, 0.04, 0.12, x - 1.8 + k * 0.45, F + 0.85, z - 3.3, { c: GOLD, seg: 7 }); B.geo(M.glow, new THREE.SphereGeometry(0.04, 5, 4), [x - 1.8 + k * 0.45, F + 1.05, z - 3.3], [0, 0, 0], [1, 1.8, 1], 0xffb040); }
     for (const s of [-1, 1]) for (let k = s < 0 ? 1 : 0; k < 3; k++) { B.box(M.cloth, 0.06, 2.6, 1.7, x + s * 12.2, F + 0.75, z - 5 + k * 4.4, { c: [0x2a5ac8, 0xc82a22, 0x2a9a4a][k] }); B.box(M.cloth, 0.08, 1.6, 1.0, x + s * 12.16, F + 1.25, z - 5 + k * 4.4, { c: GOLD }); }
     lamp(x, F + 3.2, z - 3.6, 60, 22, 0xffb060);
-    steps(B, M, x, z + 9, 0, F, 2, { w: 14, rise: 0.06, run: 0.4, c: 0xd8d0c0 });
+    steps(G, M, x, z + 9, 0, F, 2, { w: 14, rise: 0.06, run: 0.4, c: 0xd8d0c0 });
     { // a wooden gallery round three sides of the hall, with a stair up to it along the west wall
       const GH = F + 3.6, OAK = 0x9a5a34, RED = 0xa01c1c, BOOKS = [0xe0a82a, 0xd86a2a, 0xb83a2a, 0xe8c020];
-      for (const [gx, gz, gw, gd] of [[-11.1, 3.15, 2.4, 10.3], [11.1, 2.15, 2.4, 12.3], [0, 7.1, 19.8, 2.4]]) B.box(M.woodH, gw, 0.16, gd, x + gx, GH - 0.16, z + gz, { c: OAK, solid: true });
+      for (const [gx, gz, gw, gd] of [[-11.1, 3.15, 2.4, 10.3], [11.1, 2.15, 2.4, 12.3], [0, 7.1, 19.8, 2.4]]) G.box(M.woodH, gw, 0.16, gd, x + gx, GH - 0.16, z + gz, { c: OAK, solid: true });
       steps(B, M, x - 11.1, z - 2, PI, GH, 11, { w: 1.6, rise: 0.3, run: 0.42, mat: M.woodH, c: OAK });
       const rail = (ax, az, bx, bz) => {
         const L = Math.hypot(bx - ax, bz - az), ry = Math.atan2(-(bz - az), bx - ax), n = Math.round(L / 1.5);
-        for (const yy of [0.45, 0.93]) B.box(M.woodH, L, 0.07, 0.07, x + (ax + bx) / 2, GH + yy, z + (az + bz) / 2, { ry, c: RED });
-        for (let i = 0; i <= n; i++) B.box(M.wood, 0.08, 1.0, 0.08, x + ax + (bx - ax) * i / n, GH, z + az + (bz - az) * i / n, { c: RED });
+        for (const yy of [0.45, 0.93]) G.box(M.woodH, L, 0.07, 0.07, x + (ax + bx) / 2, GH + yy, z + (az + bz) / 2, { ry, c: RED });
+        for (let i = 0; i <= n; i++) G.box(M.wood, 0.08, 1.0, 0.08, x + ax + (bx - ax) * i / n, GH, z + az + (bz - az) * i / n, { c: RED });
         world.addBox(x + (ax + bx) / 2, z + (az + bz) / 2, L, 0.12, ry, GH, GH + 1.0);
       };
       rail(-9.9, -2, -9.9, 5.9); rail(-9.9, 5.9, 9.9, 5.9); rail(9.9, 5.9, 9.9, -4); rail(9.9, -4, 12.3, -4);
-      for (const [px, pz] of [[-9.9, 5.9], [-9.9, 1.9], [-9.9, -2], [9.9, 5.9], [9.9, 0.9], [9.9, -4], [-3.3, 5.9], [3.3, 5.9]]) { B.box(M.wood, 0.2, 3.44, 0.2, x + px, F, z + pz, { c: RED }); world.addCyl(x + px, z + pz, 0.13, F, GH - 0.16); }
+      for (const [px, pz] of [[-9.9, 5.9], [-9.9, 1.9], [-9.9, -2], [9.9, 5.9], [9.9, 0.9], [9.9, -4], [-3.3, 5.9], [3.3, 5.9]]) { G.box(M.wood, 0.2, 3.44, 0.2, x + px, F, z + pz, { c: RED }); world.addCyl(x + px, z + pz, 0.13, F, GH - 0.16); }
       // the long low tables of the monks with their scriptures, the shelves of books beside the image, the great drum, the long horns
       for (const px of [-3.35, 3.35, -6.35, 6.35]) { B.box(M.woodH, 0.5, 0.42, 8.6, x + px, F, z - 0.2, { c: RED, solid: true }); B.box(M.metal, 0.54, 0.03, 8.64, x + px, F + 0.34, z - 0.2, { c: GOLD });
         for (let k = 0; k < 7; k++) B.box(M.cloth, 0.14, 0.08, 0.46, x + px, F + 0.42, z - 3.9 + k * 1.24, { c: BOOKS[(k + (px > 0 ? 1 : 0)) % 2] }); }
@@ -475,8 +477,9 @@ function build({ game, gfx, world, B, M, root, rand, shared }) {
     }
     { // the monastery kitchen, open toward the hall: the great tea cauldron on its stove, churns, fuel, bowls on the table
       const kx = -20, kz = -86, R2 = PI / 2, P = frame(kx, kz, R2), yf = top(P, 7, 4.6, kx, kz), f = yf + 0.06;
-      room(B, M, kx, yf, kz, { w: 7, d: 4.6, h: 2.9, t: 0.4, ry: R2, mat: M.plaster, c: WHITE, base: 2.4, doors: [{ side: 's', at: 0, w: 5.6, h: 2.5 }], floor: { mat: M.ground, c: 0x7a6a56 }, ceil: { mat: M.woodH, c: 0x4a3626 } });
-      B.box(M.plaster, 7.3, 0.5, 4.9, kx, yf + 3.1, kz, { ry: R2, c: MAROON }); B.box(M.flat, 7.5, 0.16, 5.1, kx, yf + 3.6, kz, { ry: R2, c: 0x2a2018 });
+      const G = BL.live && blendPlace('tibet', 'kitchen', kx, yf, kz, R2) ? Builder.ghost(world) : B;      // Blender version: see the hall
+      room(G, M, kx, yf, kz, { w: 7, d: 4.6, h: 2.9, t: 0.4, ry: R2, mat: M.plaster, c: WHITE, base: 2.4, doors: [{ side: 's', at: 0, w: 5.6, h: 2.5 }], floor: { mat: M.ground, c: 0x7a6a56 }, ceil: { mat: M.woodH, c: 0x4a3626 } });
+      G.box(M.plaster, 7.3, 0.5, 4.9, kx, yf + 3.1, kz, { ry: R2, c: MAROON }); G.box(M.flat, 7.5, 0.16, 5.1, kx, yf + 3.6, kz, { ry: R2, c: 0x2a2018 });
       B.box(M.plaster, 2.2, 0.8, 1.2, ...at(P, -1.7, -1.25, f), { ry: R2, c: 0x8a7866, solid: true }); B.box(M.glow, 0.5, 0.3, 0.04, ...at(P, -1.7, -0.63, f + 0.12), { ry: R2, c: 0xff7a20 });
       B.cyl(M.metal, 0.66, 0.5, 0.5, ...at(P, -1.7, -1.25, f + 0.8), { c: 0x3a2a22, seg: 14 }); B.cyl(M.flat, 0.6, 0.6, 0.02, ...at(P, -1.7, -1.25, f + 1.27), { c: 0xb88a5a, seg: 14 }); B.cyl(M.wood, 0.025, 0.025, 1.2, ...at(P, -1.45, -1.2, f + 1.0), { rz: 0.45, c: 0x4a3626, seg: 5 });
       churn(...at(P, 0.15, -1.55, f)); churn(...at(P, 0.6, -1.45, f)); woodpile(B, M, ...at(P, 2.3, -1.45, f), R2, { w: 1.5, h: 1.0, d: 0.8, c: 0x4a3a2a });
