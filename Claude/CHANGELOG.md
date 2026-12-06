@@ -20,7 +20,7 @@ Versions 1.6.0 to 2.5.0 were made by raphfleury in
 [his own repository](https://github.com/raphfleury/Outlaws); they have no tag and no release
 here. Since 2.6.0 the game is developed in this repository again.
 
-## [2.7.3] - 2026-12-05
+## [2.7.3] - 2026-12-06
 
 Found by going through all nine chapters with a set of rules (nothing in a wall, nothing on a way a train or a tank takes,
 nothing growing through a stair) and looking at every place the rules pointed to.
