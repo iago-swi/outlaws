@@ -541,10 +541,16 @@ function build({ game, gfx, world, B, M, root, rand, shared }) {
   for (let i = 0; i < 4000 && olives.length < 60; i++) { const x = (R() - 0.5) * 190, z = -85 + R() * 195, h = world.height(x, z); if (h < 2.6 || h > 9 || built(x, z) || fbm(x * 0.04, z * 0.04, 2, 4) < 0.5) continue; const s = 0.8 + R() * 0.6; olives.push({ x, y: h - 0.15, z, ry: R() * 6.28, s }); world.addCyl(x, z, 0.35 * s, h - 2, h + 5); }
   for (let i = 0; i < 4000 && cypress.length < 46; i++) { const x = (R() - 0.5) * 180, z = -85 + R() * 190, h = world.height(x, z); if (h < 2.8 || h > 9 || built(x, z)) continue; const s = 0.8 + R() * 0.7; cypress.push({ x, y: h - 0.2, z, ry: R() * 6.28, s: [s, s * (1 + R() * 0.4), s] }); world.addCyl(x, z, 0.4 * s, h - 2, h + 8); }
   for (const o of grove) olives.push(o);
+  // Nothing grows out of the temple stair (40 steps, 9.6 m wide, from z = -9 to -33; the rule above keeps clear of the path by its middle only).
+  for (const L of [olives, cypress]) for (const it of L) if (it.s && Math.abs(it.x) < 5.6 && it.z < -7.5 && it.z > -34.5) { it.s = 0; world.cyls = world.cyls.filter((q) => Math.hypot(q.x - it.x, q.z - it.z) > 0.01); }
   root.add(instanced(blobTreeGeo({ leaf: [0x8f9f6a, 0xa8b47e, 0x7c8c5a], trunk: 0x5a4a3a, h: 3.4, spread: 2.5, blobs: 9, seed: 5 }), M.rock, olives));
   root.add(instanced(merge([gCyl(0.14, 0.2, 1.4, 0x4a3a2c, [0, 0.7, 0], [0, 0, 0], 1, 6), gCone(0.95, 8.6, 0x2f4d30, [0, 5.4, 0], [0, 0, 0], 1, 8), gCone(0.7, 4, 0x3a5a38, [0, 4.2, 0], [0, 1, 0], 1, 7)]), windify(M.rock.clone(), shared, 0.12, 9, 1.0), cypress));
   for (let i = 0; i < 300; i++) { const a = R() * 6.283, d = 80 + R() * 26, x = Math.cos(a) * d, z = Math.sin(a) * d * 1.25, h = world.height(x, z); if (h < -2.5 || h > 3) continue; const s = 0.4 + R() * R() * 2.6; rocks.push({ x, y: h + s * 0.2, z, ry: R() * 6, s: [s, s * 0.8, s], c: R.pick([0xd8cfb8, 0xc8bea6, 0xb8ae98]) }); if (s > 1 && h > -0.5) world.addCyl(x, z, s * 0.8, h - 2, h + s * 0.7); }
   for (const [ix, iz, r] of ISLETS) for (let k = 0; k < 6; k++) { const a = R() * 6.28, x = ix + Math.cos(a) * r * 0.9, z = iz + Math.sin(a) * r * 0.9, s = 2 + R() * 5; rocks.push({ x, y: world.height(x, z) + s * 0.3, z, ry: R() * 6, s: [s, s * 1.3, s], c: 0xc8bea6 }); }
+  // No rock lies in a ship drawn up on the beach: one whose edge reaches a hull is taken away.
+  for (const [sx, sz, sry, len] of [[-3, 109.5, 0.25, 13], [shore(8) - 2, 8, -1.3, 17], [shore(24) - 2, 24, -1.75, 17]]) { const cs = Math.cos(sry), sn = Math.sin(sry);
+    for (const it of rocks) { const r = Array.isArray(it.s) ? Math.max(it.s[0], it.s[2]) : it.s; if (!r) continue; const dx = it.x - sx, dz = it.z - sz, along = Math.abs(dx * sn + dz * cs), across = Math.abs(dx * cs - dz * sn);   // the bow points along local +z
+      if (along < len / 2 + r && across < 2 + r) { it.s = 0; world.cyls = world.cyls.filter((q) => Math.hypot(q.x - it.x, q.z - it.z) > 0.01); } } }
   root.add(instanced(rockGeo(6, 1), M.rock, rocks, { solid: true }));
   for (let i = 0; i < 60000 && tufts.length < 16000; i++) {
     const x = (R() - 0.5) * 200, z = -88 + R() * 200, h = world.height(x, z);
