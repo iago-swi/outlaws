@@ -7,6 +7,60 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 holds the whole game it carries the number of the Lone Hand version it plays like, shown as `v2.7.2 Blender` on the title
 screen (see `VERSIONING.md`). That is why 2.7.2 follows 0.5.1 here: there are no versions in between.
 
+## [2.7.3] - 2026-12-06
+
+The monuments of chapters IV to IX, each designed anew; the animals that fight; and the faults found by going through all nine
+chapters by rule, as in Lone Hand 2.7.3.
+
+### Added
+
+- **Ithaca: the temple of Athena is a Doric temple.** Thirty fluted columns with their capitals stand where the game's
+  columns stood; above them an architrave, a frieze of dark blue triglyphs and metopes with shields, a cornice; in both
+  pediments Athena between warriors on a blue ground, gilded palmettes on the corners; a roof of marble tiles with antefixes
+  along the eaves; a coffered ceiling over the colonnade and in the cella, whose bronze doors stand open.
+- **Jarnvik: the jarl's hall is a great hall of the Viking age.** Walls of upright staves on a sill of field stones,
+  raking posts under the eaves, a roof of shingles in rows under deep snow, a ridge that sweeps up to crossed gable boards
+  carved as dragon heads, two smoke louvres, a gabled porch over a portal carved with plaited bands, round shields along
+  the walls; inside, the rows of roof posts, tie beams and rafters, open to the ridge.
+- **Sainte-Aubine: the church is the ruin of a Norman church.** Coursed limestone with dressed corners, flat buttresses,
+  small round-headed windows with dark glass, a side door under two orders of arches on small columns, one lancet left
+  standing in the east end, walls that break off in teeth where the shells went through, and the broken belfry from which
+  the parachute hangs.
+- **Stalnogorsk: St Nicholas is a Moscow parish church.** Rounded gables under the roof, windows in carved surrounds, five
+  drums with true onion domes (the middle one gilded, the others blue with gold stars), an apse, a bell tower with an open
+  belfry and a tented roof, hoods over both doors, snow on roofs and ledges; inside, vaults over the nave, the refectory and
+  the passage under the tower.
+- **Che La: the monastery is a Tibetan assembly hall.** Whitewashed walls that lean in, the dark red frieze with its gilt
+  discs and rows of white beam ends, windows in black surrounds under small canopies, a portico on four red columns with
+  painted capitals, great red doors with brass bosses, the wheel of the Dharma between two deer over the entrance, victory
+  banners on the corners, a gilded roof over the sanctuary; inside, eight pillars hung with silk and the gallery on three
+  sides. Its kitchen is rebuilt with it.
+- **Tenochtitlan: the Great Temple is the Templo Mayor.** Four sloping stages, each under an upright band painted red or
+  blue, the stair between the stepped ends of the stages, two feathered serpents' heads at its foot, and on the platform
+  the two shrines: the rain god's in blue and white stripes under a crest of clouds, the war god's in red with two rows of
+  skulls under a stepped crest, each a room with its god's sign on the back wall.
+- **The animals that fight are modelled.** A horse, a cow, a yak, a goat or a pig that turns on you, the guard dog (black
+  and tan, ears pricked), and the horse of the Spanish horseman, with its saddle on a red cloth, its girth, breast strap,
+  bridle and reins. They run, strike and fall as before.
+- **The last plants that were plain balls.** The hedgerows of Normandy are hawthorn and hazel grown wild, with long shoots
+  and growth down both flanks; the vines of Ithaca have a stem, an arm along the wire and bunches of leaf; the trees of the
+  far shores of the lake of Mexico have rounded, shaded crowns.
+
+### Fixed
+
+- **Ithaca: no tree grows out of the temple stair**, and **no rock lies in a ship** drawn up on the beach (as in Lone Hand 2.7.3).
+- **Stalnogorsk: the church of St Nicholas no longer stands on the park** (as in Lone Hand 2.7.3): a birch grew through
+  its refectory, a park bench stood in its nave, and its apse stood in the frozen pond, on the man who fishes there. The
+  pond and the fisherman now lie between the church and the bandstand.
+
+### Changed
+
+- You walk, climb and take cover exactly where you did: every monument stands on the game's own plan, and the game's own
+  colliders are still what stops you. Some small ornaments that could be shot off (the white discs of the Great Temple and
+  of the monastery) are now part of the building and stay on it.
+- The windows of St Nicholas have glass: a shot no longer passes through them.
+- The walls of the jarl's hall can no longer be broken (as with the modelled houses of chapters I to III).
+
 ## [2.7.2] - 2026-12-05
 
 The whole game: all nine chapters now come from Blender, and the Blender version takes the number of Lone Hand, 2.7.2.
@@ -185,6 +239,7 @@ The first trial: Lone Hand 2.7.0 with the people and the houses of three chapter
 - The walls of the Blender houses cannot be shot through or broken.
 - The game file is 5.4 MB (Lone Hand 2.7.0: 2.2 MB).
 
+[2.7.3]: https://github.com/iago-swi/outlaws/releases/tag/lone-hand-blender-v2.7.3
 [2.7.2]: https://github.com/iago-swi/outlaws/releases/tag/lone-hand-blender-v2.7.2
 [0.5.1]: https://github.com/iago-swi/outlaws/releases/tag/lone-hand-blender-v0.5.1
 [0.5.0]: https://github.com/iago-swi/outlaws/releases/tag/lone-hand-blender-v0.5.0

@@ -1,6 +1,7 @@
 // Chapter V - a Norwegian fjord in winter, under the northern lights.
 import * as THREE from 'three';
-import { Heightfield, prismGeo, rockGeo } from '../build.js';
+import { Builder, Heightfield, prismGeo, rockGeo } from '../build.js';
+import { BL, blendPlace } from '../blend.js';
 import { makeAmbient, makeWater, windify } from '../gfx.js';
 import { instanced, room, steps, pineGeo, drakkar, crate, brazier, barrel, gBox, gCyl, gCone, gSph, xf, merge, stand, den, table, bench, bed, chest, pots, sacks, rug, hearth, woodpile, deck, boulder, ladder, rod, beast, horseGeo, person, idle, animal, beastGeo } from '../props.js';
 import { fbm, ridged, smooth } from '../util.js';
@@ -81,13 +82,14 @@ function build({ game, gfx, world, B, M, root, rand, shared }) {
    */
   const longhouse = (x, z, ry, l = 15, w = 6.2, o = {}) => {
     const d = l, P = frame(x, z, ry), yf = Math.max(world.height(x, z), ...[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([a, b]) => world.height(...P(a * w / 2, b * d / 2)))) + 0.05, y = yf - 0.3, wall = o.wall ?? 2.1, rh = o.roof ?? 3.4, f = yf + 0.06;
+    const G = o.doors && BL.live && blendPlace('north', 'hall', x, yf, z, 0) ? Builder.ghost(world) : B;   // Blender version: the jarl's hall is one model on the same plan (blender/monument_north.py); its walls, roof, steps and shields then only make the colliders
     const doors = o.doors ?? [{ side: 'e', at: -l * 0.18, w: 1.7, h: 1.95, st: 6 }, ...(o.more || [])];
-    room(B, M, x, yf, z, { w, d: l, h: wall, t: 0.32, ry, mat: M.woodH, c: TIMBER, base: 2.6, doors, wins: (o.open || []).map(([side, k]) => ({ side, at: l * k, w: 0.8, y: 1.0, h: 0.72 })),
+    room(G, M, x, yf, z, { w, d: l, h: wall, t: 0.32, ry, mat: M.woodH, c: TIMBER, base: 2.6, doors, wins: (o.open || []).map(([side, k]) => ({ side, at: l * k, w: 0.8, y: 1.0, h: 0.72 })),
       floor: { mat: M.ground, c: 0x6a5a48 }, ceil: { mat: M.woodH, c: DARKT } });
     for (const q of doors) {                                             // steps down from each door, and the door itself, standing open
       if (!q.st) continue;
       const [ox, oz, turn] = { e: [1, 0, Math.PI / 2], w: [-1, 0, -Math.PI / 2], s: [0, 1, 0], n: [0, -1, Math.PI] }[q.side], lx = ox ? ox * w / 2 : q.at, lz = oz ? oz * l / 2 : q.at;
-      steps(B, M, ...P(lx, lz), ry + turn, f, q.st, { w: q.w + 0.3, c: 0x7a808a });
+      steps(G, M, ...P(lx, lz), ry + turn, f, q.st, { w: q.w + 0.3, c: 0x7a808a });
       const [dx, dz] = P(lx + ox * 0.6 - (oz ? q.w / 2 + 0.05 : 0), lz + oz * 0.6 - (ox ? q.w / 2 + 0.05 : 0)); B.box(M.woodH, ox ? 1.1 : 0.1, 1.9, ox ? 0.1 : 1.1, dx, yf, dz, { ry, c: 0x2a1c12 });
     }
     { const [hx, hz] = P(0, l * 0.1); B.box(M.stone, 0.9, 0.3, 2.6, hx, f, hz, { ry, c: 0x5a5f68, solid: true }); B.geo(M.glow, new THREE.ConeGeometry(0.28, 0.7, 6), [hx, f + 0.65, hz], [0, 0, 0], 1, 0xff7a20);
@@ -95,15 +97,15 @@ function build({ game, gfx, world, B, M, root, rand, shared }) {
       const [wx, wz] = P(-(w / 2 - 0.72), 0); B.box(M.woodH, 0.7, 0.42, l * 0.62, wx, f, wz, { ry, c: 0x5a4028, solid: true }); B.box(M.cloth, 0.66, 0.06, l * 0.3, wx, f + 0.42, wz, { ry, c: 0x8a7458 });
       if (o.east !== false) { const [ex, ez] = P(w / 2 - 0.72, l * 0.23); B.box(M.woodH, 0.7, 0.42, l * 0.36, ex, f, ez, { ry, c: 0x5a4028, solid: true }); }
       for (let i = 0; i < 3; i++) { const [sx, sz] = P(-(w / 2 - 0.36), -l * 0.3 + i * l * 0.3); B.geo(M.flat, new THREE.CylinderGeometry(0.36, 0.36, 0.05, 12), [sx, f + 1.35, sz], [0, ry, Math.PI / 2], 1, [0x8a1c1c, 0xc8a030, 0x1c4a7a][i]); } } }
-    B.geo(M.shingle, prismGeo(w + 1.6, rh, l + 1.2, 3), [x, y + wall + 0.3, z], [0, ry, 0], 1, SNOW);
+    G.geo(M.shingle, prismGeo(w + 1.6, rh, l + 1.2, 3), [x, y + wall + 0.3, z], [0, ry, 0], 1, SNOW);
     for (const e of [-1, 1]) {
-      const [gx, gz] = P(0, e * (l / 2 + 0.02)); B.geo(M.woodH, prismGeo(w, rh - 0.4, 0.3, 2), [gx, y + wall + 0.3, gz], [0, ry, 0], 1, DARKT);
-      for (const k of [-1, 1]) { const [cx, cz] = P(k * 0.55, e * (l / 2 + 0.55)); B.box(M.wood, 0.16, 2.6, 0.16, cx, y + wall + rh - 0.9, cz, { ry, rz: k * -0.5, c: DARKT }); }   // crossed gable boards
+      const [gx, gz] = P(0, e * (l / 2 + 0.02)); G.geo(M.woodH, prismGeo(w, rh - 0.4, 0.3, 2), [gx, y + wall + 0.3, gz], [0, ry, 0], 1, DARKT);
+      for (const k of [-1, 1]) { const [cx, cz] = P(k * 0.55, e * (l / 2 + 0.55)); G.box(M.wood, 0.16, 2.6, 0.16, cx, y + wall + rh - 0.9, cz, { ry, rz: k * -0.5, c: DARKT }); }   // crossed gable boards
     }
     if (!o.open) for (const zz of [0.12, 0.34]) { const [wx, wz] = P(w / 2 + 0.03, l * zz); B.geo(M.window, new THREE.BoxGeometry(0.07, 0.5, 0.7), [wx, y + 1.55, wz], [0, ry, 0]); }
-    for (let i = 0; i < 3; i++) { const [sx, sz] = P(w / 2 + 0.06, -l * 0.42 + i * 0.95); B.geo(M.flat, new THREE.CylinderGeometry(0.36, 0.36, 0.05, 12), [sx, y + 1.45, sz], [0, ry, Math.PI / 2], 1, R.pick([0x8a1c1c, 0x1c4a7a, 0xc8a030, 0x2a5a2a])); }
+    for (let i = 0; i < 3; i++) { const [sx, sz] = P(w / 2 + 0.06, -l * 0.42 + i * 0.95); G.geo(M.flat, new THREE.CylinderGeometry(0.36, 0.36, 0.05, 12), [sx, y + 1.45, sz], [0, ry, Math.PI / 2], 1, R.pick([0x8a1c1c, 0x1c4a7a, 0xc8a030, 0x2a5a2a])); }
     const [fx, fz] = P(0, l * 0.1); smokes.push([fx, y + wall + rh + 0.4, fz]);
-    return { P, y, f };
+    return { P, y, f, G };
   };
   // The people of Jarnvik take no part in the fight: they are kept in a list so that they breathe and look about.
   const people = [], extraFoes = [], extraPicks = [];
@@ -254,12 +256,12 @@ function build({ game, gfx, world, B, M, root, rand, shared }) {
   torch(0, world.height(0, 0) + 2.4, 0.6, 46, 18);
   // the jarl's great hall
   {
-    const x = 0, z = -56, h = longhouse(x, z, Math.PI / 2, 27, 9.5, { wall: 2.9, roof: 5.2, open: [['e', 0.12], ['e', 0.34]], doors: [{ side: 'w', at: 0, w: 3.2, h: 2.8 }, { side: 'e', at: 11.5, w: 1.6, h: 2.1, st: 6 }] }), y = h.y, f = h.f;   // a back door in the south wall, behind the benches
-    for (const e of [-1, 1]) { B.box(M.wood, 0.4, 5.5, 0.4, e * 2.2, y, z + 5.1, { c: DARKT }); B.box(M.flat, 0.3, 0.5, 0.8, e * 2.2, y + 5.5, z + 5.3, { rx: 0.4, c: 0xc9a030 }); }   // carved door posts
+    const x = 0, z = -56, h = longhouse(x, z, Math.PI / 2, 27, 9.5, { wall: 2.9, roof: 5.2, open: [['e', 0.12], ['e', 0.34]], doors: [{ side: 'w', at: 0, w: 3.2, h: 2.8 }, { side: 'e', at: 11.5, w: 1.6, h: 2.1, st: 6 }] }), y = h.y, f = h.f, G = h.G;   // a back door in the south wall, behind the benches
+    for (const e of [-1, 1]) { G.box(M.wood, 0.4, 5.5, 0.4, e * 2.2, y, z + 5.1, { c: DARKT }); G.box(M.flat, 0.3, 0.5, 0.8, e * 2.2, y + 5.5, z + 5.3, { rx: 0.4, c: 0xc9a030 }); }   // carved door posts
     for (const e of [-1, 1]) B.box(M.woodH, 0.14, 2.9, 1.5, x + e * 1.75, y + 0.3, z + 5.6, { c: 0x2a1c12 });                       // hall doors, open
-    B.box(M.woodH, 5.4, 0.4, 0.6, x, y + 3.4, z + 5.1, { c: DARKT });
+    G.box(M.woodH, 5.4, 0.4, 0.6, x, y + 3.4, z + 5.1, { c: DARKT });
     skull(x, y + 4.05, z + 5.5, 0, 1.9); for (const e of [-1, 1]) skull(x + e * 2.2, y + 2.5, z + 5.42, e * 0.25, 1.0);                          // horned skulls over the door and on its posts
-    for (const lx of [-8.1, -2.7, 2.7, 8.1]) for (const s of [-1, 1]) { B.cyl(M.wood, 0.2, 0.24, 2.9, x + lx, y + 0.3, z + s * 1.9, { c: DARKT, seg: 8 }); world.addCyl(x + lx, z + s * 1.9, 0.26, y, y + 3.2); }   // roof posts
+    for (const lx of [-8.1, -2.7, 2.7, 8.1]) for (const s of [-1, 1]) { G.cyl(M.wood, 0.2, 0.24, 2.9, x + lx, y + 0.3, z + s * 1.9, { c: DARKT, seg: 8 }); world.addCyl(x + lx, z + s * 1.9, 0.26, y, y + 3.2); }   // roof posts
     B.box(M.woodH, 1.6, 0.5, 1.2, x - 11.6, y + 0.36, z, { c: 0x3a2a1c, solid: true }); B.box(M.woodH, 0.2, 2.2, 1.4, x - 12.3, y + 0.36, z, { c: DARKT }); B.box(M.cloth, 1.3, 0.1, 1.0, x - 11.6, y + 0.86, z, { c: 0xe8e4dc });   // the high seat
     for (const s of [-1, 1]) B.box(M.woodH, 5.2, 0.72, 0.8, x + 7.4, y + 0.36, z + s * 3.2, { c: 0x5a4028, solid: true });
     torch(x - 4, y + 2.6, z, 44, 20);
@@ -276,9 +278,9 @@ function build({ game, gfx, world, B, M, root, rand, shared }) {
     B.geo(M.flat, new THREE.CylinderGeometry(0.46, 0.46, 0.06, 14), [13.06, f + 1.55, z], [0, 0, HALF], 1, 0x8a1c1c); B.geo(M.metal, new THREE.SphereGeometry(0.1, 8, 6), [13.0, f + 1.55, z], [0, 0, 0], 1, 0xc9ced6);
     cauldron(1.85, f + 0.9, z, f + 2.84);
     who('norseMan', -10.6, f, z + 1.7, HALF, { pose: 'talk', over: { shirt: 0x3a4a6a, cape: 0x7a2a22, extras: ['smock', 'cape'] } });                                             // the skald, reciting beside the high seat
-    for (let i = 0; i < 5; i++) B.box(M.stone, 6 - i * 0.2, 0.3, 0.7, x, y - 1.2 + i * 0.3, z + 8.3 - i * 0.7, { c: 0x7a808a, solid: true });
-    B.box(M.stone, 5.2, 3.3, 1.1, x, y - 3, z + 5.2, { c: 0x7a808a, solid: true });                                                   // landing in front of the door
-    for (const e of [-1, 1]) { fires.push(brazier(B, M, e * 4.6, world.height(e * 4.6, z + 9), z + 9, 1.3).concat(1.2)); for (let i = 0; i < 4; i++) B.geo(M.flat, new THREE.CylinderGeometry(0.42, 0.42, 0.06, 12), [e * (4.2 + i * 2.2), y + 1.9, z + 4.82], [Math.PI / 2, 0, 0], 1, [0x8a1c1c, 0xc8a030, 0x1c4a7a, 0xe8e0d0][i]); }
+    for (let i = 0; i < 5; i++) G.box(M.stone, 6 - i * 0.2, 0.3, 0.7, x, y - 1.2 + i * 0.3, z + 8.3 - i * 0.7, { c: 0x7a808a, solid: true });
+    G.box(M.stone, 5.2, 3.3, 1.1, x, y - 3, z + 5.2, { c: 0x7a808a, solid: true });                                                   // landing in front of the door
+    for (const e of [-1, 1]) { fires.push(brazier(B, M, e * 4.6, world.height(e * 4.6, z + 9), z + 9, 1.3).concat(1.2)); for (let i = 0; i < 4; i++) G.geo(M.flat, new THREE.CylinderGeometry(0.42, 0.42, 0.06, 12), [e * (4.2 + i * 2.2), y + 1.9, z + 4.82], [Math.PI / 2, 0, 0], 1, [0x8a1c1c, 0xc8a030, 0x1c4a7a, 0xe8e0d0][i]); }
     torch(0, y + 3, z + 10, 70, 24);
   }
   { // boat shed on the shore, a boat drawn up inside

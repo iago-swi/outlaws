@@ -37,10 +37,19 @@ if not want or 'nature' in want:
     import nature
     reset()
     export_building(os.path.join(OUT, 'nature.lhm'), nature.build())                           # plants, rocks, animals
+if not want or 'beasts' in want:
+    import beasts
+    reset()
+    export_building(os.path.join(OUT, 'beasts.lhm'), beasts.build())                           # the animals that fight and the horseman's horse, each in three pieces
 if not want or 'far' in want:
     import far
     reset()
     export_building(os.path.join(OUT, 'far.lhm'), far.build())                                 # mesas, hills, the great mountain; bamboo, grass, reeds, ferns, a flower
+for ch in ('greece', 'north', 'war', 'russia', 'tibet', 'aztec'):       # the monument of each later chapter, a model of its own (monument_<chapter>.py): the temple of Athena, the jarl's hall, the church of Sainte-Aubine, St Nicholas, the monastery of Che La, the Great Temple
+    if (not want or ch in want) and os.path.exists(os.path.join(HERE, 'monument_' + ch + '.py')):
+        mod = __import__('monument_' + ch)
+        reset()
+        export_building(os.path.join(OUT, ch + '.lhm'), mod.build())
 for ch in ('west', 'japan', 'swiss', 'greece', 'north', 'war', 'russia', 'tibet', 'aztec'):
     if not want or 'scenery' in want or (ch + '-scenery') in want:
         import refine

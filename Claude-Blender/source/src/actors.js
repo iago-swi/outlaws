@@ -487,12 +487,27 @@ export function wound(rig, x, y, z) {
   part.add(m);
 }
 
+// Blender version: the animals that fight and the horseman's horse come from blender/beasts.py, each in three pieces (the body in the
+// animal's own space, the forelegs and the hind legs with their joint at the origin). PIVOTS: where each pair of legs hangs (height,
+// place along the body), fore then hind. Without the models (?classic) the game's own shapes below are used.
+const PIVOTS = { horse: [1.2, 0.5, 1.3, -0.5], mount: [1.2, 0.5, 1.3, -0.5], cow: [0.98, 0.58, 1.02, -0.58], yak: [0.6, 0.55, 0.6, -0.55], goat: [0.5, 0.24, 0.52, -0.24], pig: [0.26, 0.25, 0.26, -0.25], dog: [0.5, 0.28, 0.52, -0.3] };
+function blendBeast(kind, c) {
+  const body = blendGeo('beasts', kind + '-body', { c }), fore = body && blendGeo('beasts', kind + '-fore', { c }), hind = fore && blendGeo('beasts', kind + '-hind', { c });
+  return hind ? { body, fore, hind, piv: PIVOTS[kind] } : null;
+}
+
 export function makeRider(M, sp) {
   const man = makeHumanoid(M, sp), g = man.group, mat = man.mat, X = Math.PI / 2, coat = sp.horse ?? 0x5a3a22, dark = 0x1a120c, UP = 0.8;
   const mk = (list) => { const o = new THREE.Mesh(merge(list), mat); o.castShadow = true; o.receiveShadow = true; return o; };
   man.hips.position.y += UP;
   for (const [L, e] of [[man.legL, 1], [man.legR, -1]]) { L.position.set(e * 0.3, 0.92 + UP, 0.02); L.rotation.set(-0.5, 0, e * 0.55); }
   man.shinL.rotation.x = man.shinR.rotation.x = 0.55;
+  const bl = blendBeast('mount', { coat, mane: dark, cloth: 0x7a1c1c });
+  if (bl) {                                                 // a war horse from Blender: saddle with a high bow and cantle on a red cloth, girth, breast strap, bridle and reins
+    const part = (geo) => { const o = new THREE.Mesh(geo, mat); o.castShadow = true; o.receiveShadow = true; return o; };
+    const fore = part(bl.fore), hind = part(bl.hind); fore.position.set(0, bl.piv[0], bl.piv[1]); hind.position.set(0, bl.piv[2], bl.piv[3]); g.add(part(bl.body), fore, hind);
+    return { group: g, hips: man.hips, armL: man.armL, armR: man.armR, legL: fore, legR: hind, mat, scale: man.scale };
+  }
   g.add(mk([gCap(0.36, 1.1, coat, [0, 1.35, 0], [X, 0, 0], [1, 1, 1.1]), gCap(0.17, 0.75, coat, [0, 1.95, 0.85], [0.75, 0, 0]), gCap(0.14, 0.36, coat, [0, 2.28, 1.3], [1.85, 0, 0]), gBox(0.2, 0.2, 0.2, dark, [0, 2.17, 1.55]),
     gCone(0.05, 0.14, coat, [0.09, 2.5, 1.12]), gCone(0.05, 0.14, coat, [-0.09, 2.5, 1.12]), gBox(0.06, 0.7, 0.12, dark, [0, 2.1, 0.72], [0.75, 0, 0]), gCone(0.1, 0.9, dark, [0, 1.1, -1.0], [-2.7, 0, 0]),
     gBox(0.5, 0.07, 0.62, 0x7a1c1c, [0, 1.73, -0.05]), gBox(0.78, 0.46, 0.05, 0x7a1c1c, [0, 1.47, -0.05], [0, X, 0])]));                      // the horse, with a red saddle cloth
@@ -511,9 +526,12 @@ export function makeDog(M) {
   const mat = M.flat.clone(); mat.userData.keep = false;
   const mk = (g) => { const o = new THREE.Mesh(g, mat); o.castShadow = true; o.receiveShadow = true; return o; };
   const group = new THREE.Group(); group.rotation.order = 'YXZ';
-  const hips = new THREE.Group(); group.add(hips); hips.add(mk(body));
+  const bl = blendBeast('dog');
+  const hips = new THREE.Group(); group.add(hips); hips.add(mk(bl ? bl.body : body));
   const armL = new THREE.Object3D(), armR = new THREE.Object3D(); hips.add(armL, armR);
-  const legL = mk(legs()), legR = mk(legs()); legL.position.set(0, 0.48, 0.3); legR.position.set(0, 0.48, -0.3); group.add(legL, legR);
+  const legL = mk(bl ? bl.fore : legs()), legR = mk(bl ? bl.hind : legs());
+  if (bl) { legL.position.set(0, bl.piv[0], bl.piv[1]); legR.position.set(0, bl.piv[2], bl.piv[3]); } else { legL.position.set(0, 0.48, 0.3); legR.position.set(0, 0.48, -0.3); }
+  group.add(legL, legR);
   return { group, hips, armL, armR, legL, legR, mat, scale: 1 };
 }
 
@@ -547,9 +565,12 @@ export function makeBeast(M, kind, coat) {
   const mk = (g) => { const o = new THREE.Mesh(g, mat); o.castShadow = true; o.receiveShadow = true; return o; };
   const legs = () => merge([-1, 1].flatMap((k) => [gCap(S.legR, Math.max(0.05, h - S.legR * 2 - 0.08), c, [k * S.legX, -h / 2 + 0.02, 0]), gBox(S.legR * 1.9, 0.09, S.legR * 2.2, S.hoof, [k * S.legX, -h + 0.045, 0.01])]));
   const group = new THREE.Group(); group.rotation.order = 'YXZ';
-  const hips = new THREE.Group(); group.add(hips); hips.add(mk(merge(S.body(c))));
+  const bl = BEASTS[kind] ? blendBeast(kind, kind === 'goat' || kind === 'pig' ? c : { coat: c, mane: 0x1c120c, patch: 0xf2ece0 }) : null;   // (goat and pig are one colour all over)
+  const hips = new THREE.Group(); group.add(hips); hips.add(mk(bl ? bl.body : merge(S.body(c))));
   const armL = new THREE.Object3D(), armR = new THREE.Object3D(); hips.add(armL, armR);
-  const legL = mk(legs()), legR = mk(legs()); legL.position.set(0, h, S.front); legR.position.set(0, h, S.back); group.add(legL, legR);
+  const legL = mk(bl ? bl.fore : legs()), legR = mk(bl ? bl.hind : legs());
+  if (bl) { legL.position.set(0, bl.piv[0], bl.piv[1]); legR.position.set(0, bl.piv[2], bl.piv[3]); } else { legL.position.set(0, h, S.front); legR.position.set(0, h, S.back); }
+  group.add(legL, legR);
   return { group, hips, armL, armR, legL, legR, mat, scale: 1 };
 }
 

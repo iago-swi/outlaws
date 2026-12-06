@@ -1,6 +1,7 @@
 // Chapter VII - a Soviet city in winter, 1974.
 import * as THREE from 'three';
-import { Heightfield, prismGeo } from '../build.js';
+import { Heightfield, prismGeo, Builder } from '../build.js';
+import { BL, blendPlace } from '../blend.js';
 import { makeAmbient } from '../gfx.js';
 import { signTexture, drawTexture } from '../tex.js';
 import { makeHumanoid } from '../actors.js';
@@ -283,11 +284,11 @@ function build({ game, gfx, world, B, M, root, rand, shared }) {
   }
   // the park behind the Palace of Culture
   {
-    B.cyl(M.metal, 6.5, 6.5, 0.06, -80, world.height(-80, 20) + 0.02, 20, { c: 0x8ab8c8, seg: 22 });
+    B.cyl(M.metal, 5, 5, 0.06, -72.5, world.height(-72.5, 20) + 0.02, 20, { c: 0x8ab8c8, seg: 22 });      // the frozen pond, between the church and the bandstand (it used to lie under the apse)
     const bx = -62, bz = 20; B.cyl(M.woodH, 3.4, 3.4, 0.5, bx, -0.1, bz, { c: 0x8a8a84, seg: 8, solid: true }); for (let k = 0; k < 8; k++) { const a = k * 0.785 + 0.39; B.cyl(M.wood, 0.1, 0.1, 3, bx + Math.cos(a) * 3, 0.4, bz + Math.sin(a) * 3, { c: 0xe8e4d8, seg: 6 }); world.addCyl(bx + Math.cos(a) * 3, bz + Math.sin(a) * 3, 0.14, 0, 3.5); }
     B.geo(M.shingle, new THREE.ConeGeometry(4.2, 1.8, 8), [bx, 4.3, bz], [0, 0.39, 0], 1, 0x4a6a5a); B.geo(M.flat, new THREE.ConeGeometry(3.6, 1.1, 8), [bx, 4.9, bz], [0, 0.39, 0], 1, SNOW);
-    for (const [x, z] of [[-96, 12], [-90, 26], [-86, 10], [-72, 28], [-70, 10], [-94, 20], [-66, 27], [-58, 12], [-76, 34], [-88, 34], [-100, 30], [-56, 26]]) birch(x, z);
-    bench(-72, 14, 0.4); bench(-86, 22, -1.2);
+    for (const [x, z] of [[-96, 12], [-90, 26], [-86, 10], [-72, 28], [-70, 10], [-78, 8], [-66, 27], [-58, 12], [-76, 34], [-88, 34], [-100, 30], [-56, 26]]) birch(x, z);
+    bench(-72, 14, 0.4); bench(-79, 28, 0.2);
   }
 
   // ---- the Committee: lobby, cells and archive under the tower ----------------------------------------
@@ -575,8 +576,8 @@ function build({ game, gfx, world, B, M, root, rand, shared }) {
     const ty = world.height(-39, 46.5) - 0.03; table(B, M, -39, ty, 46.5, 0, { w: 0.9, d: 0.9, h: 0.75 }); B.box(M.flat, 0.44, 0.02, 0.44, -39, ty + 0.75, 46.5, { c: 0xd8c8a0 });
     for (let k = 0; k < 6; k++) B.cyl(M.flat, 0.018, 0.024, 0.07, -39.16 + (k % 3) * 0.14, ty + 0.77, 46.36 + (k > 2 ? 0.28 : 0) + (k % 2) * 0.05, { c: k > 2 ? 0x1c1c1e : 0xf0ece0, seg: 6 });
     for (const s of [-1, 1]) { B.box(M.woodH, 0.4, 0.45, 0.4, -39 + s * 0.85, ty, 46.5, { c: 0x6a5a3a }); folk('russianMan', -39 + s * 0.85, 46.5, -s * PI / 2, { y: ty, pose: 'sit', seat: 0.45, arms: s < 0 ? [-1.0, -0.4] : [-0.5, -0.5] }); }
-    const py = world.height(-80, 20) + 0.08; B.cyl(M.flat, 0.22, 0.22, 0.02, -80.4, py, 21, { c: 0x16222e, seg: 10 }); B.box(M.wood, 0.4, 0.4, 0.4, -81.2, py, 21, { c: 0x6a5a3a });
-    folk('russianMan', -81.2, 21, PI / 2, { y: py, pose: 'sit', seat: 0.4, arms: [-0.9, -0.4] }); rod(B, M.wood, [-80.85, py + 0.8, 21.12], [-80.4, py + 0.55, 21], 0.012, 0x8a6a44); rod(B, M.flat, [-80.4, py + 0.55, 21], [-80.4, py, 21], 0.004, 0x1c1c1e);
+    const py = world.height(-72.5, 20) + 0.08; B.cyl(M.flat, 0.22, 0.22, 0.02, -72.9, py, 21, { c: 0x16222e, seg: 10 }); B.box(M.wood, 0.4, 0.4, 0.4, -73.7, py, 21, { c: 0x6a5a3a });
+    folk('russianMan', -73.7, 21, PI / 2, { y: py, pose: 'sit', seat: 0.4, arms: [-0.9, -0.4] }); rod(B, M.wood, [-73.35, py + 0.8, 21.12], [-72.9, py + 0.55, 21], 0.012, 0x8a6a44); rod(B, M.flat, [-72.9, py + 0.55, 21], [-72.9, py, 21], 0.004, 0x1c1c1e);
     folk('russianWoman', -72.3, -46.6, -PI / 2, { y: 0.06, arms: [-0.7, -0.6], over: { face: ['bun', 'glasses'], extras: ['dress', 'shawl'], shawl: 0x6a4a5a, shirt: 0x8a8a7a, sleeve: 0x8a8a7a, dress: 0x4a4a52 } });
   }
 
@@ -718,37 +719,38 @@ function build({ game, gfx, world, B, M, root, rand, shared }) {
   const CHURCH = { x: -86, z: 19 };
   {
     const { x, z } = CHURCH, F = world.height(x, z) + 0.3, WH = 0xf0ece2, BLUE = 0x2a4a8a, GOLD = 0xd8b040, GREEN = 0x4a7a5a;
-    room(B, M, x, F, z, { w: 9, d: 9, h: 7, t: 0.5, mat: M.plaster, c: WH, base: 0.9, doors: [{ side: 'w', at: 0, w: 2.4, h: 3.2 }], wins: [-2.5, 2.5].flatMap((at) => [{ side: 'n', at, w: 0.9, y: 2.6, h: 2.2 }, { side: 's', at, w: 0.9, y: 2.6, h: 2.2 }]),
+    const G = BL.live && blendPlace('russia', 'church', x, F, z, 0) ? Builder.ghost(world) : B;          // Blender version: the church is one model on the same plan (blender/monument_russia.py); these shapes then only make its colliders
+    room(G, M, x, F, z, { w: 9, d: 9, h: 7, t: 0.5, mat: M.plaster, c: WH, base: 0.9, doors: [{ side: 'w', at: 0, w: 2.4, h: 3.2 }], wins: [-2.5, 2.5].flatMap((at) => [{ side: 'n', at, w: 0.9, y: 2.6, h: 2.2 }, { side: 's', at, w: 0.9, y: 2.6, h: 2.2 }]),
       floor: { mat: M.stone, c: 0x9a8c7a }, ceil: { mat: M.plaster, c: 0xe8dcc0 } });
-    room(B, M, x - 7.25, F, z, { w: 5.5, d: 7, h: 4.5, t: 0.45, mat: M.plaster, c: WH, base: 0.9, doors: [{ side: 'w', at: 0, w: 1.5, h: 2.4 }, { side: 's', at: 0, w: 1.6, h: 2.5 }, { side: 'e', at: 0, w: 2.4, h: 3.2 }],
+    room(G, M, x - 7.25, F, z, { w: 5.5, d: 7, h: 4.5, t: 0.45, mat: M.plaster, c: WH, base: 0.9, doors: [{ side: 'w', at: 0, w: 1.5, h: 2.4 }, { side: 's', at: 0, w: 1.6, h: 2.5 }, { side: 'e', at: 0, w: 2.4, h: 3.2 }],
       wins: [{ side: 'n', at: 0, w: 0.9, y: 1.6, h: 1.6 }], floor: { mat: M.stone, c: 0x9a8c7a }, ceil: { mat: M.plaster, c: 0xe8dcc0 } });
-    room(B, M, x - 11.75, F, z, { w: 3.5, d: 3.5, h: 8.5, t: 0.45, mat: M.plaster, c: WH, base: 0.9, doors: [{ side: 'w', at: 0, w: 1.4, h: 2.6 }, { side: 'e', at: 0, w: 1.4, h: 2.4 }], floor: { mat: M.stone, c: 0x9a8c7a }, ceil: { mat: M.plaster, c: 0xe8dcc0 } });
-    B.box(M.stone, 2.6, 0.3, 2.2, x - 14.2, F - 0.45, z, { c: 0x8a8478, solid: true }); B.box(M.stone, 2.2, 0.3, 1.6, x - 7.25, F - 0.45, z + 4.2, { c: 0x8a8478, solid: true });
+    room(G, M, x - 11.75, F, z, { w: 3.5, d: 3.5, h: 8.5, t: 0.45, mat: M.plaster, c: WH, base: 0.9, doors: [{ side: 'w', at: 0, w: 1.4, h: 2.6 }, { side: 'e', at: 0, w: 1.4, h: 2.4 }], floor: { mat: M.stone, c: 0x9a8c7a }, ceil: { mat: M.plaster, c: 0xe8dcc0 } });
+    G.box(M.stone, 2.6, 0.3, 2.2, x - 14.2, F - 0.45, z, { c: 0x8a8478, solid: true }); G.box(M.stone, 2.2, 0.3, 1.6, x - 7.25, F - 0.45, z + 4.2, { c: 0x8a8478, solid: true });
     // the roofs: the cube's four slopes in green, the refectory's, and the apse to the east
-    const hip = (cx, cy, cz, w, d, h, c) => { const g = new THREE.ConeGeometry(1, h, 4); g.rotateY(PI / 4); B.geo(M.shingle, g, [cx, cy + h / 2, cz], [0, 0, 0], [w / 1.414, 1, d / 1.414], c); };
+    const hip = (cx, cy, cz, w, d, h, c) => { const g = new THREE.ConeGeometry(1, h, 4); g.rotateY(PI / 4); G.geo(M.shingle, g, [cx, cy + h / 2, cz], [0, 0, 0], [w / 1.414, 1, d / 1.414], c); };
     hip(x, F + 7, z, 10, 10, 2.2, GREEN); hip(x - 7.25, F + 4.5, z, 6.3, 7.8, 1.6, GREEN);
-    B.geo(M.plaster, new THREE.CylinderGeometry(2.8, 2.8, 5.2, 14, 1, false, 0, PI), [x + 4.5, F - 0.4 + 2.6, z], [0, 0, 0], 1, WH); world.addBox(x + 5.6, z, 2.4, 5.4, 0, F - 1, F + 5);
-    B.geo(M.shingle, new THREE.SphereGeometry(2.9, 12, 6, 0, PI, 0, PI / 2), [x + 4.5, F + 4.8, z], [0, PI / 2, 0], [1, 0.6, 1], GREEN);
+    G.geo(M.plaster, new THREE.CylinderGeometry(2.8, 2.8, 5.2, 14, 1, false, 0, PI), [x + 4.5, F - 0.4 + 2.6, z], [0, 0, 0], 1, WH); world.addBox(x + 5.6, z, 2.4, 5.4, 0, F - 1, F + 5);
+    G.geo(M.shingle, new THREE.SphereGeometry(2.9, 12, 6, 0, PI, 0, PI / 2), [x + 4.5, F + 4.8, z], [0, PI / 2, 0], [1, 0.6, 1], GREEN);
     // five domes: a drum on each, an onion of blue with gold stars (the middle one gilded), a gold cross on top
     const ONION = [[0.02, 0], [0.9, 0.05], [1.18, 0.55], [1.05, 1.15], [0.62, 1.75], [0.22, 2.25], [0.05, 2.75]].map(([r, y]) => new THREE.Vector2(r, y));
-    const cross = (cx, cy, cz, s) => { B.box(M.metal, 0.08 * s, 1.5 * s, 0.08 * s, cx, cy, cz, { c: GOLD }); B.box(M.metal, 0.08 * s, 0.08 * s, 0.75 * s, cx, cy + 1.0 * s, cz, { c: GOLD }); B.box(M.metal, 0.08 * s, 0.08 * s, 0.4 * s, cx, cy + 1.3 * s, cz, { c: GOLD }); B.box(M.metal, 0.08 * s, 0.08 * s, 0.5 * s, cx, cy + 0.45 * s, cz, { rx: 0.4, c: GOLD }); };
+    const cross = (cx, cy, cz, s) => { G.box(M.metal, 0.08 * s, 1.5 * s, 0.08 * s, cx, cy, cz, { c: GOLD }); G.box(M.metal, 0.08 * s, 0.08 * s, 0.75 * s, cx, cy + 1.0 * s, cz, { c: GOLD }); G.box(M.metal, 0.08 * s, 0.08 * s, 0.4 * s, cx, cy + 1.3 * s, cz, { c: GOLD }); G.box(M.metal, 0.08 * s, 0.08 * s, 0.5 * s, cx, cy + 0.45 * s, cz, { rx: 0.4, c: GOLD }); };
     for (const [dx, dz, s, gold] of [[0, 0, 1.3, true], [-2.7, -2.7, 0.7, false], [2.7, -2.7, 0.7, false], [-2.7, 2.7, 0.7, false], [2.7, 2.7, 0.7, false]]) {
       const cx = x + dx, cz = z + dz, base = F + 7 + (gold ? 1.4 : 0.9), dh = gold ? 3 : 1.6;
-      B.cyl(M.plaster, 1.25 * s, 1.25 * s, dh, cx, base - 0.6, cz, { c: WH, seg: 14 });
-      for (let k = 0; k < 6; k++) { const a = k / 6 * 6.283; B.box(M.flat, 0.3 * s, dh * 0.5, 0.05, cx + Math.cos(a) * 1.24 * s, base - 0.3 + dh * 0.15, cz + Math.sin(a) * 1.24 * s, { ry: -a + PI / 2, c: 0x2a2a30 }); }
+      G.cyl(M.plaster, 1.25 * s, 1.25 * s, dh, cx, base - 0.6, cz, { c: WH, seg: 14 });
+      for (let k = 0; k < 6; k++) { const a = k / 6 * 6.283; G.box(M.flat, 0.3 * s, dh * 0.5, 0.05, cx + Math.cos(a) * 1.24 * s, base - 0.3 + dh * 0.15, cz + Math.sin(a) * 1.24 * s, { ry: -a + PI / 2, c: 0x2a2a30 }); }
       const top = base - 0.6 + dh;
-      B.geo(M.metal, new THREE.LatheGeometry(ONION, 14), [cx, top, cz], [0, 0, 0], s, gold ? GOLD : BLUE);
-      if (!gold) for (let k = 0; k < 7; k++) { const a = k * 2.4, h = 0.5 + (k % 3) * 0.45; B.geo(M.metal, new THREE.SphereGeometry(0.06 * s, 5, 4), [cx + Math.cos(a) * (1.1 - Math.abs(h - 0.9) * 0.4) * s, top + h * s, cz + Math.sin(a) * (1.1 - Math.abs(h - 0.9) * 0.4) * s], [0, 0, 0], 1, GOLD); }
+      G.geo(M.metal, new THREE.LatheGeometry(ONION, 14), [cx, top, cz], [0, 0, 0], s, gold ? GOLD : BLUE);
+      if (!gold) for (let k = 0; k < 7; k++) { const a = k * 2.4, h = 0.5 + (k % 3) * 0.45; G.geo(M.metal, new THREE.SphereGeometry(0.06 * s, 5, 4), [cx + Math.cos(a) * (1.1 - Math.abs(h - 0.9) * 0.4) * s, top + h * s, cz + Math.sin(a) * (1.1 - Math.abs(h - 0.9) * 0.4) * s], [0, 0, 0], 1, GOLD); }
       cross(cx, top + 2.7 * s, cz, s * 1.1);
     }
     // the bell tower: an open belfry with its bells, a tall tented roof, a small dome and a cross
     { const tx = x - 11.75, ty = F + 8.5;
-      B.box(M.stone, 3.7, 0.3, 3.7, tx, ty, z, { c: 0x9a9488, solid: true });
-      for (const [dx, dz] of [[-1.55, -1.55], [1.55, -1.55], [-1.55, 1.55], [1.55, 1.55]]) B.box(M.plaster, 0.55, 2.8, 0.55, tx + dx, ty + 0.3, z + dz, { c: WH, solid: true });
-      B.box(M.plaster, 3.9, 0.5, 3.9, tx, ty + 3.1, z, { c: WH });
-      for (const [dx, s] of [[0, 1.0], [-0.9, 0.55], [0.9, 0.55]]) B.geo(M.metal, new THREE.CylinderGeometry(0.22 * s, 0.55 * s, 0.8 * s, 12, 1, true), [tx + dx, ty + 2.4 - 0.4 * s, z], [0, 0, 0], 1, 0x8a6a2a);
-      const g = new THREE.ConeGeometry(1, 4.6, 8); B.geo(M.shingle, g, [tx, ty + 3.6 + 2.3, z], [0, PI / 8, 0], [1.95, 1, 1.95], GREEN);
-      B.geo(M.metal, new THREE.LatheGeometry(ONION, 12), [tx, ty + 8.1, z], [0, 0, 0], 0.45, GOLD); cross(tx, ty + 9.3, z, 0.6); }
+      G.box(M.stone, 3.7, 0.3, 3.7, tx, ty, z, { c: 0x9a9488, solid: true });
+      for (const [dx, dz] of [[-1.55, -1.55], [1.55, -1.55], [-1.55, 1.55], [1.55, 1.55]]) G.box(M.plaster, 0.55, 2.8, 0.55, tx + dx, ty + 0.3, z + dz, { c: WH, solid: true });
+      G.box(M.plaster, 3.9, 0.5, 3.9, tx, ty + 3.1, z, { c: WH });
+      for (const [dx, s] of [[0, 1.0], [-0.9, 0.55], [0.9, 0.55]]) G.geo(M.metal, new THREE.CylinderGeometry(0.22 * s, 0.55 * s, 0.8 * s, 12, 1, true), [tx + dx, ty + 2.4 - 0.4 * s, z], [0, 0, 0], 1, 0x8a6a2a);
+      const g = new THREE.ConeGeometry(1, 4.6, 8); G.geo(M.shingle, g, [tx, ty + 3.6 + 2.3, z], [0, PI / 8, 0], [1.95, 1, 1.95], GREEN);
+      G.geo(M.metal, new THREE.LatheGeometry(ONION, 12), [tx, ty + 8.1, z], [0, 0, 0], 0.45, GOLD); cross(tx, ty + 9.3, z, 0.6); }
     // inside: the screen of icons in gold, its open royal doors, icons in rows, the candle stands, the chandelier, the lectern
     { const ix = x + 3.6, H = 5.2;
       for (const [za, zb] of [[z - 4.2, z - 0.8], [z + 0.8, z + 4.2]]) B.box(M.metal, 0.25, H, zb - za, ix, F, (za + zb) / 2, { c: GOLD, solid: true });

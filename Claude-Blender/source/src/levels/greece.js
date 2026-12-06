@@ -1,6 +1,7 @@
 // Chapter IV - a Greek island in the age of heroes: beaches, a village, a temple on the hill.
 import * as THREE from 'three';
-import { Heightfield, prismGeo, rockGeo } from '../build.js';
+import { Heightfield, prismGeo, rockGeo, Builder } from '../build.js';
+import { BL, blendPlace } from '../blend.js';
 import { makeAmbient, makeWater, windify } from '../gfx.js';
 import { makeHumanoid } from '../actors.js';
 import { drawTexture } from '../tex.js';
@@ -151,13 +152,15 @@ function build({ game, gfx, world, B, M, root, rand, shared }) {
   // ---- the temple on the hill ----------------------------------------------------------
   {
     const x = 0, z = -57, y0 = HILL.top - 0.1, w = 13, l = 25, ch = 6.4;
-    for (let i = 0; i < 3; i++) B.box(M.plaster, w + 3.6 - i * 0.9, 0.4, l + 3.6 - i * 0.9, x, y0 + i * 0.4, z, { c: MARBLE, solid: true });
+    const G = BL.live && blendPlace('greece', 'temple', x, HILL.top, z, 0) ? Builder.ghost(world) : B;          // Blender version: the temple is one model on the same plan (blender/monument_greece.py); these shapes then only make its colliders
+    const col = (cx, cy, cz) => { if (G === B) column(cx, cy, cz, ch); else world.addCyl(cx, cz, 0.46 + 0.04, cy - 1, cy + ch); };
+    for (let i = 0; i < 3; i++) G.box(M.plaster, w + 3.6 - i * 0.9, 0.4, l + 3.6 - i * 0.9, x, y0 + i * 0.4, z, { c: MARBLE, solid: true });
     const y = y0 + 1.2;
-    for (let i = 0; i < 6; i++) for (const s of [-1, 1]) column(x - w / 2 + i * (w / 5), y, z + s * l / 2, ch);
-    for (let i = 1; i < 10; i++) for (const s of [-1, 1]) column(x + s * w / 2, y, z - l / 2 + i * (l / 10), ch);
-    room(B, M, x, y, z - 1.2, { w: w - 4.6, d: l - 9, h: ch + 0.2, t: 0.5, mat: M.plaster, c: 0xf0eadc, base: 0.05, doors: [{ side: 's', at: 0, w: 2.4, h: 4.2 }],
+    for (let i = 0; i < 6; i++) for (const s of [-1, 1]) col(x - w / 2 + i * (w / 5), y, z + s * l / 2);
+    for (let i = 1; i < 10; i++) for (const s of [-1, 1]) col(x + s * w / 2, y, z - l / 2 + i * (l / 10));
+    room(G, M, x, y, z - 1.2, { w: w - 4.6, d: l - 9, h: ch + 0.2, t: 0.5, mat: M.plaster, c: 0xf0eadc, base: 0.05, doors: [{ side: 's', at: 0, w: 2.4, h: 4.2 }],
       floor: { mat: M.cobble, c: 0xe8e0d0 }, ceil: { mat: M.plaster, c: 0xe2dccc } });                                              // cella, open to the faithful
-    for (const s of [-1, 1]) B.box(M.metal, 0.12, 4.2, 1.2, x + s * 1.3, y, z - 1.2 + (l - 9) / 2 + 0.62, { c: 0x9a7030 });       // bronze doors, thrown open
+    for (const s of [-1, 1]) G.box(M.metal, 0.12, 4.2, 1.2, x + s * 1.3, y, z - 1.2 + (l - 9) / 2 + 0.62, { c: 0x9a7030 });       // bronze doors, thrown open
     for (const s of [-1, 1]) { B.cyl(M.metal, 0.3, 0.16, 0.9, x + s * 2.6, y + 0.06, z - 6.2, { c: 0xb8893a, seg: 8 }); B.geo(M.glow, new THREE.ConeGeometry(0.2, 0.5, 6), [x + s * 2.6, y + 1.2, z - 6.2], [0, 0, 0], 1, 0xff7a20); world.addCyl(x + s * 2.6, z - 6.2, 0.3, y, y + 1); }
     table(B, M, x, y + 0.06, z - 4.6, 0, { w: 1.8, d: 0.8, c: 0x8a6a48, top: 0xe2dccc }); pots(B, M, x, y + 0.84, z - 4.6, { n: 3, s: 0.55, c: [0xd9b23a, 0xb8893a], spread: 0.36, solid: false });   // the offering table before the goddess
     for (const s of [-1, 1]) {                                                               // chests of gifts in the corners; shields hung up by thankful sailors
@@ -165,14 +168,14 @@ function build({ game, gfx, world, B, M, root, rand, shared }) {
       for (const k of [0, 1, 2]) shieldOn(x + s * 3.66, y + 2.6, z - 4.4 + k * 2.6, Math.PI / 2, k % 2 ? 0x8a3a2a : 0xb8893a);
     }
     const ey = y + ch + 0.42;
-    for (const s of [-1, 1]) { B.box(M.plaster, w + 1.4, 1.0, 1.3, x, ey, z + s * l / 2, { c: MARBLE }); B.box(M.plaster, 1.3, 1.0, l + 1.4, x + s * w / 2, ey, z, { c: MARBLE }); }
-    for (let i = 0; i < 13; i++) for (const s of [-1, 1]) B.box(M.flat, 0.5, 0.42, 0.06, x - 6 + i, ey + 0.5, z + s * (l / 2 + 0.66), { c: i % 2 ? BLUE : 0xb83a2a });
+    for (const s of [-1, 1]) { G.box(M.plaster, w + 1.4, 1.0, 1.3, x, ey, z + s * l / 2, { c: MARBLE }); G.box(M.plaster, 1.3, 1.0, l + 1.4, x + s * w / 2, ey, z, { c: MARBLE }); }
+    for (let i = 0; i < 13; i++) for (const s of [-1, 1]) G.box(M.flat, 0.5, 0.42, 0.06, x - 6 + i, ey + 0.5, z + s * (l / 2 + 0.66), { c: i % 2 ? BLUE : 0xb83a2a });
     for (const s of [-1, 1]) {
-      B.geo(M.plaster, prismGeo(w + 2.2, 2.7, 0.7, 3), [x, ey + 1.0, z + s * (l / 2 + 0.2)], [0, 0, 0], 1, MARBLE);
-      B.geo(M.flat, prismGeo(w - 0.6, 1.9, 0.2, 3), [x, ey + 1.15, z + s * (l / 2 + 0.52)], [0, 0, 0], 1, BLUE);
-      for (const k of [-1, 0, 1]) B.geo(M.metal, new THREE.ConeGeometry(0.28, 0.9, 6), [x + k * (w / 2 + 0.9), ey + (k ? 1.4 : 4.1), z + s * (l / 2 + 0.2)], [0, 0, 0], 1, 0xd9b23a);
+      G.geo(M.plaster, prismGeo(w + 2.2, 2.7, 0.7, 3), [x, ey + 1.0, z + s * (l / 2 + 0.2)], [0, 0, 0], 1, MARBLE);
+      G.geo(M.flat, prismGeo(w - 0.6, 1.9, 0.2, 3), [x, ey + 1.15, z + s * (l / 2 + 0.52)], [0, 0, 0], 1, BLUE);
+      for (const k of [-1, 0, 1]) G.geo(M.metal, new THREE.ConeGeometry(0.28, 0.9, 6), [x + k * (w / 2 + 0.9), ey + (k ? 1.4 : 4.1), z + s * (l / 2 + 0.2)], [0, 0, 0], 1, 0xd9b23a);
     }
-    B.geo(M.kawara, prismGeo(w + 2.6, 2.75, l + 2.2, 1.6), [x, ey + 1.0, z], [0, 0, 0], 1, TERRA);
+    G.geo(M.kawara, prismGeo(w + 2.6, 2.75, l + 2.2, 1.6), [x, ey + 1.0, z], [0, 0, 0], 1, TERRA);
     // altar and fire bowls in front
     B.box(M.plaster, 3.4, 1.1, 1.6, 0, HILL.top - 0.1, -36.5, { c: MARBLE, solid: true }); B.box(M.plaster, 3.8, 0.18, 2.0, 0, HILL.top + 1.0, -36.5, { c: MARBLE });
   }
@@ -488,7 +491,7 @@ function build({ game, gfx, world, B, M, root, rand, shared }) {
       B.box(M.wood, 0.05, 0.05, 4.8, x, y + 1.22, z, { c: 0x6a4a30 }); if (j % 2 === 0) world.addBox(x, z + 2.5, 0.6, 9.9, 0, y - 1, world.height(x, z + 2.5) + 1.3);
       for (const k of [-1.5, 0.4, 1.9]) B.geo(M.flat, new THREE.SphereGeometry(0.1, 6, 4), [x + (k > 0 ? 0.3 : -0.3), y + 0.72, z + k], [0, 0, 0], [1, 1.5, 1], 0x5a2a6a);
     }
-    root.add(instanced(new THREE.IcosahedronGeometry(1, 1), M.rock, vines));
+    root.add(instanced(treeGeo('vine') || new THREE.IcosahedronGeometry(1, 1), M.rock, vines));      // Blender version: a vine on its stem, an arm along the wire, bunches of leaf
     wall(60.5, 9.6, 67, 9.6, 0.9); wall(70, 9.6, 76.5, 9.6, 0.9); wall(60.5, 34.6, 66, 34.6, 0.9); wall(69, 34.6, 76.5, 34.6, 0.9);
     const y = world.height(59.2, 12.8); B.box(M.stone, 2.2, 0.7, 1.5, 59.2, y - 0.1, 12.8, { c: 0xd8cfb8, solid: true }); B.box(M.flat, 1.9, 0.04, 1.2, 59.2, y + 0.58, 12.8, { c: 0x5a2248 });
     pots(B, M, 59.2, world.height(59.2, 14.1), 14.1, { n: 1, s: 1.4, c: [TERRA] }); basket(60.8, world.height(60.8, 12.3), 12.3, 0x5a2a6a); basket(60.9, world.height(60.9, 13.4), 13.4, 0x5a2a6a);
@@ -541,10 +544,16 @@ function build({ game, gfx, world, B, M, root, rand, shared }) {
   for (let i = 0; i < 4000 && olives.length < 60; i++) { const x = (R() - 0.5) * 190, z = -85 + R() * 195, h = world.height(x, z); if (h < 2.6 || h > 9 || built(x, z) || fbm(x * 0.04, z * 0.04, 2, 4) < 0.5) continue; const s = 0.8 + R() * 0.6; olives.push({ x, y: h - 0.15, z, ry: R() * 6.28, s }); world.addCyl(x, z, 0.35 * s, h - 2, h + 5); }
   for (let i = 0; i < 4000 && cypress.length < 46; i++) { const x = (R() - 0.5) * 180, z = -85 + R() * 190, h = world.height(x, z); if (h < 2.8 || h > 9 || built(x, z)) continue; const s = 0.8 + R() * 0.7; cypress.push({ x, y: h - 0.2, z, ry: R() * 6.28, s: [s, s * (1 + R() * 0.4), s] }); world.addCyl(x, z, 0.4 * s, h - 2, h + 8); }
   for (const o of grove) olives.push(o);
+  // Nothing grows out of the temple stair (40 steps, 9.6 m wide, from z = -9 to -33; the rule above keeps clear of the path by its middle only).
+  for (const L of [olives, cypress]) for (const it of L) if (it.s && Math.abs(it.x) < 5.6 && it.z < -7.5 && it.z > -34.5) { it.s = 0; world.cyls = world.cyls.filter((q) => Math.hypot(q.x - it.x, q.z - it.z) > 0.01); }
   root.add(instanced(blobTreeGeo({ leaf: [0x8f9f6a, 0xa8b47e, 0x7c8c5a], trunk: 0x5a4a3a, h: 3.4, spread: 2.5, blobs: 9, seed: 5 }), M.rock, olives));
   root.add(instanced(treeGeo('cypress') || merge([gCyl(0.14, 0.2, 1.4, 0x4a3a2c, [0, 0.7, 0], [0, 0, 0], 1, 6), gCone(0.95, 8.6, 0x2f4d30, [0, 5.4, 0], [0, 0, 0], 1, 8), gCone(0.7, 4, 0x3a5a38, [0, 4.2, 0], [0, 1, 0], 1, 7)]), windify(M.rock.clone(), shared, 0.12, 9, 1.0), cypress));
   for (let i = 0; i < 300; i++) { const a = R() * 6.283, d = 80 + R() * 26, x = Math.cos(a) * d, z = Math.sin(a) * d * 1.25, h = world.height(x, z); if (h < -2.5 || h > 3) continue; const s = 0.4 + R() * R() * 2.6; rocks.push({ x, y: h + s * 0.2, z, ry: R() * 6, s: [s, s * 0.8, s], c: R.pick([0xd8cfb8, 0xc8bea6, 0xb8ae98]) }); if (s > 1 && h > -0.5) world.addCyl(x, z, s * 0.8, h - 2, h + s * 0.7); }
   for (const [ix, iz, r] of ISLETS) for (let k = 0; k < 6; k++) { const a = R() * 6.28, x = ix + Math.cos(a) * r * 0.9, z = iz + Math.sin(a) * r * 0.9, s = 2 + R() * 5; rocks.push({ x, y: world.height(x, z) + s * 0.3, z, ry: R() * 6, s: [s, s * 1.3, s], c: 0xc8bea6 }); }
+  // No rock lies in a ship drawn up on the beach: one whose edge reaches a hull is taken away.
+  for (const [sx, sz, sry, len] of [[-3, 109.5, 0.25, 13], [shore(8) - 2, 8, -1.3, 17], [shore(24) - 2, 24, -1.75, 17]]) { const cs = Math.cos(sry), sn = Math.sin(sry);
+    for (const it of rocks) { const r = Array.isArray(it.s) ? Math.max(it.s[0], it.s[2]) : it.s; if (!r) continue; const dx = it.x - sx, dz = it.z - sz, along = Math.abs(dx * sn + dz * cs), across = Math.abs(dx * cs - dz * sn);   // the bow points along local +z
+      if (along < len / 2 + r && across < 2 + r) { it.s = 0; world.cyls = world.cyls.filter((q) => Math.hypot(q.x - it.x, q.z - it.z) > 0.01); } } }
   root.add(instanced(rockGeo(6, 1), M.rock, rocks, { solid: true }));
   for (let i = 0; i < 60000 && tufts.length < 16000; i++) {
     const x = (R() - 0.5) * 200, z = -88 + R() * 200, h = world.height(x, z);
